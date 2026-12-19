@@ -2,7 +2,7 @@
 name: dark-ui
 display_name: 暗黑灵韵
 display_name_en: Dark UI
-description: "Dark UI（暗黑灵韵）是跨产品「统一 Base 底座 + 专属产品灵魂（6 维正交契约）」与浏览器实战门禁合一的 Web/UI 工程 Skill。融合明/暗双模 12 阶 OKLCH/APCA 自动调色、33 原语 Headless 插槽、空间共面等高与 Top-Layer 惰性双铁律、频率门控动效、去说明书文案纪律、`DESIGN.md` 否决记忆、Break 翻倍压测与三方案脱困机制。按场景区分「单页/局部精修」与「跨产品双层底座架构」，适用于从零设计前端 Base 组件框架、消除通用 SaaS AI 换皮味、重构控制台与表单体验或做浏览器级 UI 质量验收；当用户调用 dark-ui、base-to-soul-ui 或要求“不要 AI 模板味”“千品千面”“设计系统底座”“UI 精修与压测”时使用。"
+description: "Dark UI（暗黑灵韵）是跨产品「统一 Base 底座 + 专属产品灵魂（6 维正交契约）」与浏览器实战门禁合一的 Web/UI 工程 Skill。融合明/暗双模 12 阶 OKLCH/APCA 自动调色、33 原语 Headless 插槽、空间共面等高与 Top-Layer 惰性双铁律、频率门控动效、去说明书文案纪律、`DESIGN.md` 否决记忆、Break 翻倍压测与三方案脱困机制。按场景区分「单页/局部精修」与「跨产品双层底座架构」，适用于从零设计前端 Base 组件框架、消除通用 SaaS AI 换皮味、重构控制台与表单体验或做浏览器级 UI 质量验收；当用户调用 dark-ui 或要求“不要 AI 模板味”“千品千面”“设计系统底座”“UI 精修与压测”时使用。"
 description_zh: "一底座、多产品灵魂的 Web/UI 架构与浏览器压测门禁：拒绝 AI 换皮，兼顾工程物理、审美记忆与极限压测。"
 description_en: "Web/UI architecture combining a zero-bias Base Kernel, 6-plane Product Soul packs, DESIGN.md memory, frequency-gated motion, and browser break-pass gates."
 examples_zh:

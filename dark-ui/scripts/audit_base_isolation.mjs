@@ -35,7 +35,7 @@ if (!target) {
 
 const resolved = path.resolve(target);
 if (!fs.existsSync(resolved)) {
-  console.error(`[base-to-soul-ui] Target not found: ${resolved}`);
+  console.error(`[dark-ui] Target not found: ${resolved}`);
   process.exit(2);
 }
 
@@ -351,11 +351,11 @@ if (fs.statSync(resolved).isDirectory()) {
 }
 
 if (violations.length > 0) {
-  console.error(`[base-to-soul-ui] FAIL (${violations.length} violation(s) across ${files.length} files):`);
+  console.error(`[dark-ui] FAIL (${violations.length} violation(s) across ${files.length} files):`);
   for (const v of violations) console.error('  - ' + v);
   process.exit(1);
 }
 
 console.log(
-  `[base-to-soul-ui] PASS (G1-G11): audited ${files.length} file(s)${dagChunksChecked ? ` + ${dagChunksChecked} built JS chunk(s) (0 cycles, 0 vendor inversions)` : ''} | ${productThemes.size} dual-mode pack(s) | 0 native controls | 0 Base leaks | 0 Modern CSS, APCA Dark Halation, Control-Height Schism, Tooltip Noise, or Motion/Chunk DAG hazards.`,
+  `[dark-ui] PASS (G1-G11): audited ${files.length} file(s)${dagChunksChecked ? ` + ${dagChunksChecked} built JS chunk(s) (0 cycles, 0 vendor inversions)` : ''} | ${productThemes.size} dual-mode pack(s) | 0 native controls | 0 Base leaks | 0 Modern CSS, APCA Dark Halation, Control-Height Schism, Tooltip Noise, or Motion/Chunk DAG hazards.`,
 );

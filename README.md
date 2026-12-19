@@ -48,32 +48,30 @@ Focus Compass（会话主控）
 - 本仓库是持续维护的 canonical source，已存在的独立仓库作为发行镜像保留；
 - 新 Skill 必须先完成差异化复审，再在阶段末运行 `python3 scripts/validate.py` 完成结构/链接/脚本校验与行为场景验证，才可称为可用。
 
-具体维护规则见 [AGENTS.md](AGENTS.md)。
+具体维护规则见 [AGENTS.md](AGENTS.md)，完整安装说明（含各 Agent 客户端目录对照、安全安装脚本与验证命令）见 [INSTALL.md](INSTALL.md)。
 
 ## 全局安装
 
-将仓库克隆到稳定目录：
+完整安装指南（含 Antigravity / Claude Code / Codex / Gemini / 项目级目录对照、Windows 命令与冲突处理规则）请阅读 **[INSTALL.md](INSTALL.md)**。
+
+快速一键安装（默认软链全部 8 个技能到 `~/.agents/skills`，不覆盖已有冲突项）：
 
 ```bash
 git clone https://github.com/darkmice/dark-skill-forge.git
 cd dark-skill-forge
+bash scripts/install.sh --dry-run
+bash scripts/install.sh
+bash scripts/install.sh --verify
 ```
 
-把需要的 Skill 链接到 Agent Skills 全局发现目录：
+如需指定目录或只装部分技能：
 
 ```bash
-mkdir -p ~/.agents/skills
-ln -s "$PWD/focus-compass" ~/.agents/skills/focus-compass
-ln -s "$PWD/ccpm" ~/.agents/skills/ccpm
-ln -s "$PWD/dark-tribunal" ~/.agents/skills/dark-tribunal
-ln -s "$PWD/dark-max" ~/.agents/skills/dark-max
-ln -s "$PWD/dark-ui" ~/.agents/skills/dark-ui
-ln -s "$PWD/dark-prune" ~/.agents/skills/dark-prune
-ln -s "$PWD/dark-perf" ~/.agents/skills/dark-perf
-ln -s "$PWD/dark-eval" ~/.agents/skills/dark-eval
+bash scripts/install.sh --skills focus-compass,ccpm,dark-tribunal
+bash scripts/install.sh --target ~/.claude/skills
 ```
 
-已存在同名文件或目录时，先确认它的真实来源与改动，不要直接覆盖。客户端必须支持 Agent Skills 或扫描 `~/.agents/skills`；安装后通常需要新建或刷新会话。
+已存在同名文件或目录时，脚本会自动跳过并提示冲突，不会直接覆盖。客户端必须支持 Agent Skills 或扫描对应目标目录；安装后通常需要新建或刷新会话。
 
 ## 新增 Skill
 

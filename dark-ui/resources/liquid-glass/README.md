@@ -1,6 +1,6 @@
 # LiquidGlass WebGL2 Engine Reference Assets (MIT)
 
-Verbatim zero-dependency WebGL2 optical glass & transition engine vendored into `base-to-soul-ui` for direct copy-in across products — **never hand-write a simplified CSS or toy WebGL ring when this production engine is available**.
+Verbatim zero-dependency WebGL2 optical glass & transition engine vendored into `dark-ui` for direct copy-in across products — **never hand-write a simplified CSS or toy WebGL ring when this production engine is available**.
 
 - **Upstream License & Attribution**: MIT License
   - Liquid Glass UI (`https://github.com/bilalgursen/liquid-glass`)

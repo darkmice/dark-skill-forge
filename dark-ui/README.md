@@ -1,6 +1,6 @@
 # Dark UI · 暗黑灵韵
 
-**Dark UI（暗黑灵韵）**是 Dark Skill Forge 中的 Web/UI 架构与精修门禁 Skill：把原 `base-to-soul-ui` 的完整双层工程体系（Layer 0 `Base Kernel` + Layer 1 `Product Extension Pack`、12 阶 OKLCH/APCA 自动调色、W3C DTCG 编译器、G1–G11 静态审计脚本、33 原语与空间共面/Top-Layer 惰性双铁律、零依赖 WebGL2 `liquid-glass` 资源）与浏览器实战门禁（`DESIGN.md` 双记录否决记忆、频率门控动效、去说明书文案纪律、文案翻倍 Break 压测、无代码盲审与三方案脱困）融为一体。
+**Dark UI（暗黑灵韵）**是 Dark Skill Forge 中的 Web/UI 架构与精修门禁 Skill：将双层 UI 工程体系（Layer 0 `Base Kernel` + Layer 1 `Product Extension Pack`、12 阶 OKLCH/APCA 自动调色、W3C DTCG 编译器、G1–G11 静态审计脚本、33 原语与空间共面/Top-Layer 惰性双铁律、零依赖 WebGL2 `liquid-glass` 资源）与浏览器实战门禁（`DESIGN.md` 双记录否决记忆、频率门控动效、去说明书文案纪律、文案翻倍 Break 压测、无代码盲审与三方案脱困）融为一体。
 
 ## 两种工作模式
 
@@ -42,7 +42,7 @@ dark-ui/
 
 ## 致谢与许可
 
-主体底座与产品灵魂架构源自 `base-to-soul-ui`；`DESIGN.md` 双记录否决机制、频率门控动效、文案纪律、Break 压测与三方案脱困机制受 [sorrycc/skills](https://github.com/sorrycc/skills)（MIT License）中的 `frontend-rails` 启发并融合整合。
+`DESIGN.md` 双记录否决机制、频率门控动效、文案纪律、Break 压测与三方案脱困机制受 [sorrycc/skills](https://github.com/sorrycc/skills)（MIT License）中的 `frontend-rails` 启发并融合整合。
 
 [MIT](../LICENSE) © 2026 dark
 

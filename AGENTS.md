@@ -4,7 +4,7 @@
 
 - This repository is the canonical source for skills maintained here.
 - Put each skill in one root-level directory whose name matches the `name` in its `SKILL.md` frontmatter.
-- Global discovery directories should link to these canonical directories. Do not maintain hand-edited duplicate installations.
+- Global discovery directories should link to these canonical directories. Do not maintain hand-edited duplicate installations. See [INSTALL.md](INSTALL.md) and [scripts/install.sh](scripts/install.sh) for client target paths and safe installation rules.
 - Existing standalone repositories are distribution mirrors. Author changes here first; do not silently edit a mirror and leave this repository stale.
 
 ## Creating or changing a skill

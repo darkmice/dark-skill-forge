@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * base-to-soul-ui Cross-Platform DTCG Token Compiler (Web CSS + macOS SwiftUI)
+ * dark-ui Cross-Platform DTCG Token Compiler (Web CSS + macOS SwiftUI)
  *
  * Single Source of Truth -> Dual-Target Compilation + Mathematical Verification:
  *   1. Parses W3C DTCG JSON (`tokens/aipod.tokens.json`)
@@ -270,7 +270,7 @@ function generateSwift(dtcg) {
   }).join('\n')
 
   return `// AUTO-GENERATED FROM W3C DTCG SINGLE SOURCE OF TRUTH (${dtcg.meta.product} v${dtcg.meta.version})
-// DO NOT HAND-EDIT: recompile via base-to-soul-ui/scripts/compile_dtcg_tokens.mjs
+// DO NOT HAND-EDIT: recompile via dark-ui/scripts/compile_dtcg_tokens.mjs
 // Shared perceptually uniform Radix 12-Step OKLCH + APCA Anti-Halation Light/Dark palette,
 // concentric radii, spacing rhythm, and 2nd-order spring physics synced 1:1 with Web CSS.
 
