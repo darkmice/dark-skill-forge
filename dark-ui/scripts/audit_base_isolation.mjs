@@ -22,14 +22,25 @@
  *        manual chunks, and proves 0 circular ESM cycles + 0 vendor->app inversions when dist/ exists)
  *
  * Usage:
- *   node audit_base_isolation.mjs <target-dir-or-file>
+ *   node audit_base_isolation.mjs [--profile console|brand] <target-dir-or-file>
  */
 import fs from 'node:fs';
 import path from 'node:path';
 
-const target = process.argv[2];
-if (!target) {
-  console.error('Usage: node audit_base_isolation.mjs <target-dir-or-file>');
+const rawArgs = process.argv.slice(2);
+let profile = 'console';
+let target = null;
+for (let i = 0; i < rawArgs.length; i += 1) {
+  if (rawArgs[i] === '--profile' && rawArgs[i + 1]) {
+    profile = rawArgs[i + 1].toLowerCase();
+    i += 1;
+  } else if (!rawArgs[i].startsWith('-')) {
+    target = rawArgs[i];
+  }
+}
+
+if (!target || (profile !== 'console' && profile !== 'brand')) {
+  console.error('Usage: node audit_base_isolation.mjs [--profile console|brand] <target-dir-or-file>');
   process.exit(2);
 }
 
@@ -220,47 +231,49 @@ for (const file of files) {
       violations.push(`[G6 AI-Slop Stripe] ${rel}: avoid thick colored border-left stripes on rounded cards/alerts (use uniform 1px semantic border + soft tint + inner badge instead)`);
     }
 
-    // G7: Dark-mode Anti-Halation & APCA Comfort Band (Radix 12-Step OKLCH bounds)
-    const oklchToY = (L) => {
-      // Exact neutral OKLCH -> linear sRGB luminance Y (a=0, b=0 => l=m=s=L^3)
-      const lin = Math.max(0, Math.min(1, L ** 3));
-      return lin;
-    };
-    const apcaLcDark = (textL, bgL) => {
-      // APCA W3 0.0.98G-4g simplified reverse-polarity luminance contrast (light text on dark bg)
-      const clampY = (y) => (y > 0.022 ? y : y + (0.022 - y) ** 1.414);
-      const txtY = clampY(oklchToY(textL));
-      const bgY = clampY(oklchToY(bgL));
-      const sapc = (bgY ** 0.65 - txtY ** 0.62) * 1.14;
-      return Math.abs(sapc < -0.1 ? (sapc + 0.027) * 100 : 0);
-    };
-    const darkBlockRe = /(?:(?:^|[}\s]):root\[data-product=["']([a-z0-9_-]+)["']\]\[data-theme=["']dark["']\]|(?:^|[}\s])\.dark)\s*\{([^}]*)\}/gi;
-    for (const dm of cssText.matchAll(darkBlockRe)) {
-      const label = dm[1] ? `${rel} (${dm[1]} dark)` : `${rel} (.dark)`;
-      const body = dm[2];
-      const readL = (propNames) => {
-        for (const p of propNames) {
-          const m = body.match(new RegExp(`${p}\\s*:\\s*oklch\\(([0-9.]+)`));
-          if (m) return Number(m[1]);
-        }
-        return null;
+    // G7: Dark-mode Anti-Halation & APCA Comfort Band (console profile only; brand/editorial allows deep dark theatrical contrast)
+    if (profile === 'console') {
+      const oklchToY = (L) => {
+        // Exact neutral OKLCH -> linear sRGB luminance Y (a=0, b=0 => l=m=s=L^3)
+        const lin = Math.max(0, Math.min(1, L ** 3));
+        return lin;
       };
-      const bgL = readL(['--n-1', '--bg', '--surface-canvas']);
-      const inkL = readL(['--n-12', '--ink', '--text-primary']);
-      const priL = readL(['--primary', '--btn-primary-bg']);
-      if (bgL !== null && bgL < 0.155) {
-        violations.push(`[G7 Dark Anti-Halation] ${label}: dark canvas L=${bgL} < 0.155 (pitch-black glare cliff; use Radix Step 1 >= 0.165)`);
-      }
-      if (inkL !== null && inkL > 0.920) {
-        violations.push(`[G7 Dark Anti-Halation] ${label}: dark primary ink L=${inkL} > 0.920 (blinding white halation; cap <= 0.90)`);
-      }
-      if (priL !== null && priL > 0.900) {
-        violations.push(`[G7 Dark Anti-Halation] ${label}: dark primary button L=${priL} > 0.900 (headlight glare; cap <= 0.88)`);
-      }
-      if (bgL !== null && inkL !== null) {
-        const lc = apcaLcDark(inkL, bgL);
-        if (lc < 68 || lc > 92) {
-          violations.push(`[G7 Dark APCA Comfort] ${label}: APCA |Lc|=${lc.toFixed(1)} outside comfort band [68, 92] (bgL=${bgL}, inkL=${inkL})`);
+      const apcaLcDark = (textL, bgL) => {
+        // APCA W3 0.0.98G-4g simplified reverse-polarity luminance contrast (light text on dark bg)
+        const clampY = (y) => (y > 0.022 ? y : y + (0.022 - y) ** 1.414);
+        const txtY = clampY(oklchToY(textL));
+        const bgY = clampY(oklchToY(bgL));
+        const sapc = (bgY ** 0.65 - txtY ** 0.62) * 1.14;
+        return Math.abs(sapc < -0.1 ? (sapc + 0.027) * 100 : 0);
+      };
+      const darkBlockRe = /(?:(?:^|[}\s]):root\[data-product=["']([a-z0-9_-]+)["']\]\[data-theme=["']dark["']\]|(?:^|[}\s])\.dark)\s*\{([^}]*)\}/gi;
+      for (const dm of cssText.matchAll(darkBlockRe)) {
+        const label = dm[1] ? `${rel} (${dm[1]} dark)` : `${rel} (.dark)`;
+        const body = dm[2];
+        const readL = (propNames) => {
+          for (const p of propNames) {
+            const m = body.match(new RegExp(`${p}\\s*:\\s*oklch\\(([0-9.]+)`));
+            if (m) return Number(m[1]);
+          }
+          return null;
+        };
+        const bgL = readL(['--n-1', '--bg', '--surface-canvas']);
+        const inkL = readL(['--n-12', '--ink', '--text-primary']);
+        const priL = readL(['--primary', '--btn-primary-bg']);
+        if (bgL !== null && bgL < 0.155) {
+          violations.push(`[G7 Dark Anti-Halation] ${label}: dark canvas L=${bgL} < 0.155 (pitch-black glare cliff; use Radix Step 1 >= 0.165)`);
+        }
+        if (inkL !== null && inkL > 0.920) {
+          violations.push(`[G7 Dark Anti-Halation] ${label}: dark primary ink L=${inkL} > 0.920 (blinding white halation; cap <= 0.90)`);
+        }
+        if (priL !== null && priL > 0.900) {
+          violations.push(`[G7 Dark Anti-Halation] ${label}: dark primary button L=${priL} > 0.900 (headlight glare; cap <= 0.88)`);
+        }
+        if (bgL !== null && inkL !== null) {
+          const lc = apcaLcDark(inkL, bgL);
+          if (lc < 68 || lc > 92) {
+            violations.push(`[G7 Dark APCA Comfort] ${label}: APCA |Lc|=${lc.toFixed(1)} outside comfort band [68, 92] (bgL=${bgL}, inkL=${inkL})`);
+          }
         }
       }
     }
@@ -274,10 +287,12 @@ for (const { rel, prop, refVar } of deferredRootChecks) {
   }
 }
 
-// G5 check: every product pack must support BOTH light and dark
-for (const [prod, modes] of productThemes.entries()) {
-  if (!modes.has('light') || !modes.has('dark')) {
-    violations.push(`[G5 Dual-Mode Parity] product "${prod}" only defines [${Array.from(modes).join(', ')}]; Base standard requires BOTH light and dark`);
+// G5 check: every product pack must support BOTH light and dark (console profile only)
+if (profile === 'console') {
+  for (const [prod, modes] of productThemes.entries()) {
+    if (!modes.has('light') || !modes.has('dark')) {
+      violations.push(`[G5 Dual-Mode Parity] product "${prod}" only defines [${Array.from(modes).join(', ')}]; Base standard requires BOTH light and dark`);
+    }
   }
 }
 
@@ -356,6 +371,10 @@ if (violations.length > 0) {
   process.exit(1);
 }
 
+const gateSummary = profile === 'brand'
+  ? `PASS (profile=brand | G1-G4, G6, G8-G11; G5/G7 console-glare scoped out)`
+  : `PASS (profile=console | G1-G11)`;
+
 console.log(
-  `[dark-ui] PASS (G1-G11): audited ${files.length} file(s)${dagChunksChecked ? ` + ${dagChunksChecked} built JS chunk(s) (0 cycles, 0 vendor inversions)` : ''} | ${productThemes.size} dual-mode pack(s) | 0 native controls | 0 Base leaks | 0 Modern CSS, APCA Dark Halation, Control-Height Schism, Tooltip Noise, or Motion/Chunk DAG hazards.`,
+  `[dark-ui] ${gateSummary}: audited ${files.length} file(s)${dagChunksChecked ? ` + ${dagChunksChecked} built JS chunk(s) (0 cycles, 0 vendor inversions)` : ''} | ${productThemes.size} theme pack(s) | 0 native controls | 0 Base leaks | 0 Modern CSS, Control-Height Schism, Tooltip Noise, or Motion/Chunk DAG hazards.`,
 );

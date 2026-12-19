@@ -21,8 +21,8 @@
 - **强制覆盖范围**：`Button`、`IconButton`、`Input`、`DebouncedSearchInput`、`SelectInput`、`Combobox`、`SegmentedControl`、`NumberStepper`、`DatePicker`、`ActionMenu` 触发器，**全部 100% 消费同一套 `--ctrl-h-{xs,sm,md,lg}`**。
 - **单图标方盒铁律**：`<IconButton size="S">` 必须是严格正方形 `height === width === --ctrl-h-S`（唯有嵌套在 `<Input trailingSlot>` 内部的小清除/显隐按钮使用专用 `inline` 尺寸 `22px`）。
 
-### S2 · 工具条与控制区零高度方差铁律（Toolbar `Δheight === 0px`）
-- 同一水平区域（`[data-control-zone]` / `ViewToolbar` / `DataTableToolbar` / 表单双列同行 / 卡片顶栏操作区）内的**所有交互控件外框高度必须完全相等（`max(h) - min(h) === 0px`）**。
+### S2 · 工具条与控制区零高度方差与同圆角铁律（Toolbar `Δheight === 0px` & Radius Parity）
+- 同一水平区域（`[data-control-zone]` / `ViewToolbar` / `DataTableToolbar` / 表单双列同行 / 卡片顶栏与底栏操作区）内的**所有交互控件外框高度必须完全相等（`max(h) - min(h) === 0px`）且圆角曲率完全统一**（严禁把 `10px` 方圆角选项按钮与 `9999px` 胶囊按钮并排混放）。
 - **架构级根治（而非靠人工自觉）**：工具条与控制区容器通过 `data-control-zone="xs|sm|md|lg"` 向下传播 `--zone-ctrl-h`，子控件默认对齐所在区域基准高度；同时把 `SegmentedControl` 外框精确锁死为 `height: var(--ctrl-h-sm)`（`box-sizing: border-box`），消灭传统 `padding + line-height` 导致的 `31px` vs `32px` 亚像素漂移。
 
 ### S3 · 跨栏接缝齐平铁律（Cross-Pane Chrome Seam Datum）

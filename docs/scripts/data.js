@@ -1,0 +1,497 @@
+/* ==========================================================================
+ * Dark Skill Forge — Canonical Frontend Data & Shared Helpers
+ * Single Source of Truth shared by Tech Edition (index.html) & Atelier Edition (atelier.html)
+ * ========================================================================== */
+
+export const REPO_URL = 'https://github.com/darkmice/dark-skill-forge';
+
+export const GLYPHS = {
+  'focus-compass': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.5"/>
+    <polygon points="12,5 14.5,12 12,19 9.5,12" stroke="currentColor" stroke-width="1.4" fill="none"/>
+    <circle cx="12" cy="12" r="1.8" fill="var(--cobalt)"/>
+  </svg>`,
+  ccpm: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <rect x="8.5" y="8.5" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
+    <rect x="10.7" y="10.7" width="2.6" height="2.6" rx="0.5" fill="var(--cobalt)"/>
+    <path d="M12 2.8V8.5M12 15.5V21.2M2.8 12H8.5M15.5 12H21.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <circle cx="12" cy="2.8" r="1.4" fill="currentColor"/>
+    <circle cx="21.2" cy="12" r="1.4" fill="currentColor"/>
+    <circle cx="12" cy="21.2" r="1.4" fill="currentColor"/>
+    <circle cx="2.8" cy="12" r="1.4" fill="currentColor"/>
+  </svg>`,
+  'dark-tribunal': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M12 3.5V20.5M6.5 20.5H17.5M4 7.5H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M5.5 7.5L3.5 13.5H7.5L5.5 7.5ZM18.5 7.5L16.5 13.5H20.5L18.5 7.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+    <circle cx="12" cy="7.5" r="1.9" fill="var(--cobalt)"/>
+  </svg>`,
+  'dark-max': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <polygon points="12,3.2 20.2,19.5 3.8,19.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <line x1="12" y1="3.2" x2="12" y2="19.5" stroke="currentColor" stroke-width="1.25"/>
+    <circle cx="12" cy="3.2" r="2" fill="var(--cobalt)"/>
+  </svg>`,
+  'dark-ui': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.5" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="10.2" y1="3.2" x2="10.2" y2="20.8" stroke="currentColor" stroke-width="1.3"/>
+    <line x1="10.2" y1="12" x2="20.8" y2="12" stroke="currentColor" stroke-width="1.3"/>
+    <rect x="13.2" y="14.8" width="4.6" height="3.2" rx="0.8" fill="var(--cobalt)"/>
+  </svg>`,
+  'dark-prune': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M5 5.5L19 18.5M19 5.5L5 18.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="3.2" y="3.2" width="17.6" height="17.6" rx="2.5" stroke="currentColor" stroke-width="1.15" stroke-dasharray="2.5 2.5"/>
+    <circle cx="12" cy="12" r="2.1" fill="var(--cobalt)"/>
+  </svg>`,
+  'dark-perf': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M3.5 19.5H20.5M3.5 19.5V4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M5.5 7.5H10.5L13.2 15.5H19.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="19.5" cy="15.5" r="2.1" fill="var(--cobalt)"/>
+  </svg>`,
+  'dark-eval': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <line x1="3.2" y1="19.5" x2="20.8" y2="19.5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/>
+    <rect x="5.5" y="11" width="4.5" height="8.5" rx="1" stroke="currentColor" stroke-width="1.4"/>
+    <rect x="14" y="6.8" width="4.5" height="12.7" rx="1" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M16.25 3.5V9.5M14.5 3.5H18M14.5 9.5H18" stroke="var(--cobalt)" stroke-width="1.45" stroke-linecap="round"/>
+  </svg>`
+};
+
+export const SKILLS = [
+  {
+    num: '01',
+    slug: 'focus-compass',
+    name: '专注罗盘',
+    version: '1.1.0',
+    group: 'trio',
+    groupLabel: '核心三剑客',
+    explicit: true,
+    summary: '显式会话主控：把真实任务状态投影为低摩擦、可恢复、可验证的表达，按条件联动 CCPM 与暗黑裁决庭。',
+    pillars: [
+      '以真实任务状态为唯一事实源，不创建第三份平行账本',
+      '清晰标明当前阶段、下一动作、阻塞项与验证边界',
+      '自动路由仅选工作方法，不扩大写入权限或外部授权'
+    ],
+    examples: [
+      '开启专注罗盘，帮我推进这个跨端重构',
+      '用专注罗盘恢复上次的任务状态',
+      '退出专注模式'
+    ]
+  },
+  {
+    num: '02',
+    slug: 'ccpm',
+    name: 'CCPM规范内核多投影法',
+    version: '1.1.3',
+    group: 'trio',
+    groupLabel: '核心三剑客',
+    explicit: false,
+    summary: '先证再升维：区分局部直修、轻收敛与完整规范内核—多投影法，只对真实跨端漂移做系统收敛。',
+    pillars: [
+      '默认不升维，谁主张升维谁举证，按 Tier 0/1/2 最低档位处理',
+      '用稳定 ID 交付 Canonical Core、不变量、Projection 与验证矩阵',
+      '绝不为单一 owner 或假想未来需求硬套平台化重仪式'
+    ],
+    examples: [
+      '按 CCPM 判断三个端的订单状态漂移是否需要统一内核并收敛',
+      '用 CCPM 分析为什么这个 Bug 在 Web、移动端和后台都要修一遍',
+      '不要打补丁，先用 CCPM 判断这是只需抽共享模块还是需要统一事实内核'
+    ]
+  },
+  {
+    num: '03',
+    slug: 'dark-tribunal',
+    name: '暗黑裁决庭',
+    version: '1.2.0',
+    group: 'trio',
+    groupLabel: '核心三剑客',
+    explicit: false,
+    summary: '证据驱动的多视角对抗审查闭环：按风险选择 Lite/Standard/Strict 模式，双轮审查、集中修复与阶段末验证。',
+    pillars: [
+      '以真实源码、配置、diff 与运行结果为依据，严禁编造缺陷',
+      '建立全局待审队列，前端、后端与共享契约独立销账互不替代',
+      '代码改动先闭环对抗复审，再统一执行阶段末验证矩阵'
+    ],
+    examples: [
+      '用暗黑裁决庭对这次重构做双轮对抗审查',
+      '启动 Dark Tribunal 严格模式验收这个支付功能',
+      '按 Dark Tribunal 流程修复这个 Bug 并补齐验证闭环'
+    ]
+  },
+  {
+    num: '04',
+    slug: 'dark-max',
+    name: '暗黑极境',
+    version: '1.1.0',
+    group: 'specialist',
+    groupLabel: '专项工程',
+    explicit: true,
+    summary: '显式极致引擎：第一性原理重审真问题、揪出隐藏缺陷与隐式不变量，在零退化前提下以数量级门槛与硬证明交付。',
+    pillars: [
+      '穿透底层需求，揪出把症状当原因、把手段当目标的伪命题',
+      '锁定现有正常功能基线，以形式化证明或反例锁死隐式不变量',
+      '严格仅在显式调用 /dark-max 时启用，不污染日常局部任务'
+    ],
+    examples: [
+      '/dark-max 重构这套任务调度器，不要打补丁，把吞吐和尾延迟拉到极限',
+      '用 dark-max 先重审我这个需求有没有把手段当目标，再给出第一性原理方案',
+      '用暗黑极境帮我把这段需求重写成最高标准的工程任务书'
+    ]
+  },
+  {
+    num: '05',
+    slug: 'dark-ui',
+    name: '暗黑灵韵',
+    version: '1.2.0',
+    group: 'specialist',
+    groupLabel: '专项工程',
+    explicit: false,
+    summary: '原创 UI 风格创作 + 工程物理底线 + 浏览器压测门禁；Base 只守规范不绑架审美，跨产品双层底座按需启用。',
+    pillars: [
+      'Mode A 原创风格创作：按项目背景输出异构世界观提案，彻底去 AI 味',
+      '守住自明图标优先、零原生丑控件、频率动效与 Top-Layer 惰性铁律',
+      '内置分级 G1–G11 静态门禁、DESIGN.md 否决记忆与 Break 翻倍压测'
+    ],
+    examples: [
+      '用 dark-ui 根据项目背景创造一个完全原创的落地介绍页，先给 3 个视觉方向',
+      '用暗黑灵韵精修这个存量后台的对齐、文案、动效并做 Break 翻倍压测',
+      '用 dark-ui 搭建跨产品可复用的 Layer 0 Base 底座与明暗双模 OKLCH 体系'
+    ]
+  },
+  {
+    num: '06',
+    slug: 'dark-prune',
+    name: '暗黑修剪刀',
+    version: '1.0.0',
+    group: 'specialist',
+    groupLabel: '专项工程',
+    explicit: false,
+    summary: '证据驱动的减法工程：按入口可达性删死代码、用严格类型降偶然复杂度、用变异杀伤矩阵精简冗余测试。',
+    pillars: [
+      'dead 模式：入口可达性分析，删除死代码、未用依赖与废弃配置',
+      'complexity 模式：公共边界特征测试锚定，压缩过度抽象与 AI 噪音',
+      'tests 模式：变异杀伤矩阵精简测试套件，提速同时不降缺陷检出率'
+    ],
+    examples: [
+      '用 dark-prune 清理这个仓库里所有不可达的死代码和未使用依赖',
+      '用暗黑修剪刀压缩这个模块的偶然复杂度，消除多余抽象层',
+      '用 dark-prune 精简测试套件，在不降低缺陷检出率的前提下提速'
+    ]
+  },
+  {
+    num: '07',
+    slug: 'dark-perf',
+    name: '暗黑疾速',
+    version: '1.0.1',
+    group: 'specialist',
+    groupLabel: '专项工程',
+    explicit: false,
+    summary: '证据驱动的性能工程：以 p99 与最坏输入立硬标，先测瓶颈、敢改设计、用统计基准证明并加防回归门禁。',
+    pillars: [
+      '聚焦冷启动、交互延迟、帧预算、大输入缩放与空闲资源占用',
+      '用火焰图与 USE 剖析定位根因，拒绝无证据的局部盲目微调',
+      '输出统计显著对比报告并固化防回归检查，达不到硬标诚实报极限'
+    ],
+    examples: [
+      '用 dark-perf 优化这个页面的冷启动、大列表滚动和搜索延迟，并用 benchmark 证明',
+      '用暗黑疾速定位并根治这个服务在高并发大输入下的 p99 抖动',
+      '用 dark-perf 排查应用空闲时 CPU 与内存持续增长的问题并加防回归检查'
+    ]
+  },
+  {
+    num: '08',
+    slug: 'dark-eval',
+    name: '暗黑评测炉',
+    version: '1.0.0',
+    group: 'specialist',
+    groupLabel: '专项工程',
+    explicit: false,
+    summary: '科学评测 Skill 及其改动：隔离盲跑、A/A 噪声基线、跨模型家族裁判与 95% CI 裁决，决定上线、精简或删除。',
+    pillars: [
+      '预注册实验组：对照组、改动版、消融实验、无 Skill 安慰剂与 A/A 基线',
+      '隔离沙盒多轮运行，优先代码判分再由跨模型家族盲评并做 A/B 换序',
+      '结合 95% 置信区间、pass^k 与 Token 成本给出 promote / trim / reject 裁决'
+    ],
+    examples: [
+      '用 dark-eval 评测 dark-tribunal v1.1.0 相比 v1.0.4 的实际收益',
+      '用暗黑评测炉给这个新 skill 做消融实验，看哪些规则是多余的',
+      '跑一次无 skill 安慰剂对比，确认这个 skill 是真的有效还是在浪费 token'
+    ]
+  }
+];
+
+export const ROUTES = {
+  simple: {
+    label: '简单局部改动',
+    quote: '“改一个按钮文案或单文件配置”',
+    badge: 'Tier 0 · 直接执行',
+    active: { focus: true, ccpm: false, tribunal: false, verify: true },
+    ledger: [
+      '[FOCUS-COMPASS] stage=execute | scope=single-file',
+      '├─ ccpm: skipped (no cross-consumer drift evidence)',
+      '├─ tribunal: skipped (low-risk copy/config edit)',
+      '└─ verify: targeted diff check -> PASS'
+    ].join('\n'),
+    handoff: '不启动重型规范收敛与多轮审讯，专注罗盘直接维护当前动作、状态与诚实验证结果。',
+    guard: '绝不把局部小改拔高为架构仪式；只有实施中暴露跨端重复语义时才举证升级。'
+  },
+  drift: {
+    label: '跨端语义漂移',
+    quote: '“Web、App 与后端的订单状态又不一致了”',
+    badge: 'CCPM · 先证再升维',
+    active: { focus: true, ccpm: true, tribunal: false, verify: true },
+    ledger: [
+      '[CCPM] CORE-01: OrderLifecycleState (single authority)',
+      '├─ INV-01: paid -> refunded requires settlement_id',
+      '├─ PROJ-WEB / PROJ-APP / PROJ-API -> generated from CORE-01',
+      '└─ HANDOFF -> stable IDs exported (zero duplicate prose)'
+    ].join('\n'),
+    handoff: 'CCPM 先做举证定档（Tier 0/1/2），用稳定 ID 交付唯一权威内核、不变量与受控投影。',
+    guard: '若同仓共享函数即可解决，停留在 Tier 1 轻收敛，严禁强造平台化重架构。'
+  },
+  impl: {
+    label: '高风险功能与审查',
+    quote: '“支付与权限重构准备上线，需要严格把关”',
+    badge: 'Tribunal · 双轮对抗审查',
+    active: { focus: true, ccpm: false, tribunal: true, verify: true },
+    ledger: [
+      '[DARK-TRIBUNAL] risk=STRICT | queue=4 surfaces',
+      '├─ pass-1 (code-to-contract): 2 findings -> batched fix',
+      '├─ pass-2 (adversarial edge): 0 new defects -> CLOSED',
+      '└─ stage-end verify: unit + auth-isolation + e2e -> PASS'
+    ].join('\n'),
+    handoff: '暗黑裁决庭维护全局待审队列，前端、后端与安全边界独立销账，审查闭合后集中验证。',
+    guard: '不在每个小文件后反复跑全量测试；第二轮审查触发改动时必须追加关闭轮直至稳定。'
+  },
+  both: {
+    label: '跨端高危重写',
+    quote: '“跨端重写核心调度与状态机协议”',
+    badge: 'Full Trio · 三剑客分权协同',
+    active: { focus: true, ccpm: true, tribunal: true, verify: true },
+    ledger: [
+      '[CCPM]          CORE-02 + INV-01..04 + VERIFY-MATRIX',
+      '[DARK-TRIBUNAL] ref=CORE-02 -> dual-pass review & fix',
+      '[VERIFY-GATE]   matrix run after review closure -> PASS',
+      '[FOCUS-COMPASS] project live status only (0 duplicated facts)'
+    ].join('\n'),
+    handoff: 'CCPM 交接稳定 ID，暗黑裁决庭引用 ID 建立审查与验证覆盖，专注罗盘仅投影状态。',
+    guard: '三者账本物理隔离、互不复制业务事实；自动路由只选方法，绝不扩大任务与写入权限。'
+  }
+};
+
+export const TARGETS = [
+  { id: 'agents', label: '~/.agents/skills', name: '通用标准', path: '~/.agents/skills', winPath: '.agents\\skills', isDefault: true },
+  { id: 'claude', label: 'Claude Code', name: 'Claude Code', path: '~/.claude/skills', winPath: '.claude\\skills', isDefault: false },
+  { id: 'codex', label: 'Codex CLI', name: 'Codex CLI', path: '~/.codex/skills', winPath: '.codex\\skills', isDefault: false },
+  { id: 'gemini', label: 'Gemini CLI', name: 'Gemini CLI', path: '~/.gemini/config/skills', winPath: '.gemini\\config\\skills', isDefault: false },
+  { id: 'project', label: '单项目局部', name: '单项目局部', path: './.agents/skills', winPath: '.agents\\skills', isDefault: false, isProject: true }
+];
+
+export const PRESETS = {
+  all: SKILLS.map((s) => s.slug),
+  trio: ['focus-compass', 'ccpm', 'dark-tribunal'],
+  web: ['focus-compass', 'ccpm', 'dark-tribunal', 'dark-ui', 'dark-perf'],
+  none: []
+};
+
+export function escapeHtml(str) {
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+export function buildInstallCommands(selectedSet, targetId, osMode) {
+  const ordered = SKILLS.map((s) => s.slug).filter((slug) => selectedSet.has(slug));
+  if (ordered.length === 0) return { raw: '', html: '' };
+
+  const client = TARGETS.find((t) => t.id === targetId) || TARGETS[0];
+  const isAll = ordered.length === SKILLS.length;
+
+  if (osMode === 'script') {
+    const flagsRaw = [];
+    const flagsHtml = [];
+    if (!isAll) {
+      flagsRaw.push(`--skills ${ordered.join(',')}`);
+      flagsHtml.push(`<span class="tok-flag">--skills</span> <span class="tok-val">${ordered.join(',')}</span>`);
+    }
+    if (!client.isDefault) {
+      flagsRaw.push(`--target ${client.path}`);
+      flagsHtml.push(`<span class="tok-flag">--target</span> <span class="tok-val">${escapeHtml(client.path)}</span>`);
+    }
+    const sRaw = flagsRaw.length ? ` ${flagsRaw.join(' ')}` : '';
+    const sHtml = flagsHtml.length ? ` ${flagsHtml.join(' ')}` : '';
+
+    const raw = [
+      `git clone ${REPO_URL}.git`,
+      'cd dark-skill-forge',
+      `bash scripts/install.sh --dry-run${sRaw}`,
+      `bash scripts/install.sh${sRaw}`,
+      `bash scripts/install.sh --verify${sRaw}`
+    ].join('\n');
+
+    const html = [
+      `<span class="tok-cmd">git clone</span> <span class="tok-val">${REPO_URL}.git</span>`,
+      `<span class="tok-cmd">cd</span> <span class="tok-val">dark-skill-forge</span>`,
+      `<span class="tok-cmd">bash</span> scripts/install.sh <span class="tok-flag">--dry-run</span>${sHtml}`,
+      `<span class="tok-cmd">bash</span> scripts/install.sh${sHtml}`,
+      `<span class="tok-cmd">bash</span> scripts/install.sh <span class="tok-flag">--verify</span>${sHtml}`
+    ].join('\n');
+
+    return { raw, html };
+  }
+
+  if (osMode === 'unix') {
+    const targetExpr = client.isProject
+      ? `"${client.path}"`
+      : `"${client.path.replace(/^~/, '${HOME}')}"`;
+    const raw = [
+      `TARGET_DIR=${targetExpr}`,
+      'mkdir -p "$TARGET_DIR"',
+      `for skill in ${ordered.join(' ')}; do`,
+      '  if [ -e "$TARGET_DIR/$skill" ] || [ -L "$TARGET_DIR/$skill" ]; then',
+      '    echo "SKIP: $TARGET_DIR/$skill"',
+      '  else',
+      '    ln -s "$PWD/$skill" "$TARGET_DIR/$skill"',
+      '    echo "LINKED: $TARGET_DIR/$skill"',
+      '  fi',
+      'done'
+    ].join('\n');
+    return { raw, html: escapeHtml(raw) };
+  }
+
+  const winTarget = client.isProject
+    ? `Join-Path (Get-Location) "${client.winPath}"`
+    : `Join-Path $HOME "${client.winPath}"`;
+  const psArray = ordered.map((s) => `"${s}"`).join(',');
+  const raw = [
+    `$TargetDir = ${winTarget}`,
+    'New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null',
+    `$Skills = @(${psArray})`,
+    'foreach ($s in $Skills) {',
+    '  $dest = Join-Path $TargetDir $s',
+    '  $src  = Join-Path (Get-Location) $s',
+    '  if (Test-Path $dest) { Write-Host "SKIP: $dest" }',
+    '  else { New-Item -ItemType SymbolicLink -Path $dest -Target $src | Out-Null }',
+    '}'
+  ].join('\n');
+  return { raw, html: escapeHtml(raw) };
+}
+
+let toastTimer = null;
+
+export function showToast(toastId, message) {
+  const el = document.getElementById(toastId);
+  if (!el) return;
+  el.textContent = message;
+  try {
+    if (el.matches(':popover-open')) el.hidePopover();
+    el.showPopover();
+  } catch (_) {
+    el.style.display = 'inline-flex';
+  }
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    try {
+      if (el.matches(':popover-open')) el.hidePopover();
+    } catch (_) {
+      el.style.display = 'none';
+    }
+  }, 1800);
+}
+
+export async function copyToClipboard(text, btn, toastId) {
+  if (!text) return;
+  let ok = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    }
+  } catch (_) { /* fallback */ }
+
+  if (!ok) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      ok = document.execCommand('copy');
+    } catch (_) {
+      ok = false;
+    }
+    ta.remove();
+  }
+
+  if (ok) {
+    showToast(toastId, '已复制命令到剪贴板');
+    if (btn) {
+      const span = btn.querySelector('span') || btn;
+      const prev = span.textContent;
+      span.textContent = '已复制';
+      btn.dataset.copied = 'true';
+      setTimeout(() => {
+        if (btn.dataset.copied === 'true') {
+          span.textContent = prev;
+          delete btn.dataset.copied;
+        }
+      }, 1400);
+    }
+  } else {
+    showToast(toastId, '当前环境不支持自动复制，请手动选中命令');
+  }
+}
+
+export function initThemeControl(storageKey) {
+  const syncA11y = () => {
+    const isLight = document.documentElement.dataset.theme !== 'dark';
+    const btn = document.getElementById('theme-toggle');
+    if (btn) btn.setAttribute('aria-label', isLight ? '切换深海暗夜模式' : '切换纯净瓷白模式');
+  };
+  syncA11y();
+  const btn = document.getElementById('theme-toggle');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    const apply = () => {
+      document.documentElement.dataset.theme = next;
+      try {
+        localStorage.setItem(storageKey, next);
+      } catch (_) { /* ignore */ }
+      syncA11y();
+    };
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduced && typeof document.startViewTransition === 'function') {
+      document.startViewTransition(apply);
+    } else {
+      apply();
+    }
+  });
+}
+
+export function wireKeyboardTabs(selector, onSelect) {
+  const host = document.querySelector(selector);
+  if (!host) return;
+  const tabs = Array.from(host.querySelectorAll('[role="tab"]'));
+  const activate = (tab) => {
+    tabs.forEach((t) => {
+      const active = t === tab;
+      t.setAttribute('aria-selected', String(active));
+      t.tabIndex = active ? 0 : -1;
+    });
+    onSelect(tab);
+  };
+  tabs.forEach((tab, idx) => {
+    tab.tabIndex = tab.getAttribute('aria-selected') === 'true' ? 0 : -1;
+    tab.addEventListener('click', () => activate(tab));
+    tab.addEventListener('keydown', (e) => {
+      if (['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) {
+        e.preventDefault();
+        let next = idx;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') next = 0;
+        else if (e.key === 'End') next = tabs.length - 1;
+        tabs[next].focus();
+        activate(tabs[next]);
+      }
+    });
+  });
+}

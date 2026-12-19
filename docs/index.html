@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Dark Skill Forge（暗黑技能熔炉）：面向 Agent Skills 生态的统一规范事实源仓库，收录三剑客协作体系与五项证据驱动专项工程技能。">
+  <title>Dark Skill Forge · Agent Skills 规范仓库</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M8.5 7.5h15l-2.6 4.2h-8.2v3.6h7.2l-2.3 3.9h-4.9v5.3H8.5V7.5z' fill='%23fff'/%3E%3Cpolygon points='21.2,17.2 24.4,20.4 21.2,23.6 18,20.4' fill='%2393c5fd'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var saved = localStorage.getItem('dsf-spec-theme');
+        root.dataset.theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
+      } catch (e) {
+        root.dataset.theme = 'light';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles/main.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Dark Skill Forge 首页">
+        <span class="brand-icon" aria-hidden="true">
+          <!-- Custom Dark Skill Forge Emblem: Forged Angular F-Anvil + Canonical Diamond Core -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5.5 4.5H18.5L16.3 8.1H9.4V11.3H15.4L13.5 14.6H9.4V19.5H5.5V4.5Z" fill="currentColor"/>
+            <polygon points="16.6,13.6 19.6,16.6 16.6,19.6 13.6,16.6" fill="#93C5FD"/>
+          </svg>
+        </span>
+        <span class="brand-name">Dark Skill Forge</span>
+        <span class="brand-ver">8 skills</span>
+      </a>
+
+      <nav class="header-nav" id="header-nav" aria-label="主导航">
+        <a class="nav-item" href="#routing" data-section="routing">协作路由</a>
+        <a class="nav-item" href="#specs" data-section="specs">技能规范</a>
+        <a class="nav-item" href="#install" data-section="install">安装部署</a>
+        <a class="nav-item" href="#governance" data-section="governance">仓库约定</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-icon" id="theme-toggle" aria-label="切换暗色模式">
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M13.2 9.9A5.5 5.5 0 0 1 6.1 2.8a5.5 5.5 0 1 0 7.1 7.1Z" stroke="currentColor" stroke-width="1.45" stroke-linejoin="round"/>
+          </svg>
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.45"/>
+            <path d="M8 1.5V3M8 13V14.5M1.5 8H3M13 8H14.5M3.4 3.4L4.45 4.45M11.55 11.55L12.6 12.6M12.6 3.4L11.55 4.45M4.45 11.55L3.4 12.6" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <a class="btn-icon" href="https://github.com/darkmice/dark-skill-forge" target="_blank" rel="noopener noreferrer" aria-label="打开 GitHub 仓库">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 1.25a6.75 6.75 0 0 0-2.13 13.15c.34.06.46-.15.46-.32v-1.26c-1.88.41-2.28-.8-2.28-.8-.31-.78-.75-.99-.75-.99-.62-.42.05-.41.05-.41.68.05 1.04.7 1.04.7.6 1.04 1.59.74 1.98.56.06-.44.24-.74.43-.91-1.5-.17-3.08-.75-3.08-3.34 0-.74.26-1.34.7-1.82-.07-.17-.3-.86.07-1.79 0 0 .57-.18 1.86.69a6.47 6.47 0 0 1 3.38 0c1.29-.87 1.86-.69 1.86-.69.37.93.14 1.62.07 1.79.44.48.7 1.08.7 1.82 0 2.6-1.58 3.17-3.09 3.33.24.21.46.63.46 1.26v1.87c0 .18.12.39.47.32A6.75 6.75 0 0 0 8 1.25Z"/>
+          </svg>
+        </a>
+
+        <a class="btn btn-primary header-install-cta" href="#install">快速安装</a>
+      </div>
+    </div>
+    <div class="scroll-rail" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-kicker">AGENT SKILLS CANONICAL REPOSITORY</div>
+          <h1 class="hero-title">
+            把判断锻造成规范，<br>
+            把规范熔炼成可验证的交付
+          </h1>
+          <p class="hero-desc">
+            Dark Skill Forge 是面向 Agent Skills 生态的统一事实源仓库。日常以三剑客约束会话状态、事实源收敛与对抗审查；遇第一性原理攻关、UI 架构门禁、代码瘦身、p99 性能或 Skill 科学盲评时，按需切入五项正交专项技能。
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-lg btn-primary" href="#install">配置并安装</a>
+            <a class="btn btn-lg btn-secondary" href="#specs">查阅8项技能规范</a>
+          </div>
+
+          <div class="hero-checks">
+            <span class="hero-check-item">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.2 8.4L6.4 11.6L12.8 4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>符号链接同步更新</span>
+            </span>
+            <span class="hero-check-item">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.2 8.4L6.4 11.6L12.8 4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>同名冲突自动跳过</span>
+            </span>
+            <span class="hero-check-item">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.2 8.4L6.4 11.6L12.8 4.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>支持 Antigravity / Claude / Codex / Gemini</span>
+            </span>
+          </div>
+        </div>
+
+        <!-- Dual-Tab Professional Code & Topology Preview -->
+        <div class="code-window" aria-label="快捷安装与协作拓扑预览">
+          <div class="code-window-bar">
+            <div class="window-tabs" id="hero-win-tabs" role="tablist" aria-label="预览页签">
+              <span class="window-glider" aria-hidden="true"></span>
+              <button type="button" class="window-tab" role="tab" aria-selected="true" data-win-tab="install">一键安装</button>
+              <button type="button" class="window-tab" role="tab" aria-selected="false" data-win-tab="topology">三剑客拓扑</button>
+            </div>
+            <button type="button" class="code-copy-btn" id="hero-copy-btn"><span>复制命令</span></button>
+          </div>
+
+          <div id="win-pane-install">
+            <div class="code-window-subbar">
+              <div class="code-preset-group" role="group" aria-label="快捷套件">
+                <button type="button" class="code-chip" data-hero-preset="all" aria-pressed="true">全量8项</button>
+                <button type="button" class="code-chip" data-hero-preset="trio" aria-pressed="false">核心三剑客</button>
+                <button type="button" class="code-chip" data-hero-preset="web" aria-pressed="false">Web全栈</button>
+              </div>
+              <span class="mono" style="font-size:11.5px; color:var(--code-muted);">~/.agents/skills</span>
+            </div>
+            <pre class="code-pre" id="hero-code-pre"></pre>
+          </div>
+
+          <div id="win-pane-topology" hidden>
+            <pre class="code-pre"><span class="code-line"><span class="ln">1</span><span class="tok-cmd">Focus Compass</span> <span class="tok-dim">(会话主控与状态投影)</span></span>
+<span class="code-line"><span class="ln">2</span>├─ 简单任务         ──▶ 直接执行并清晰呈现</span>
+<span class="code-line"><span class="ln">3</span>├─ 跨端或事实源不清 ──▶ <span class="tok-flag">CCPM</span> <span class="tok-dim">(定唯一内核与受控投影)</span></span>
+<span class="code-line"><span class="ln">4</span>├─ 实施、修复或审查 ──▶ <span class="tok-val">Dark Tribunal</span> <span class="tok-dim">(双轮对抗审查)</span></span>
+<span class="code-line"><span class="ln">5</span>└─ 两者同时命中     ──▶ <span class="tok-flag">CCPM</span> ──▶ 实施 ──▶ <span class="tok-val">Tribunal</span> ──▶ <span class="tok-ok">阶段末验证</span></span></pre>
+          </div>
+
+          <div class="code-window-foot">
+            <span>python3 scripts/validate.py · 8 skills verified</span>
+            <span class="tok-ok">MIT LICENSE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 1: Trio Routing Architecture -->
+    <section class="section section-subtle" id="routing" aria-labelledby="routing-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-label">01 / COLLABORATION ARCHITECTURE</div>
+            <h2 class="section-title" id="routing-heading">三剑客协作路由与账本隔离</h2>
+            <p class="section-desc">
+              默认不升维、谁升维谁举证。选择左侧具体工程场景，查看激活路径、稳定 ID 交接快照与防越级边界。
+            </p>
+          </div>
+        </div>
+
+        <div class="trio-frame">
+          <div class="scenario-list" id="scenario-list" role="tablist" aria-label="工程场景列表">
+            <span class="row-glider" id="scenario-slider" aria-hidden="true"></span>
+            <button type="button" class="scenario-btn" role="tab" aria-selected="true" data-route="simple">
+              <div class="scenario-top"><span>CASE 01</span><span>Tier 0</span></div>
+              <div class="scenario-title">简单局部改动</div>
+              <div class="scenario-quote">“改一个按钮文案或单文件配置”</div>
+            </button>
+            <button type="button" class="scenario-btn" role="tab" aria-selected="false" data-route="drift">
+              <div class="scenario-top"><span>CASE 02</span><span>CCPM</span></div>
+              <div class="scenario-title">跨端语义漂移</div>
+              <div class="scenario-quote">“Web、App 与后端的订单状态又不一致了”</div>
+            </button>
+            <button type="button" class="scenario-btn" role="tab" aria-selected="false" data-route="impl">
+              <div class="scenario-top"><span>CASE 03</span><span>Tribunal</span></div>
+              <div class="scenario-title">高风险功能与审查</div>
+              <div class="scenario-quote">“支付与权限重构准备上线，需要严格把关”</div>
+            </button>
+            <button type="button" class="scenario-btn" role="tab" aria-selected="false" data-route="both">
+              <div class="scenario-top"><span>CASE 04</span><span>Full Trio</span></div>
+              <div class="scenario-title">跨端高危重写</div>
+              <div class="scenario-quote">“跨端重写核心调度与状态机协议”</div>
+            </button>
+          </div>
+
+          <div class="trio-detail" aria-live="polite">
+            <div class="pipeline-row">
+              <div class="pipe-box" id="pipe-focus" data-active="true">
+                <span class="pipe-step">STEP 01</span>
+                <span class="pipe-name">专注罗盘</span>
+              </div>
+              <div class="pipe-box" id="pipe-ccpm" data-active="false">
+                <span class="pipe-step">STEP 02</span>
+                <span class="pipe-name">CCPM</span>
+              </div>
+              <div class="pipe-box" id="pipe-tribunal" data-active="false">
+                <span class="pipe-step">STEP 03</span>
+                <span class="pipe-name">暗黑裁决庭</span>
+              </div>
+              <div class="pipe-box" id="pipe-verify" data-active="true">
+                <span class="pipe-step">STEP 04</span>
+                <span class="pipe-name">阶段末验证</span>
+              </div>
+            </div>
+
+            <div class="ledger-block">
+              <div class="ledger-head">
+                <span>HANDOFF LEDGER SNAPSHOT</span>
+                <span id="route-badge">Tier 0 · 直接执行</span>
+              </div>
+              <pre class="ledger-pre" id="route-ledger"></pre>
+            </div>
+
+            <div class="trio-notes">
+              <div class="trio-note">
+                <div class="trio-note-key">账本隔离交接</div>
+                <p class="trio-note-val" id="route-handoff"></p>
+              </div>
+              <div class="trio-note">
+                <div class="trio-note-key">防越级红线</div>
+                <p class="trio-note-val" id="route-guard"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Master-Detail Specification Browser -->
+    <section class="section" id="specs" aria-labelledby="specs-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-label">02 / SKILL SPECIFICATIONS</div>
+            <h2 class="section-title" id="specs-heading">八项规范技能目录</h2>
+            <p class="section-desc">
+              三剑客负责日常结构、审查与状态呈现；五项专项技能正交处理极致攻关、UI 门禁、代码瘦身、p99 性能与科学盲评。
+            </p>
+          </div>
+
+          <div class="filter-tabs" id="spec-filter-tabs" role="tablist" aria-label="按分类筛选">
+            <span class="filter-glider" aria-hidden="true"></span>
+            <button type="button" class="filter-btn" role="tab" aria-selected="true" data-filter="all"><span>全部</span><span class="filter-count">8</span></button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="trio"><span>核心三剑客</span><span class="filter-count">3</span></button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="specialist"><span>专项工程</span><span class="filter-count">5</span></button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="explicit"><span>仅显式触发</span><span class="filter-count">2</span></button>
+          </div>
+        </div>
+
+        <div class="spec-browser">
+          <div class="spec-sidebar" id="spec-sidebar" role="listbox" aria-label="技能列表">
+            <span class="row-glider" id="spec-slider" aria-hidden="true"></span>
+          </div>
+
+          <div class="spec-detail" id="spec-detail" aria-live="polite">
+            <div>
+              <div class="spec-detail-head">
+                <div class="spec-detail-id">
+                  <div class="spec-glyph" id="spec-glyph"></div>
+                  <div>
+                    <h3 class="spec-detail-title" id="spec-title">专注罗盘</h3>
+                    <div class="spec-detail-sub">
+                      <span id="spec-slug">focus-compass</span>
+                      <span id="spec-version">v1.1.0</span>
+                      <span class="badge" id="spec-group">核心三剑客</span>
+                      <span class="badge badge-brand" id="spec-explicit" hidden>仅显式触发</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="spec-detail-actions">
+                  <a class="btn btn-secondary" id="spec-github" href="#" target="_blank" rel="noopener noreferrer">源码 ↗</a>
+                </div>
+              </div>
+
+              <p class="spec-summary" id="spec-summary" style="margin-top:20px;"></p>
+
+              <div class="spec-two-col" style="margin-top:24px;">
+                <div>
+                  <div class="spec-block-title">核心机制与边界</div>
+                  <ul class="spec-pillars" id="spec-pillars"></ul>
+                </div>
+                <div>
+                  <div class="spec-block-title">真实调用示例</div>
+                  <div class="spec-examples" id="spec-examples"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="spec-cmd-bar">
+              <code class="spec-cmd-code" id="spec-single-cmd"></code>
+              <button type="button" class="code-copy-btn" id="spec-copy-cmd"><span>复制命令</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Installation & Client Matrix -->
+    <section class="section section-subtle" id="install" aria-labelledby="install-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-label">03 / SAFE SYMLINK DEPLOYMENT</div>
+            <h2 class="section-title" id="install-heading">安装部署与客户端配置</h2>
+            <p class="section-desc">
+              仅建立符号链接、绝不复制目录、遇同名冲突自动跳过；后续只需 git pull 即可同步全部更新。
+            </p>
+          </div>
+        </div>
+
+        <div class="install-layout">
+          <div class="install-panel">
+            <div class="cfg-block">
+              <div class="cfg-head">
+                <span>推荐组合</span>
+                <span class="badge badge-brand mono" id="selected-counter">已选 8 / 8</span>
+              </div>
+              <div class="cfg-btn-row">
+                <button type="button" class="opt-btn" data-preset="all">全量8项</button>
+                <button type="button" class="opt-btn" data-preset="trio">核心三剑客</button>
+                <button type="button" class="opt-btn" data-preset="web">Web全栈</button>
+                <button type="button" class="opt-btn" data-preset="none">清空</button>
+              </div>
+            </div>
+
+            <div class="cfg-block">
+              <div class="cfg-head"><span>目标客户端目录</span></div>
+              <div class="target-list" id="target-list" role="radiogroup" aria-label="目标客户端目录"></div>
+            </div>
+
+            <div class="cfg-block">
+              <div class="cfg-head"><span>自定义技能清单</span></div>
+              <div class="skill-check-grid" id="skill-check-grid" role="group" aria-label="选择要安装的技能"></div>
+            </div>
+          </div>
+
+          <div class="code-window">
+            <div class="code-window-bar">
+              <div class="window-tabs" role="tablist" aria-label="脚本格式切换" id="os-tabs">
+                <span class="window-glider" aria-hidden="true"></span>
+                <button type="button" class="window-tab mono" role="tab" aria-selected="true" data-os="script">install.sh</button>
+                <button type="button" class="window-tab mono" role="tab" aria-selected="false" data-os="unix">macOS手动</button>
+                <button type="button" class="window-tab mono" role="tab" aria-selected="false" data-os="win">PowerShell</button>
+              </div>
+              <button type="button" class="code-copy-btn" id="copy-installer-btn"><span>复制命令</span></button>
+            </div>
+
+            <div id="installer-code-wrap">
+              <pre class="code-pre" id="installer-code"></pre>
+            </div>
+
+            <div class="empty-box" id="installer-empty" hidden>
+              <div>
+                <div class="empty-title">尚未选择任何技能</div>
+                <p class="empty-desc">请在左侧勾选至少 1 项技能，或直接恢复官方全量套件。</p>
+              </div>
+              <button type="button" class="code-copy-btn" id="restore-all-btn"><span>恢复全量8项</span></button>
+            </div>
+
+            <div class="code-window-foot">
+              <span id="installer-target-status">TARGET: ~/.agents/skills</span>
+              <span>安装后新建或刷新会话生效</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Governance & Validation -->
+    <section class="section" id="governance" aria-labelledby="gov-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="section-label">04 / REPOSITORY GOVERNANCE</div>
+            <h2 class="section-title" id="gov-heading">仓库工程约定与自检</h2>
+            <p class="section-desc">
+              本仓库作为持续维护的 canonical source，所有结构、链接、投影与脚本须通过自动化校验。
+            </p>
+          </div>
+        </div>
+
+        <div class="gov-grid">
+          <table class="gov-table">
+            <thead>
+              <tr>
+                <th>工程约束</th>
+                <th>规范要求</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="gov-key">单一语义权威</td>
+                <td class="gov-val">每个技能位于根目录同名目录，以 SKILL.md 作为语义权威，条件性细则下沉至 references/。</td>
+              </tr>
+              <tr>
+                <td class="gov-key">投影不得越权</td>
+                <td class="gov-val">agents/ 仅保存客户端发现或调用投影，严禁扩大技能行为边界、写入权限或隐式触发范围。</td>
+              </tr>
+              <tr>
+                <td class="gov-key">阶段末集中验证</td>
+                <td class="gov-val">改动先完成差异化对抗复审并批量修复，再于交付阶段末尾统一执行验证矩阵。</td>
+              </tr>
+              <tr>
+                <td class="gov-key">公开仓库卫生</td>
+                <td class="gov-val">自动拦截本地绝对路径、凭据密钥、断链相对路径及无效 YAML / TOML / 脚本语法。</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="code-window">
+            <div class="code-window-bar">
+              <span class="mono" style="font-size:12px; color:#cbd5e1;">更新与校验</span>
+              <button type="button" class="code-copy-btn" id="copy-validate-btn"><span>复制命令</span></button>
+            </div>
+            <pre class="code-pre" id="validate-code"><span class="code-line"><span class="ln">1</span><span class="tok-cmd">git pull</span></span>
+<span class="code-line"><span class="ln">2</span><span class="tok-cmd">python3</span> <span class="tok-val">scripts/validate.py</span></span>
+<span class="code-line"><span class="ln">3</span><span class="tok-cmd">bash</span> <span class="tok-val">scripts/install.sh</span> <span class="tok-flag">--verify</span></span></pre>
+            <div class="code-window-foot">
+              <span class="tok-ok">ALL CHECKS PASSED</span>
+              <span>0 broken links</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="footer-emblem" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M5.5 4.5H18.5L16.3 8.1H9.4V11.3H15.4L13.5 14.6H9.4V19.5H5.5V4.5Z" fill="currentColor"/>
+            <polygon points="16.6,13.6 19.6,16.6 16.6,19.6 13.6,16.6" fill="var(--brand)"/>
+          </svg>
+        </span>
+        <div>
+          <div class="footer-motto">Dark Skill Forge · 把判断锻造成规范，把规范熔炼成可验证的交付</div>
+          <div class="footer-meta">MIT License © 2026 dark</div>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a class="btn btn-sm btn-secondary" href="https://github.com/darkmice/dark-skill-forge" target="_blank" rel="noopener noreferrer">GitHub源码</a>
+        <a class="btn btn-sm btn-secondary" href="https://github.com/darkmice/dark-skill-forge/blob/main/INSTALL.md" target="_blank" rel="noopener noreferrer">安装说明</a>
+        <a class="btn btn-sm btn-secondary" href="https://github.com/darkmice/dark-skill-forge/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">维护规范</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="spec-toast" class="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./scripts/app.js"></script>
+</body>
+</html>

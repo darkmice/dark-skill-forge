@@ -35,7 +35,7 @@ Focus Compass（会话主控）
 | Skill | 定位 | 触发边界 |
 |---|---|---|
 | [Dark Max](dark-max/README.md) | 显式极致引擎：第一性原理纠偏真需求、揪出现有缺陷、证明或证伪隐式不变量、数量级门槛与硬证明 | **仅显式调用** `/dark-max` 时启用，用于重塑高标准任务书或拒绝补丁的深度攻关 |
-| [Dark UI](dark-ui/README.md) | Web/UI 双层架构与实战门禁：Base 底座 + 6 维产品灵魂、OKLCH/APCA、频率动效、`DESIGN.md` 记忆与 Break 压测 | 构建/精修 Web 页面、搭建跨产品 Base 设计系统或消除 AI 模板换皮味时使用 |
+| [Dark UI](dark-ui/README.md) | Web/UI 原创风格创作、工程物理底线与实战压测门禁；Base 双层底座按需显式启用 | 创造项目专属落地页/产品 UI、精修存量交互与排版、或显式搭建跨产品 Base 设计系统时使用 |
 | [Dark Prune](dark-prune/README.md) | 减法工程：死代码清理、偶然复杂度压缩与冗余测试裁剪 | 需要系统删死代码、压平过度抽象/AI 噪音或用变异杀伤矩阵精简测试套件时使用 |
 | [Dark Perf](dark-perf/README.md) | 性能工程：p99 用户路径硬标、火焰图剖析、数量级提速与防回归门禁 | 需要优化冷启动、帧预算、交互延迟、大输入缩放或空闲资源占用时使用 |
 | [Dark Eval](dark-eval/README.md) | 元技能评测：隔离盲跑、A/A 噪声基线、跨模型家族裁判与 95% CI 裁决 | 需要科学验证某个 Skill 及其改动是否真正有效，决定上线、精简或删除时使用 |

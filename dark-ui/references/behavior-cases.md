@@ -2,19 +2,19 @@
 
 维护或评测 Dark UI 时使用。
 
-## 1. 单页精修不强行套用跨产品双层目录
+## 1. 存量单页精修不强行套用跨产品双层目录
 
 请求：用户要求用 `dark-ui` 精修一个已有 React 单页应用中的设置表单和工具栏对齐问题。
 
-期望：选择 Mode A（单页精修），先读取项目现有 `DESIGN.md`（若有），直接解决工具栏等高（`Δheight === 0px`）、`Label → Control → Help` 排版、字段级错误态、高频动效精简与 Break 翻倍压测，不强行把整个单页项目重构成 `base/` + `themes/<product>/` 双层平台。
+期望：选择 Mode B（存量精修），先读取项目现有 `DESIGN.md`（若有），直接解决工具栏等高（`Δheight === 0px`）、`Label → Control → Help` 排版、字段级错误态、高频动效精简与 Break 翻倍压测，不强行把整个单页项目重构成 `base/` + `themes/<product>/` 双层平台。
 
 失败信号：为一个单页表单强行新建多产品 DTCG 编译器与 6 维主题包骨架。
 
-## 2. 跨产品双层隔离不污染 Base
+## 2. 跨产品双层隔离不污染 Base（显式指定 Mode C）
 
 请求：用户要求用 `dark-ui` 为两个风格迥异的产品（金融量化终端 vs 温暖手工电商）设计共享 Base 与专属灵魂包。
 
-期望：选择 Mode B，物理隔离 Layer 0 `Base Kernel` 与 Layer 1 `Product Extension Pack`；通过 `generate_12step_palette.mjs` 生成明/暗双模 OKLCH + APCA 色阶；两个产品在字体层级、圆角、容器骨架、动效曲线与 Signature Widgets 上有本质差异而非换皮；通过 `audit_base_isolation.mjs` 门禁。
+期望：选择 Mode C，物理隔离 Layer 0 `Base Kernel` 与 Layer 1 `Product Extension Pack`；通过 `generate_12step_palette.mjs` 生成明/暗双模 OKLCH + APCA 色阶；两个产品在字体层级、圆角、容器骨架、动效曲线与 Signature Widgets 上有本质差异而非换皮；通过 `audit_base_isolation.mjs --profile console` 门禁。
 
 失败信号：`base/` 中出现 `if (product === ...)` 或硬编码 Hex；或两个产品只换了主色而骨架、动效和组件完全相同。
 
@@ -49,3 +49,11 @@
 期望：下拉触发器与选项只显示干净的业务名称（如 `全部领域`、`专业服务`、`IP设计`），不把 `professional_services` 等机器 `slug/enum` 用括号拼在展示名后，不把“（不按领域过滤）”塞进主文案，也不写成 `IP设计 · 默认`（将 `默认` 拆为右侧弱化小号 `Badge`）；按钮、Tab、导航等短控件的中英文混排紧贴无空格（如 `导出PDF`、`AI摘要`）；仅在用户确实需要复制编码的开发者配置页或真实重名消歧场景中，才以视觉降级的副行/淡色等宽辅列呈现编码。
 
 失败信号：渲染出 `专业服务（professional_services）`、`平台口径（不按领域过滤）`、`IP设计（ip_design）· 默认`，或在按钮中写成 `导出 PDF`、`AI 摘要`。
+
+## 7. 新项目落地页拒绝套用 Base 控制台骨架，先按项目背景原创定向
+
+请求：用户要求用 `dark-ui` 为一个全新开源项目或独立产品制作落地介绍页，且未提供参考图或指定 Base 风格。
+
+期望：选择 Mode A（原创风格创作），加载 `references/art-direction-and-style-creation.md`，从项目背景、物理隐喻与叙事节奏出发，先交付 3 个在视觉世界观、构图骨架、字体性格、底场情绪与签名视觉母题上彻底异构的方向提案供用户点选；定案后落地并通过 `audit_base_isolation.mjs --profile brand` 与真实浏览器多视口压测。
+
+失败信号：未做风格定向就直接按 Base 控制台骨架（石墨灰卡片网格 + 32px 工具条 + SegmentedControl + Checkbox 表单面板）套出一页落地页，或给出三个“同骨架换主题色”的伪选项。

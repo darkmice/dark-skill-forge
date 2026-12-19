@@ -1,11 +1,14 @@
 # Dark UI · 暗黑灵韵
 
-**Dark UI（暗黑灵韵）**是 Dark Skill Forge 中的 Web/UI 架构与精修门禁 Skill：将双层 UI 工程体系（Layer 0 `Base Kernel` + Layer 1 `Product Extension Pack`、12 阶 OKLCH/APCA 自动调色、W3C DTCG 编译器、G1–G11 静态审计脚本、33 原语与空间共面/Top-Layer 惰性双铁律、零依赖 WebGL2 `liquid-glass` 资源）与浏览器实战门禁（`DESIGN.md` 双记录否决记忆、频率门控动效、去说明书文案纪律、文案翻倍 Break 压测、无代码盲审与三方案脱困）融为一体。
+**Dark UI（暗黑灵韵）**是 Dark Skill Forge 中的 Web/UI 风格创作与工程门禁 Skill：将**基于项目背景的原创美术指导**（`references/art-direction-and-style-creation.md`、三异构世界观提案）、**底层工程物理与浏览器实战门禁**（`DESIGN.md` 双记录否决记忆、频率门控动效、去说明书文案纪律、分级 G1–G11 静态审计、文案翻倍 Break 压测、无代码盲审与三方案脱困）以及**可选的跨产品 Base-to-Soul 双层底座**融为一体。
 
-## 两种工作模式
+> **核心原则**：Base 只定底层工程物理规范，绝不是新建项目的默认视觉母版；除非用户明确指定搭建或复用跨产品 Base 体系，否则新项目必须根据自身语境创造专属 UI 风格。
 
-- **Mode A · 单页构建 / 存量精修**：不强建跨产品重底座，直接用 `DESIGN.md` 记忆 + 细节红线 + 频率动效 + 浏览器 Break 压测做高完成度交付；
-- **Mode B · 跨产品 Base-to-Soul 双层体系**：物理隔离通用底座与 6 维产品灵魂扩展包，配套 OKLCH 生成器、DTCG 编译器与隔离审计门禁。
+## 三种工作模式
+
+- **Mode A · 原创风格创作（新项目 / 落地页 / 品牌站，默认）**：从项目背景与物理隐喻出发，先交付 3 个视觉世界观完全异构的方向提案供点选，绝不套用 Base 控制台骨架；采用 `--profile brand` 门禁验收；
+- **Mode B · 存量精修与门禁压测**：尊重现有视觉体系，专注对齐、交互、文案、动效与 Break 压测精修；
+- **Mode C · 跨产品 Base-to-Soul 双层底座（按需显式启用）**：物理隔离通用底座与 6 维产品灵魂扩展包，配套 OKLCH 生成器、DTCG 编译器与 `--profile console` 严格隔离审计门禁。
 
 ## 安装
 
@@ -22,6 +25,7 @@ dark-ui/
 ├── agents/
 │   └── openai.yaml
 ├── references/
+│   ├── art-direction-and-style-creation.md
 │   ├── base-32-primitives.md
 │   ├── behavior-cases.md
 │   ├── css-capability-tiers.md
