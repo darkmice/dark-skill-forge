@@ -1,6 +1,20 @@
 ---
 name: focus-compass
+display_name: 专注罗盘
+display_name_en: Focus Compass
 description: 'Focus Compass（专注罗盘）是为需要降低认知负担、快速定位状态的读者设计的显式会话主控：维持低摩擦行动、可恢复进度和诚实验证状态，并在跨端架构任务中条件式加载 CCPM、在实施或审查任务中条件式加载 Dark Tribunal。用户明确调用 Focus Compass、专注罗盘或 /focus-compass 时启用，持续到用户要求停止专注模式。'
+description_zh: 显式会话主控：低摩擦行动、可恢复进度、诚实验证状态，按需联动 CCPM 与 Dark Tribunal。
+description_en: An explicit session controller for low-friction action, resumable progress and honest verification status.
+examples_zh:
+- "开启专注罗盘，帮我推进这个跨端重构"
+- "用专注罗盘恢复上次的任务状态"
+- "退出专注模式"
+examples_en:
+- "Start Focus Compass and drive this cross-platform refactor"
+- "Use Focus Compass to resume my last task state"
+- "Exit focus mode"
+version: 1.0.0
+author: "dark"
 license: MIT
 metadata:
   tags: "Focus, Cognitive Accessibility, Output Style, Productivity"
@@ -45,14 +59,14 @@ Focus Compass 是会话入口和组合根，但不复制另外两个 Skill 的�
 
 ### 路由到 CCPM
 
-命中任一条件时，完整读取并遵循 [CCPM](../ccpm/SKILL.md)：
+命中任一条件时，完整读取并遵循 [CCPM](../ccpm/SKILL.md) 执行**第 1 步升维举证与档位裁决**：
 
-- 同一业务语义横跨多个页面、服务、协议、角色或渠道；
-- 同类问题在不同入口重复出现，或规则、映射、白名单与兼容分支持续增长；
+- 同一业务语义已真实横跨多个独立演进的服务、协议、端或角色并出现漂移；
+- 同类问题在不同入口反复复现，或规则、映射、白名单与兼容分支持续增长；
 - source of truth、owner、授权者、执行者或 verifier 不清晰；
-- 用户要求统一事实源、系统性重构、结构化扩展或明确要求使用 CCPM。
+- 用户明确要求使用 CCPM、统一事实源或系统性重构（但仅作为触发第 1 步核查的信号，不跳过升维举证）。
 
-已确认属于单一 owner、单一路径且没有第二消费者的局部问题，不自动加载 CCPM。若 CCPM 判断不值得升维，接受该结论并执行最小正确路径。
+已确认属于单一 owner、单一路径且没有真实第二消费者的局部问题，不自动加载 CCPM。若 CCPM 裁决为 `Tier 0`（不值得升维）或 `Tier 1`（只需同仓轻收敛），直接接受该结论并执行最小正确路径，不得强行升维到完整 CCPM。
 
 ### 路由到 Dark Tribunal
 

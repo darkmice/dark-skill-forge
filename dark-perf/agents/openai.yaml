@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dark Perf · 暗黑疾速"
+  short_description: "以 p99 与最坏输入立硬标，先剖析瓶颈、实施数量级提速并固化防回归基准"
+  default_prompt: "使用 $dark-perf 对目标路径执行证据驱动的性能优化：先采集基线与火焰图/USE 证据，再实施行为等价提速、统计显著性对比与防回归门禁。"

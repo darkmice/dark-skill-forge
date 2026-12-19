@@ -28,6 +28,17 @@ Focus Compass（会话主控）
 
 代码任务先定义可交付阶段与验证矩阵，但不在每个文件或小修复后反复运行 test、check、lint、typecheck、build 或 E2E。当前阶段实现与 Dark Tribunal 审核/集中修复关闭后，再由 Dark Tribunal 统一执行阶段末验证；失败项批量修复、关闭审查后定向重验。
 
+## 专项工程技能
+
+在三剑客之外，仓库补充四项正交的证据驱动专项技能，与 Dark Tribunal 和 CCPM 协同工作而不复制彼此职责：
+
+| Skill | 定位 | 触发边界 |
+|---|---|---|
+| [Dark Max](dark-max/README.md) | 显式极致引擎：第一性原理纠偏真需求、证明或证伪隐式不变量、数量级门槛与硬证明 | **仅显式调用** `/dark-max` 时启用，用于重塑高标准任务书或拒绝补丁的深度攻关 |
+| [Dark Prune](dark-prune/README.md) | 减法工程：死代码清理、偶然复杂度压缩与冗余测试裁剪 | 需要系统删死代码、压平过度抽象/AI 噪音或用变异杀伤矩阵精简测试套件时使用 |
+| [Dark Perf](dark-perf/README.md) | 性能工程：p99 用户路径硬标、火焰图剖析、数量级提速与防回归门禁 | 需要优化冷启动、帧预算、交互延迟、大输入缩放或空闲资源占用时使用 |
+| [Dark Eval](dark-eval/README.md) | 元技能评测：隔离盲跑、A/A 噪声基线、跨模型家族裁判与 95% CI 裁决 | 需要科学验证某个 Skill 及其改动是否真正有效，决定上线、精简或删除时使用 |
+
 ## 仓库约定
 
 - 每个 Skill 位于仓库根目录下的独立同名目录；
@@ -54,6 +65,10 @@ mkdir -p ~/.agents/skills
 ln -s "$PWD/focus-compass" ~/.agents/skills/focus-compass
 ln -s "$PWD/ccpm" ~/.agents/skills/ccpm
 ln -s "$PWD/dark-tribunal" ~/.agents/skills/dark-tribunal
+ln -s "$PWD/dark-max" ~/.agents/skills/dark-max
+ln -s "$PWD/dark-prune" ~/.agents/skills/dark-prune
+ln -s "$PWD/dark-perf" ~/.agents/skills/dark-perf
+ln -s "$PWD/dark-eval" ~/.agents/skills/dark-eval
 ```
 
 已存在同名文件或目录时，先确认它的真实来源与改动，不要直接覆盖。客户端必须支持 Agent Skills 或扫描 `~/.agents/skills`；安装后通常需要新建或刷新会话。

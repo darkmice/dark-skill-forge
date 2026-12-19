@@ -30,6 +30,7 @@ Dark Tribunal 仍可通过 `Dark Tribunal`、`暗黑裁决庭` 或 `/dark-tribun
 - 对跨端契约、错误码和批量迁移建立覆盖账本，用双向穷举和测试盲区审计证明完整性。
 - Standard / Strict 会先建立“项目属性账本”，识别 i18n、无障碍、主题、鉴权、多租户、SSR、离线缓存、可观测性和代码生成等横切约束，再把受影响属性带入两轮审查。
 - 涉及敏感数据、外部传输、不可信输入或 LLM/RAG/Agent 时，强制建立 security/data-egress 单元：追踪全部 source-to-egress，检查服务端预出口脱敏、注入边界、prompt injection、跨租户 RAG、模型输入输出、日志、向量库和工具调用。
+- 微观代码 diff 审查内置正交猎虫视角（包围函数必读、被删行为不变量审计、语言陷阱、包装器/代理防自重入与二阶盲区扫尾）、`REVIEW.md` 默认分支信任边界防注入、独立三态反证（`CONFIRMED / PLAUSIBLE / REFUTED`）及跨分支 PR 只读保护。
 - 每轮维护不可重置的全局待审队列：前端、后端、共享契约及每个问题都有独立 ID 和状态。修复单个问题不代表整轮完成，所有初始与新增项销账后才能进入下一轮。
 - Standard / Strict 在同一次任务执行中至少完成两轮方法不同的审查，不等待用户再次触发；第二轮只要修改任何任务产物或工作区文件就继续关闭轮，不以轮数代替通过条件。
 - 默认发现问题后直接修复并复审，在审核关闭后的阶段闸门集中验证，不再要求用户回复“修复”；只读要求、高风险动作或真正的业务取舍除外。
@@ -123,9 +124,10 @@ Agent：
 ```text
 [文件:行号] 标题
 严重度：Blocker | High | Medium | Low
-置信度：High | Medium | Low
+归因：新增引入 | 本次重暴露 | 存量遗留
+置信度：High | Medium | Low（独立反证时可注 CONFIRMED | PLAUSIBLE | REFUTED）
+触发路径：具体输入/状态 → 错误输出、崩溃或安全后果
 证据：可复核的代码、日志、测试或复现路径
-影响：触发条件与后果
 建议：最小可行修复或需要的决策
 ```
 
@@ -143,6 +145,7 @@ dark-tribunal/
 └── references/
     ├── visionary-pm.md
     ├── behavior-cases.md
+    ├── diff-bug-hunting.md
     ├── project-attributes.md
     ├── security-data-egress.md
     ├── design-frontend.md
@@ -154,7 +157,8 @@ dark-tribunal/
 - [SKILL.md](SKILL.md)：触发条件、风险模式、核心流程、证据要求和完成门槛；
 - [agents/openai.yaml](agents/openai.yaml)：OpenAI/Codex 的展示与默认提示投影；
 - [references/visionary-pm.md](references/visionary-pm.md)：问题定义、范围、依赖和决策边界；
-- [references/behavior-cases.md](references/behavior-cases.md)：维护与评测 Dark Tribunal 时使用的模式、授权、队列和完成语义场景；
+- [references/behavior-cases.md](references/behavior-cases.md)：维护与评测 Dark Tribunal 时使用的模式、授权、队列、规则信任边界和完成语义场景；
+- [references/diff-bug-hunting.md](references/diff-bug-hunting.md)：代码 diff 猎虫视角、被删行为不变量审计、`REVIEW.md` 默认分支信任边界、三态反证与跨分支 PR 保护；
 - [references/project-attributes.md](references/project-attributes.md)：项目属性发现、属性账本，以及 i18n / l10n 强制核查矩阵；
 - [references/security-data-egress.md](references/security-data-egress.md)：敏感数据分类、全出口脱敏、注入防护和 LLM/RAG/Agent 强制审查矩阵；
 - [references/design-frontend.md](references/design-frontend.md)：UI 与前端实施、审查和验证；

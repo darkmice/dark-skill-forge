@@ -1,4 +1,4 @@
 interface:
   display_name: "CCPM · 规范内核—多投影法"
-  short_description: "从局部症状判断是否需要统一内核，并建立责任边界与可验证多端投影"
-  default_prompt: "使用 $ccpm 处理这项任务，先判断是否值得升维；若值得，再确定规范内核、责任边界、投影、迁移与验证矩阵，并把实施、审核和阶段末集中验证交给 Dark Tribunal。"
+  short_description: "默认不升维、先证再分级（Tier 0 直修 / Tier 1 轻收敛 / Tier 2 完整内核与多投影）"
+  default_prompt: "使用 $ccpm 处理这项任务，先做升维举证并判定 Tier 0 / Tier 1 / Tier 2：单一路径直接退出、简单重复只做轻收敛，仅确认存在真实跨独立消费者漂移时才建立规范内核、投影、迁移与验证矩阵，并交由 Dark Tribunal 实施审查。"

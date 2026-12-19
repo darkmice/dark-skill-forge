@@ -17,7 +17,7 @@ U-*：未知项、假设、待裁决事项
 V-*：阶段边界、完成条件、验证矩阵与 planned/deferred-until-review 状态
 ```
 
-CCPM 判断不值得升维时，明确交接 `not-applicable` 及证据；Dark Tribunal 若仍因实施或审查任务而需要加载，则按自身流程处理局部任务，不虚构 CCPM 产物。
+CCPM 裁决为 `Tier 0`（不值得升维）或 `Tier 1`（仅需同仓轻收敛）时，明确交接 `not-applicable` 或 `tier-1-lightweight` 及依据，不生成 `C-*/I-*/P-*/M-*` 重型台账；Dark Tribunal 若仍因实施或审查任务而需要加载，则按自身流程处理局部任务或轻收敛，不虚构 CCPM 产物。
 
 `V-*` 的阶段边界、完成条件和验证矩阵由 CCPM 定义；交接后 `running / passed / failed / blocked` 状态与实际证据由 Dark Tribunal 写入，Focus Compass 只读投影。
 

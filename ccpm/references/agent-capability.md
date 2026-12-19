@@ -1,6 +1,6 @@
 # CKAP：Agent/Capability 专项
 
-当任务涉及 Agent、LLM、RAG、Tool、Skill、MCP 或模型副作用时，在 CCPM 主流程上使用本专项。浏览器 Agent、WebMCP、页面语义工具、DOM/鼠标/键盘执行、动态工具目录或页面快照另行读取 [Browser Agent 专项](browser-agent.md)。
+仅当任务处于 CCPM **Tier 2**，且涉及 Agent、LLM、RAG、Tool、Skill、MCP 的**多入口复用、真实状态/外部副作用、权限隔离或交互确认**时，在 CCPM 主流程上使用本专项。纯只读、单路径、无副作用的简单 LLM 调用（例如单页面文本摘要、一次性格式转换或单一内部辅助脚本）**不得**套用下方 13 字段 Capability Contract，以免杀鸡用牛刀。浏览器 Agent、WebMCP、页面语义工具、DOM/鼠标/键盘执行、动态工具目录或页面快照另行读取 [Browser Agent 专项](browser-agent.md)。
 
 ## 专项定义
 

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dark Eval · 暗黑评测炉"
+  short_description: "通过隔离盲跑、A/A 噪声基线、跨模型家族裁判与 95% CI 评测 Skill 真实收益"
+  default_prompt: "使用 $dark-eval 对目标 Skill 或其改动设计预注册实验（含 control、aa 与 placebo 组），在隔离沙盒中评测并给出 promote / trim / reject 裁决。"

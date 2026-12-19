@@ -2,7 +2,7 @@
 
 **CCPM（Canonical Core–Projection Method，规范内核—多投影法）**是 Dark Skill Forge“三剑客”中的结构设计 Skill：把跨页面、服务、协议、角色或 Agent 的重复语义，收敛为唯一权威内核、清晰责任边界和可验证 Projection。
 
-它解决的不是“怎样把局部问题说得更大”，而是判断问题是否真的跨越多个消费者；只有值得升维时，才从 Canonical Core 向 UI、API、任务、Agent、缓存、通知等出口生成受控投影。若事实证明问题只有单一 owner、单一路径且没有共享契约，CCPM 会回到最小正确修复。
+它解决的不是“怎样把局部问题说得更大”，而是坚持**“默认不升维，谁主张升维谁举证”**：按 `Tier 0（局部直修）`、`Tier 1（同仓轻收敛）`、`Tier 2（完整 CCPM）` 分级处理。只有事实证明存在真实（非假想）跨独立消费者的语义漂移或权威分裂，且简单共享模块无法解决时，才启动完整 Canonical Core 与受控投影。
 
 ## 在三剑客中的位置
 
@@ -41,7 +41,7 @@ CCPM 仍可通过 `CCPM`、`规范内核—多投影法` 或 `/ccpm` 独立显�
 
 ## 工作流
 
-1. 判断问题是否真的值得升维；
+1. **升维举证与档位裁决（硬退出闸门）**：先判定 `Tier 0（退出直修）` / `Tier 1（同仓轻收敛）` / `Tier 2（完整 CCPM）`；仅 Tier 2 进入后续步骤；
 2. 建立 source、transform、projection、consumer、policy、state、test、docs 和 observability 投影账本；
 3. 选择靠近真实业务 owner、能表达稳定语义的 Canonical Core；
 4. 定义字段权威、不变量、授权、执行、验证与冲突策略；

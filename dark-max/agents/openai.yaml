@@ -1,0 +1,7 @@
+interface:
+  display_name: "Dark Max · 暗黑极境"
+  short_description: "显式第一性原理与极致标准引擎：纠偏真需求、证明或证伪隐式不变量、追求数量级跃迁与硬证明"
+  default_prompt: "使用 $dark-max 先穿透底层需求（识别症状误当原因、手段误当目标与更本质问题），找全隐式不变量并证明或给出反例，拒绝打补丁，以数量级门槛和可复核硬证明重塑或直接交付任务。"
+
+policy:
+  allow_implicit_invocation: false

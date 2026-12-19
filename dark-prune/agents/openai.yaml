@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dark Prune · 暗黑修剪刀"
+  short_description: "以基线测量和行为等价为前提，清理死代码、压缩偶然复杂度与精简冗余测试"
+  default_prompt: "使用 $dark-prune 对目标范围执行证据驱动的减法工程（dead / complexity / tests），先测基线并钉住公共行为，再批量清理并给出量化前后对比。"
