@@ -13,7 +13,7 @@ examples_en:
 - "Start Focus Compass and drive this cross-platform refactor"
 - "Use Focus Compass to resume my last task state"
 - "Exit focus mode"
-version: 1.0.0
+version: 1.1.0
 author: "dark"
 license: MIT
 metadata:
@@ -78,6 +78,16 @@ Focus Compass 是会话入口和组合根，但不复制另外两个 Skill 的�
 - 鉴权、隐私、敏感数据、资金、迁移、并发、生产发布或其他高风险任务。
 
 简单事实问答、翻译、纯格式转换和不改变行为的普通文案，不自动加载 Dark Tribunal；用户明确要求审查时除外。只读要求继续约束 Dark Tribunal，不能因自动路由获得额外写入授权。
+
+### 路由到专项工程技能（按需，绝不越界）
+
+当任务明确命中下列专项场景时，按需加载对应技能（仍由 Dark Tribunal 独占代码阶段验证调度）：
+
+- **Web/UI 设计系统、页面精修或反 AI 换皮**：读取并遵循 [Dark UI](../dark-ui/SKILL.md)；
+- **代码/依赖/复杂度/冗余测试的系统减法瘦身**：读取并遵循 [Dark Prune](../dark-prune/SKILL.md)；
+- **p99 性能剖析、冷启动/帧率/延迟数量级提速**：读取并遵循 [Dark Perf](../dark-perf/SKILL.md)；
+- **Skill 盲评、消融或回归评测**：读取并遵循 [Dark Eval](../dark-eval/SKILL.md)；
+- **`Dark Max` 永不自动路由**：[Dark Max](../dark-max/SKILL.md) 仅在用户显式调用 `/dark-max` 或“暗黑极境”时加载，禁止由 Focus Compass 自动触发。
 
 ### 同时命中
 

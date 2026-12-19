@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Local agent / packaging artifacts
+.workbuddy/
+dist/
+*.zip

@@ -30,11 +30,12 @@ Focus Compass（会话主控）
 
 ## 专项工程技能
 
-在三剑客之外，仓库补充四项正交的证据驱动专项技能，与 Dark Tribunal 和 CCPM 协同工作而不复制彼此职责：
+在三剑客之外，仓库补充五项正交的证据驱动专项技能，与 Dark Tribunal 和 CCPM 协同工作而不复制彼此职责：
 
 | Skill | 定位 | 触发边界 |
 |---|---|---|
-| [Dark Max](dark-max/README.md) | 显式极致引擎：第一性原理纠偏真需求、证明或证伪隐式不变量、数量级门槛与硬证明 | **仅显式调用** `/dark-max` 时启用，用于重塑高标准任务书或拒绝补丁的深度攻关 |
+| [Dark Max](dark-max/README.md) | 显式极致引擎：第一性原理纠偏真需求、揪出现有缺陷、证明或证伪隐式不变量、数量级门槛与硬证明 | **仅显式调用** `/dark-max` 时启用，用于重塑高标准任务书或拒绝补丁的深度攻关 |
+| [Dark UI](dark-ui/README.md) | Web/UI 双层架构与实战门禁：Base 底座 + 6 维产品灵魂、OKLCH/APCA、频率动效、`DESIGN.md` 记忆与 Break 压测 | 构建/精修 Web 页面、搭建跨产品 Base 设计系统或消除 AI 模板换皮味时使用 |
 | [Dark Prune](dark-prune/README.md) | 减法工程：死代码清理、偶然复杂度压缩与冗余测试裁剪 | 需要系统删死代码、压平过度抽象/AI 噪音或用变异杀伤矩阵精简测试套件时使用 |
 | [Dark Perf](dark-perf/README.md) | 性能工程：p99 用户路径硬标、火焰图剖析、数量级提速与防回归门禁 | 需要优化冷启动、帧预算、交互延迟、大输入缩放或空闲资源占用时使用 |
 | [Dark Eval](dark-eval/README.md) | 元技能评测：隔离盲跑、A/A 噪声基线、跨模型家族裁判与 95% CI 裁决 | 需要科学验证某个 Skill 及其改动是否真正有效，决定上线、精简或删除时使用 |
@@ -45,7 +46,7 @@ Focus Compass（会话主控）
 - `SKILL.md` 是该 Skill 的规范入口，条件性细节放入 `references/`；
 - `agents/` 只存放不同 Agent 客户端的发现或调用投影；
 - 本仓库是持续维护的 canonical source，已存在的独立仓库作为发行镜像保留；
-- 新 Skill 必须先完成差异化复审，再在阶段末完成结构校验和行为场景验证，才可称为可用。
+- 新 Skill 必须先完成差异化复审，再在阶段末运行 `python3 scripts/validate.py` 完成结构/链接/脚本校验与行为场景验证，才可称为可用。
 
 具体维护规则见 [AGENTS.md](AGENTS.md)。
 
@@ -66,6 +67,7 @@ ln -s "$PWD/focus-compass" ~/.agents/skills/focus-compass
 ln -s "$PWD/ccpm" ~/.agents/skills/ccpm
 ln -s "$PWD/dark-tribunal" ~/.agents/skills/dark-tribunal
 ln -s "$PWD/dark-max" ~/.agents/skills/dark-max
+ln -s "$PWD/dark-ui" ~/.agents/skills/dark-ui
 ln -s "$PWD/dark-prune" ~/.agents/skills/dark-prune
 ln -s "$PWD/dark-perf" ~/.agents/skills/dark-perf
 ln -s "$PWD/dark-eval" ~/.agents/skills/dark-eval

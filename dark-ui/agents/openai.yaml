@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dark UI · 暗黑灵韵"
+  short_description: "跨产品 Base-to-Soul UI 双层架构、频率门控动效、DESIGN.md 记忆与浏览器压测门禁"
+  default_prompt: "使用 $dark-ui 执行 Web/UI 设计、重构或精修：先选单页精修或跨产品双层模式、读取 DESIGN.md 记忆，守住几何等高/Top-Layer 惰性/频率动效与反同质化红线，并完成浏览器 Break 压测与门禁验收。"

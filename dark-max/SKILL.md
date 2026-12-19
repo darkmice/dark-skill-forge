@@ -2,9 +2,9 @@
 name: dark-max
 display_name: 暗黑极境
 display_name_en: Dark Max
-description: "Dark Max（暗黑极境）是显式触发的第一性原理与极致标准任务引擎：先穿透底层需求（揪出症状误当原因、手段误当目标与更值得解决的问题），再找全隐式不变量并形式化证明或构造反例，拒绝打补丁，按真实基线立数量级门槛（如 10–100x 性能跃迁或零缺陷）并以机器可验的硬证明收口。仅在用户显式调用 /dark-max、dark-max 或“暗黑极境”时启用，绝不自动触发以免对普通局部任务过度拔高。"
-description_zh: "显式极致引擎：第一性原理重审真问题、证明或证伪隐式不变量、拒绝补丁，以数量级门槛与硬证明交付。"
-description_en: "Explicit first-principles and maximum-bar engine: challenge symptoms vs causes, prove or refute implicit invariants, reject patches, and target order-of-magnitude gains with hard proof."
+description: "Dark Max（暗黑极境）是显式触发的第一性原理与极致标准任务引擎：先穿透底层需求（揪出症状误当原因、手段误当目标与更值得解决的问题），主动暴露现有功能的隐藏 Bug 与明显改进点，找全隐式不变量并形式化证明或构造反例，在严守现有功能零退化的前提下拒绝打补丁，按真实基线立数量级门槛（如 10–100x 性能跃迁或零缺陷）并以机器可验的硬证明收口。仅在用户显式调用 /dark-max、dark-max 或“暗黑极境”时启用，绝不自动触发以免对普通局部任务过度拔高。"
+description_zh: "显式极致引擎：第一性原理重审真问题、揪出现有缺陷与改进点、证明或证伪隐式不变量，在零退化前提下以数量级门槛与硬证明交付。"
+description_en: "Explicit first-principles and maximum-bar engine: challenge symptoms vs causes, surface hidden bugs and improvements, prove or refute implicit invariants, preserve existing behavior, and target order-of-magnitude gains with hard proof."
 examples_zh:
 - "/dark-max 重构这套任务调度器，不要打补丁，把吞吐和尾延迟拉到极限"
 - "用 dark-max 先重审我这个需求有没有把手段当目标，再给出第一性原理方案"
@@ -13,7 +13,7 @@ examples_en:
 - "/dark-max redesign this scheduler from first principles instead of patching it"
 - "Use dark-max to check whether my request confuses symptoms with causes before proposing a design"
 - "Use dark-max to rewrite this task into an order-of-magnitude engineering spec with hard proof"
-version: 1.0.0
+version: 1.1.0
 author: "dark"
 license: MIT
 ---
@@ -26,16 +26,18 @@ license: MIT
 
 收到任务后，按以下四步执行，不堆砌空洞流程套话：
 
-### 1. 穿透底层需求（先质疑题目本身）
+### 1. 穿透底层需求与现状体检（先质疑题目，再审视现状）
 
 动手前先回答并直说：
 - **底层目标**：用户真正想解决的本质问题是什么？仓库/系统其他地方是否也存在同类问题？
 - **纠偏**：当前描述是否把**症状误认为原因**、把**手段误认为目标**？
-- **更高价值问题**：如果存在更本质、更值得解决的问题，直接指出来并说明原因，不顺着错误前提往下打补丁。
+- **更高价值问题**：如果存在更本质、更值得解决的问题，直接指出来并说明原因，不顺着错误前提往下打补丁；
+- **现有功能缺陷与改进面**：读取真实实现与调用链时，主动排查现有功能是否已存在隐藏 Bug、破损的隐式不变量、边界漏洞或明显设计债——属于同一根因的在方案中一并根治，属于独立模块的单独列出“位置 + 触发反例/影响 + 建议改进”，既不视而不见，也不擅自越界大改。
 
-### 2. 第一性原理与隐式不变量
+### 2. 第一性原理、隐式不变量与零退化基线
 
 - 抛开现有历史包袱与补丁思路，从第一性原理推导出最本质的架构、算法或数据模型；
+- **严守现有功能零退化**：修改前先识别并锁定现有正常功能的公共契约、边界行为与回归测试基线（必要时补齐 characterization tests）；任何激进重构或性能优化不得静默破坏既有正常功能；若本质方案确实需要打破旧兼容，必须先显式披露破坏面与迁移路径并请用户拍板；
 - 显式列出该方案依赖的**全部隐式不变量**（状态合法性、守恒关系、单调性、并发与顺序、权限与隔离边界）；
 - 对每条核心不变量给出**形式化/确定性推导证明**，或主动构造**反例**证伪当前实现或旧方案的隐含假设。
 
@@ -54,7 +56,8 @@ license: MIT
 ## 授权与克制边界
 
 - **仅显式调用生效**：用户未明确调用 `dark-max` / `暗黑极境` 时，严禁隐式加载本 Skill；
-- **纠偏不越权**：发现更值得解决的底层问题且会显著改变产品/业务范围时，先指出并请用户拍板，再改方向；
+- **不破坏现有功能**：除非用户明确批准破坏性变更，否则必须以现有行为测试/契约回归证明零退化；
+- **纠偏与扩面分流**：发现更值得解决的底层问题或独立模块的既有 Bug/改进点，若会改变产品语义或显著扩大范围，先给出证据与最小方案请用户拍板；
 - **只读优先**：用户要求仅分析或仅重写 prompt 时，严格保持只读。
 
 维护或评测本 Skill 时，使用 [行为场景](references/behavior-cases.md)。

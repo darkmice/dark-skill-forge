@@ -13,7 +13,7 @@ examples_en:
 - "Run a two-round adversarial review of this refactor with Dark Tribunal"
 - "Start Dark Tribunal in strict mode to accept this payment feature"
 - "Fix this bug and close the verification loop using the Dark Tribunal workflow"
-version: 1.1.1
+version: 1.1.2
 author: "dark"
 license: MIT
 ---
@@ -233,7 +233,7 @@ Focus Compass 只控制路由和呈现，不改变本 Skill 的审查范围、�
 
 **对外交付压缩规则**：
 - 最终回复默认只输出：**1) 审查结论与模式/范围**、**2) 去重后的真实发现（每条只写一次，含归因与触发路径；无缺陷则用标准“未发现问题”四行块直接收口）**、**3) 验证结果/未验证边界与残余风险**、**4) 一行审查凭证摘要**（含轮次、方法差异、属性与对账结果）。
-- **禁止**在摘要、第一轮、第二轮、结论里把同一缺陷反复重写多遍；**禁止**对小范围 diff 堆砌空白账本表、无影响维度说明或推演式“潜在建议”冲淡核心结论。
+- **禁止**在摘要、第一轮、第二轮、结论里把同一缺陷反复重写多遍；**禁止**对小范围 diff 堆砌空白账本表、无影响维度说明或推演式“潜在建议”冲淡核心结论；**小范围交付默认隐藏 `N/A` 角色清单，且严禁把内部 `references/*.md` 文件名或不可读路径作为审查发现倾倒给用户**。
 - 仅在跨端多文件大改动、存在未关闭阻塞/`unknown` 属性/复杂安全出口，或用户明确要求完整审计台账时，展开完整账本表格与逐轮明细。
 
 ## 审查证据与严重度

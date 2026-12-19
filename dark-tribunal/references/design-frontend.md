@@ -79,6 +79,7 @@
 - 类型检查、lint 或构建；
 - 真实浏览器操作；
 - 关键视口截图或可访问性检查；
+- 若项目维护 `DESIGN.md`，核对未违背 `Rejected` 否决项与 `ban:` / `verb:` / `freq:` 规则，并在 `1440 / 768 / 390` 视口做文案长度翻倍与超长数据 Break 压测（涉及完整设计系统或深度 UI 重构时衔接 [Dark UI](../../dark-ui/SKILL.md)）；
 - 项目支持 i18n 时至少两个差异明显的 locale、missing key/fallback，以及适用的 RTL 或文本膨胀场景；
 - 对无法运行项目时的静态调用链推导。
 
