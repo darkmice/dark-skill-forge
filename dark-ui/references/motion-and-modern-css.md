@@ -142,3 +142,9 @@ dialog.base-dialog[open]:where(:not([data-closing])) {
    - 定位为 Base 底座之上的**可选能力**（Opt-in），**严禁**替代常规表单/工具栏 `<Button>`；单屏最多出现 **1 个**高价值主 CTA（如部署、支付确认、里程碑提交）；
    - 直接采用 MIT `liquid-glass` 的 WebGL2 SDF 液滴拉丝融合 + 鼠标追踪 Fresnel 玻璃折射 + 径向 `from: 'center'` Distortion Wave（与主题光幕共用同一套引擎模块、零重复依赖）；
    - 若原版内部文字节点带 `aria-hidden="true"`，业务接入时必须显式提供 `aria-label`，保障 AX 读屏与自动化可访问性。
+7. **Top-Layer 浮层叠加与模态惰性（Inert）双铁律**：
+   - 当 `Dialog` / `Drawer` / `AlertDialog` 使用原生 `dialog.showModal()` 进入 Top Layer 后，任何常规 `document.body` 元素即使设满 `z-index` 也会被压在下面，且浏览器会把最顶层 `<dialog>` 之外的所有 DOM 树标记为惰性（`inert`），导致挂在 `document.body` 的下拉即便 `showPopover()` 也会“看得到但点不中”。
+   - **根治做法**：Base 层所有浮出原语（`Select`、`Popover`、`Popconfirm`、`Tooltip`、`Toast`）必须先挂载到 `anchor.closest("dialog[open]") ?? topOpenDialog ?? document.body` 再调用 `popover="manual"` + `showPopover()`（关闭 `<dialog>` 前将全局单例迁回外层）；CSS 重置 `inset: auto; margin: 0; border: none;`；捕获阶段拦截 `Escape` 只关浮层不误关抽屉；关闭 `<dialog>` 先置 `data-closing="true"` 走完淡出动画（保持 `[open]` 与 `display: flex; overflow: hidden;` 不断裂）再 `dialog.close()`。
+8. **确认浮层分级（行内 `Popconfirm` vs 全局 `AlertDialog`）**：
+   - 列表、表格、表单行内的局部删除/停用**严禁弹出全屏模态 Modal** 打断焦点，必须使用锚定在触发按钮旁的轻量化 Top-Layer `Popconfirm`；
+   - 全屏模态 `AlertDialog` 仅用于不可逆或影响全局/线上的高危决策（全量上线、紧急回滚、批量封禁/补偿）。
