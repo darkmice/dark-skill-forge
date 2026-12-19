@@ -1,24 +1,24 @@
-# CCPM
+# Dark CCPM
 
-**CCPM（Canonical Core–Projection Method，规范内核—多投影法）**是 Dark Skill Forge“三剑客”中的结构设计 Skill：把跨页面、服务、协议、角色或 Agent 的重复语义，收敛为唯一权威内核、清晰责任边界和可验证 Projection。
+**Dark CCPM（暗黑CCPM / Canonical Core–Projection Method，规范内核—多投影法）**是 Dark Skill Forge“三剑客”中的结构设计 Skill：把跨页面、服务、协议、角色或 Agent 的重复语义，收敛为唯一权威内核、清晰责任边界和可验证 Projection。
 
 它解决的不是“怎样把局部问题说得更大”，而是坚持**“默认不升维，谁主张升维谁举证”**：按 `Tier 0（局部直修）`、`Tier 1（同仓轻收敛）`、`Tier 2（完整 CCPM）` 分级处理。只有事实证明存在真实（非假想）跨独立消费者的语义漂移或权威分裂，且简单共享模块无法解决时，才启动完整 Canonical Core 与受控投影。
 
 ## 在三剑客中的位置
 
 ```text
-Focus Compass（会话主控与呈现）
-└─ 跨端、重复规则、事实源或责任不清 ─→ CCPM（结构与迁移边界）
+Dark Compass（会话主控与呈现）
+└─ 跨端、重复规则、事实源或责任不清 ─→ Dark CCPM（结构与迁移边界）
                                       └─ 需要实施或审查 ─→ Dark Tribunal
 ```
 
-- [Focus Compass](../focus-compass/SKILL.md) 根据任务条件加载 CCPM，并向用户呈现当前状态；
-- CCPM 负责 Canonical Core、Invariant、责任边界、Projection 和迁移门槛；
+- [Dark Compass](../dark-compass/SKILL.md) 根据任务条件加载 Dark CCPM，并向用户呈现当前状态；
+- Dark CCPM 负责 Canonical Core、Invariant、责任边界、Projection 和迁移门槛；
 - [Dark Tribunal](../dark-tribunal/SKILL.md) 负责实现、风险分级、对抗审查和阶段末集中验证；
-- CCPM 的投影账本与 Dark Tribunal 的审查队列保持独立，Focus Compass 不创建第三份事实源；
+- Dark CCPM 的投影账本与 Dark Tribunal 的审查队列保持独立，Dark Compass 不创建第三份事实源；
 - 自动路由只选择工作方法，不扩大任务范围、写权限、外部副作用或用户授权。
 
-CCPM 仍可通过 `CCPM`、`规范内核—多投影法` 或 `/ccpm` 独立显式调用，不要求先启用 Focus Compass。
+Dark CCPM 仍可通过 `Dark CCPM`、`暗黑CCPM`、`/dark-ccpm`（兼容 `CCPM`、`规范内核—多投影法` 或 `/ccpm`）独立显式调用，不要求先启用 Dark Compass。
 
 ## 解决什么问题
 
@@ -61,7 +61,7 @@ CCPM 只规定“验证哪些不变量和 Projection”，不与 Dark Tribunal �
 git clone https://github.com/darkmice/dark-skill-forge.git
 cd dark-skill-forge
 mkdir -p ~/.agents/skills
-ln -s "$PWD/ccpm" ~/.agents/skills/ccpm
+ln -s "$PWD/dark-ccpm" ~/.agents/skills/dark-ccpm
 ```
 
 已存在同名文件或目录时，先确认来源与本地改动，不要直接覆盖。客户端必须支持 Agent Skills 或扫描 `~/.agents/skills`；安装后通常需要新建或刷新会话。
@@ -91,7 +91,7 @@ Agent：
 ## 目录结构
 
 ```text
-ccpm/
+dark-ccpm/
 ├── README.md
 ├── SKILL.md
 ├── agents/
@@ -117,10 +117,10 @@ ccpm/
 [MIT](../LICENSE) © 2026 dark
 
 ---
-**CCPM · 规范内核—多投影法**
+**Dark CCPM · 暗黑CCPM（规范内核—多投影法）**
 
 让每一次复杂变更，都从唯一事实内核投影为一致交付。
 
-[GitHub: darkmice/dark-skill-forge/ccpm](https://github.com/darkmice/dark-skill-forge/tree/main/ccpm)
+[GitHub: darkmice/dark-skill-forge/dark-ccpm](https://github.com/darkmice/dark-skill-forge/tree/main/dark-ccpm)
 
 —— dark

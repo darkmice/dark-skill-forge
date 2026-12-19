@@ -23,7 +23,7 @@ const state = {
   heroPreset: 'all',
   route: 'simple',
   filter: 'all',
-  activeSlug: 'focus-compass',
+  activeSlug: 'dark-compass',
   selected: new Set(PRESETS.all),
   targetId: 'agents',
   osMode: 'script',

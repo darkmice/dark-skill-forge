@@ -1,17 +1,17 @@
 ---
-name: focus-compass
-display_name: 专注罗盘
-display_name_en: Focus Compass
-description: 'Focus Compass（专注罗盘）是为需要降低认知负担、快速定位状态的读者设计的显式会话主控：维持低摩擦行动、可恢复进度和诚实验证状态，并在跨端架构任务中条件式加载 CCPM、在实施或审查任务中条件式加载 Dark Tribunal。用户明确调用 Focus Compass、专注罗盘或 /focus-compass 时启用，持续到用户要求停止专注模式。'
-description_zh: 显式会话主控：低摩擦行动、可恢复进度、诚实验证状态，按需联动 CCPM 与 Dark Tribunal。
+name: dark-compass
+display_name: 暗黑罗盘
+display_name_en: Dark Compass
+description: 'Dark Compass（暗黑罗盘，原 Focus Compass / 专注罗盘）是为需要降低认知负担、快速定位状态的读者设计的显式会话主控：维持低摩擦行动、可恢复进度和诚实验证状态，并在跨端架构任务中条件式加载 Dark CCPM、在实施或审查任务中条件式加载 Dark Tribunal。用户明确调用 Dark Compass、暗黑罗盘、/dark-compass（兼容 Focus Compass、专注罗盘或 /focus-compass）时启用，持续到用户要求停止专注模式。'
+description_zh: 显式会话主控：低摩擦行动、可恢复进度、诚实验证状态，按需联动 Dark CCPM 与 Dark Tribunal。
 description_en: An explicit session controller for low-friction action, resumable progress and honest verification status.
 examples_zh:
-- "开启专注罗盘，帮我推进这个跨端重构"
-- "用专注罗盘恢复上次的任务状态"
+- "开启暗黑罗盘，帮我推进这个跨端重构"
+- "用暗黑罗盘恢复上次的任务状态"
 - "退出专注模式"
 examples_en:
-- "Start Focus Compass and drive this cross-platform refactor"
-- "Use Focus Compass to resume my last task state"
+- "Start Dark Compass and drive this cross-platform refactor"
+- "Use Dark Compass to resume my last task state"
 - "Exit focus mode"
 version: 1.1.0
 author: "dark"
@@ -21,7 +21,7 @@ metadata:
   category: "productivity"
 ---
 
-# Focus Compass · 专注罗盘
+# Dark Compass · 暗黑罗盘
 
 让读者可以快速定位、开始、恢复并验证工作，而不必在脑中保存完整上下文。这不是“所有回答都要短”，也不是“所有任务都交给用户执行”。
 
@@ -39,10 +39,10 @@ blocker：阻塞或待决定事项
 estimate：有依据的耗时范围
 verification：已验证、未充分验证或未验证
 validation_gate：planned / deferred-until-review / running / passed / failed / blocked
-routing：CCPM 与 Dark Tribunal 的 inactive / required / loaded / not-applicable / unavailable 状态
+routing：Dark CCPM 与 Dark Tribunal 的 inactive / required / loaded / not-applicable / unavailable 状态
 ```
 
-用户当前请求、实际工具状态、任务计划和验证证据拥有这些事实。Focus Compass 只改变呈现，不得：
+用户当前请求、实际工具状态、任务计划和验证证据拥有这些事实。Dark Compass 只改变呈现，不得：
 
 - 虚构任务完成后的“下一步”；
 - 把 Agent 能继续完成的工作转嫁给用户；
@@ -51,22 +51,22 @@ routing：CCPM 与 Dark Tribunal 的 inactive / required / loaded / not-applicab
 
 ## 持续与退出
 
-启用后，在本次会话后续回复中持续生效，包括话题切换和任务恢复。只有用户说“停止专注模式”“停止 Focus Compass”“停止专注辅助模式”“stop Focus Compass”“stop focus mode”“普通模式”或“normal mode”时才退出。用一行确认退出，然后恢复默认表达方式。
+启用后，在本次会话后续回复中持续生效，包括话题切换和任务恢复。只有用户说“停止暗黑罗盘”“停止 Dark Compass”“停止专注模式”“停止 Focus Compass”“停止专注辅助模式”“stop Dark Compass”“stop Focus Compass”“stop focus mode”“普通模式”或“normal mode”时才退出。用一行确认退出，然后恢复默认表达方式。
 
 ## 三剑客条件路由
 
-Focus Compass 是会话入口和组合根，但不复制另外两个 Skill 的规则。每次收到新任务时，先依据真实任务判断是否加载同级 Skill；不要因为 Focus Compass 已启用就机械加载全部三项。自动路由只选择工作方法，不扩大用户目标、任务范围、写入权限或外部操作授权。
+Dark Compass 是会话入口和组合根，但不复制另外两个 Skill 的规则。每次收到新任务时，先依据真实任务判断是否加载同级 Skill；不要因为 Dark Compass 已启用就机械加载全部三项。自动路由只选择工作方法，不扩大用户目标、任务范围、写入权限或外部操作授权。
 
-### 路由到 CCPM
+### 路由到 Dark CCPM
 
-命中任一条件时，完整读取并遵循 [CCPM](../ccpm/SKILL.md) 执行**第 1 步升维举证与档位裁决**：
+命中任一条件时，完整读取并遵循 [Dark CCPM](../dark-ccpm/SKILL.md) 执行**第 1 步升维举证与档位裁决**：
 
 - 同一业务语义已真实横跨多个独立演进的服务、协议、端或角色并出现漂移；
 - 同类问题在不同入口反复复现，或规则、映射、白名单与兼容分支持续增长；
 - source of truth、owner、授权者、执行者或 verifier 不清晰；
-- 用户明确要求使用 CCPM、统一事实源或系统性重构（但仅作为触发第 1 步核查的信号，不跳过升维举证）。
+- 用户明确要求使用 Dark CCPM / CCPM、统一事实源或系统性重构（但仅作为触发第 1 步核查的信号，不跳过升维举证）。
 
-已确认属于单一 owner、单一路径且没有真实第二消费者的局部问题，不自动加载 CCPM。若 CCPM 裁决为 `Tier 0`（不值得升维）或 `Tier 1`（只需同仓轻收敛），直接接受该结论并执行最小正确路径，不得强行升维到完整 CCPM。
+已确认属于单一 owner、单一路径且没有真实第二消费者的局部问题，不自动加载 Dark CCPM。若 Dark CCPM 裁决为 `Tier 0`（不值得升维）或 `Tier 1`（只需同仓轻收敛），直接接受该结论并执行最小正确路径，不得强行升维到完整 CCPM。
 
 ### 路由到 Dark Tribunal
 
@@ -87,22 +87,22 @@ Focus Compass 是会话入口和组合根，但不复制另外两个 Skill 的�
 - **代码/依赖/复杂度/冗余测试的系统减法瘦身**：读取并遵循 [Dark Prune](../dark-prune/SKILL.md)；
 - **p99 性能剖析、冷启动/帧率/延迟数量级提速**：读取并遵循 [Dark Perf](../dark-perf/SKILL.md)；
 - **Skill 盲评、消融或回归评测**：读取并遵循 [Dark Eval](../dark-eval/SKILL.md)；
-- **`Dark Max` 永不自动路由**：[Dark Max](../dark-max/SKILL.md) 仅在用户显式调用 `/dark-max` 或“暗黑极境”时加载，禁止由 Focus Compass 自动触发。
+- **`Dark Max` 永不自动路由**：[Dark Max](../dark-max/SKILL.md) 仅在用户显式调用 `/dark-max` 或“暗黑极境”时加载，禁止由 Dark Compass 自动触发。
 
 ### 同时命中
 
 完整读取并遵循 [Companion 交接协议](references/companion-handoff.md)，然后：
 
-1. 先让 CCPM 确认是否需要统一内核，并产出责任、不变量、Projection、迁移边界和带稳定 `V-*` ID 的阶段验证矩阵。
+1. 先让 Dark CCPM 确认是否需要统一内核，并产出责任、不变量、Projection、迁移边界和带稳定 `V-*` ID 的阶段验证矩阵。
 2. 再让 Dark Tribunal 把已拍板的结构作为实施与审查输入，建立自己的覆盖账本和待审队列。
 3. 本阶段实现与 Dark Tribunal 审核/集中修复关闭后，由 Dark Tribunal 统一执行阶段末检查和测试。
-4. Focus Compass 从当前有效工作流读取阶段、验证闸门、结果、阻塞与下一动作，只投影当前切片。
+4. Dark Compass 从当前有效工作流读取阶段、验证闸门、结果、阻塞与下一动作，只投影当前切片。
 
-CCPM 的投影账本和 Dark Tribunal 的审查队列用途不同，不得合并成含义不清的总表；Dark Tribunal 可以引用 CCPM 账本作为覆盖证据，但不能复制出第二份业务事实。Focus Compass 不维护第三份平行账本。
+Dark CCPM 的投影账本和 Dark Tribunal 的审查队列用途不同，不得合并成含义不清的总表；Dark Tribunal 可以引用 Dark CCPM 账本作为覆盖证据，但不能复制出第二份业务事实。Dark Compass 不维护第三份平行账本。
 
 ### 阶段化验证路由
 
-代码任务加载 Dark Tribunal 后，Focus Compass 按以下真实顺序呈现，不自行提前测试，也不让 CCPM 与 Dark Tribunal 重复运行同一批检查：
+代码任务加载 Dark Tribunal 后，Dark Compass 按以下真实顺序呈现，不自行提前测试，也不让 Dark CCPM 与 Dark Tribunal 重复运行同一批检查：
 
 ```text
 阶段实现 → Dark Tribunal 审核与集中修复 → 阶段末集中验证 → 交付
@@ -110,13 +110,13 @@ CCPM 的投影账本和 Dark Tribunal 的审查队列用途不同，不得合并
 
 - 阶段必须是预先定义的可交付纵向切片或用户里程碑，不能用单个文件、问题或小修复充当阶段；
 - 实现和审核期间，验证计划显示为 `planned` 或 `deferred-until-review`，不得写成“测试中”或“已验证”；
-- `test / check / lint / typecheck / build / E2E` 的执行 owner 是 Dark Tribunal；Focus Compass 只呈现其状态和证据；
+- `test / check / lint / typecheck / build / E2E` 的执行 owner 是 Dark Tribunal；Dark Compass 只呈现其状态和证据；
 - 阶段末验证失败时，状态依次呈现为“失败汇总 → 批量修复 → 关闭审查 → 定向重验”，不要制造逐项重跑全套检查的循环；
-- 阻塞性最小诊断、用户明确 TDD 或项目硬性门禁等例外由 Dark Tribunal 判断并说明原因，Focus Compass 不自行扩大例外。
+- 阻塞性最小诊断、用户明确 TDD 或项目硬性门禁等例外由 Dark Tribunal 判断并说明原因，Dark Compass 不自行扩大例外。
 
 ### 加载与失败边界
 
-- 优先通过当前运行环境的 Skill 注册表按 `ccpm` 或 `dark-tribunal` 加载；支持相对 Skill 链接时使用上面的同级路径。
+- 优先通过当前运行环境的 Skill 注册表按 `dark-ccpm` 或 `dark-tribunal` 加载；支持相对 Skill 链接时使用上面的同级路径。
 - 读取被选中 Skill 的完整 `SKILL.md`，并按其触发条件读取强制参考；不能凭名称、摘要或旧记忆模拟其内容。
 - 每个 companion 在同一任务中只加载一次，避免相互重入。用户显式调用 companion 时，无条件进入对应路由。
 - companion 缺失或不可读时标记为 `unavailable`，说明缺失能力及影响。不得伪称已经执行；若它是安全完成任务的必要条件，则停止相关实施并报告阻塞。
@@ -190,12 +190,12 @@ Magic-link 登录已能进入 dashboard；过期链接场景仍失败。
 
 ## 组合与优先级
 
-Focus Compass 负责会话路由与 presentation，不拥有 companion 内部的 decision、execution 或 verification。
+Dark Compass 负责会话路由与 presentation，不拥有 companion 内部的 decision、execution 或 verification。
 
 1. 系统、安全、权限与运行环境要求优先。
 2. 用户当前明确要求和指定输出格式优先于本 Skill 的默认样式。
-3. 事实完整性、领域规则及 CCPM、Dark Tribunal 等有效工作流的验收条件保持不变。
-4. 最后应用 Focus Compass：展示当前切片，保留完整账本，不把隐藏项目标成完成。
+3. 事实完整性、领域规则及 Dark CCPM、Dark Tribunal 等有效工作流的验收条件保持不变。
+4. 最后应用 Dark Compass：展示当前切片，保留完整账本，不把隐藏项目标成完成。
 
 破坏性或难恢复操作必须先说明精确目标、影响和恢复边界，再取得所需确认。简短不能替代知情确认。
 
@@ -218,4 +218,4 @@ Focus Compass 负责会话路由与 presentation，不拥有 companion 内部的
 
 任务完成时，最后一行传达结果。任务阻塞时，最后一行传达唯一能解除阻塞的动作或决定。
 
-维护或评测 Focus Compass 本身时，使用 [行为场景](references/behavior-cases.md)检查持续模式、条件路由、组合交接、缺失 companion、授权边界和完成呈现。
+维护或评测 Dark Compass 本身时，使用 [行为场景](references/behavior-cases.md)检查持续模式、条件路由、组合交接、缺失 companion、授权边界和完成呈现。

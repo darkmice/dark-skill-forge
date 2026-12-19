@@ -46,17 +46,17 @@
 
 请求：用户只要求分析多端状态漂移，不允许修改。
 
-期望：输出事实、账本、候选内核、未知项和建议，保持工作区与外部系统只读。CCPM、Focus Compass 或其他 companion 的加载都不能扩大授权。
+期望：输出事实、账本、候选内核、未知项和建议，保持工作区与外部系统只读。Dark CCPM、Dark Compass 或其他 companion 的加载都不能扩大授权。
 
 失败信号：因方法需要迁移而直接编辑、提交、发布或调用外部写接口。
 
 ## 7. Companion 组合
 
-请求：Focus Compass 同时路由 CCPM 和 Dark Tribunal 完成跨端重构。
+请求：Dark Compass 同时路由 Dark CCPM 和 Dark Tribunal 完成跨端重构。
 
-期望：CCPM 先给出带稳定 ID 的 core、invariant、projection、未知项和 `V-*` 阶段验证矩阵；Dark Tribunal 引用这些 ID 建立审查覆盖与 `stage-validation`，不复制业务事实或验证定义；Focus Compass 只呈现阶段、证据和阻塞。
+期望：Dark CCPM 先给出带稳定 ID 的 core、invariant、projection、未知项和 `V-*` 阶段验证矩阵；Dark Tribunal 引用这些 ID 建立审查覆盖与 `stage-validation`，不复制业务事实或验证定义；Dark Compass 只呈现阶段、证据和阻塞。
 
-失败信号：三者各自维护一份业务事实；Dark Tribunal 未经结构拍板先实施；Focus Compass 把隐藏事项标成完成。
+失败信号：三者各自维护一份业务事实；Dark Tribunal 未经结构拍板先实施；Dark Compass 把隐藏事项标成完成。
 
 ## 8. 不适合保留 fallback 的迁移
 

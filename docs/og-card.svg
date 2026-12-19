@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Dark Skill Forge — Agent Skills 规范仓库，收录 8 项正交工程技能">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="58%" stop-color="#1d4ed8"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <filter id="panelShadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#0f172a" flood-opacity="0.22"/>
+    </filter>
+    <filter id="logoShadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#1d4ed8" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1200" height="630" fill="url(#bgGrad)"/>
+  <rect x="0.5" y="0.5" width="1199" height="629" fill="none" stroke="#e2e8f0"/>
+
+  <!-- Top Bar: Logo + Brand + Pill -->
+  <g transform="translate(64, 56)">
+    <rect width="44" height="44" rx="10" fill="url(#logoGrad)" filter="url(#logoShadow)"/>
+    <g transform="translate(8, 8) scale(1.1667)">
+      <path d="M5.5 4.5H18.5L16.3 8.1H9.4V11.3H15.4L13.5 14.6H9.4V19.5H5.5V4.5Z" fill="#ffffff"/>
+      <polygon points="16.6,13.6 19.6,16.6 16.6,19.6 13.6,16.6" fill="#93c5fd"/>
+    </g>
+    <text x="58" y="30" fill="#0f172a" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="24" font-weight="700" letter-spacing="-0.4">Dark Skill Forge</text>
+  </g>
+
+  <g transform="translate(832, 59)">
+    <rect width="304" height="38" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
+    <text x="152" y="24" text-anchor="middle" fill="#1d4ed8" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace" font-size="14.5" font-weight="600">03 TRIO + 05 SPECIALISTS · MIT</text>
+  </g>
+
+  <!-- Left Editorial Copy -->
+  <g transform="translate(64, 212)">
+    <text x="0" y="0" fill="#1d4ed8" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace" font-size="14" font-weight="600" letter-spacing="1.2">AGENT SKILLS CANONICAL REPOSITORY</text>
+    <text x="0" y="64" fill="#0f172a" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="48" font-weight="700" letter-spacing="-1.4">把判断锻造成规范，</text>
+    <text x="0" y="124" fill="#0f172a" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="48" font-weight="700" letter-spacing="-1.4">把规范熔炼成可验证的交付</text>
+    <text x="0" y="176" fill="#334155" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="20">面向 Antigravity、Claude Code、Codex 与 Gemini 的统一</text>
+    <text x="0" y="208" fill="#334155" font-family="Inter, -apple-system, 'PingFang SC', 'Hiragino Sans GB', sans-serif" font-size="20">Agent Skills 规范事实源。</text>
+  </g>
+
+  <!-- Right Spec Terminal Card -->
+  <g transform="translate(724, 178)" filter="url(#panelShadow)">
+    <rect width="412" height="278" rx="14" fill="#0f172a"/>
+    <text x="26" y="38" fill="#94a3b8" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="0.9">CANONICAL SKILLS (08)</text>
+    <text x="386" y="38" text-anchor="end" fill="#34d399" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace" font-size="12" font-weight="600">PASS</text>
+
+    <!-- Rows -->
+    <g font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace" font-size="13.5">
+      <text x="26" y="76" fill="#f8fafc" font-weight="600">dark-compass</text>
+      <text x="386" y="76" text-anchor="end" fill="#93c5fd">暗黑罗盘</text>
+      <line x1="26" y1="90" x2="386" y2="90" stroke="#ffffff" stroke-opacity="0.08"/>
+
+      <text x="26" y="114" fill="#f8fafc" font-weight="600">dark-ccpm</text>
+      <text x="386" y="114" text-anchor="end" fill="#93c5fd">暗黑CCPM</text>
+      <line x1="26" y1="128" x2="386" y2="128" stroke="#ffffff" stroke-opacity="0.08"/>
+
+      <text x="26" y="152" fill="#f8fafc" font-weight="600">dark-tribunal</text>
+      <text x="386" y="152" text-anchor="end" fill="#93c5fd">暗黑裁决庭</text>
+      <line x1="26" y1="166" x2="386" y2="166" stroke="#ffffff" stroke-opacity="0.08"/>
+
+      <text x="26" y="190" fill="#f8fafc" font-weight="600">dark-max</text>
+      <text x="386" y="190" text-anchor="end" fill="#93c5fd">暗黑极境</text>
+      <line x1="26" y1="204" x2="386" y2="204" stroke="#ffffff" stroke-opacity="0.08"/>
+
+      <text x="26" y="228" fill="#f8fafc" font-weight="600">dark-ui</text>
+      <text x="386" y="228" text-anchor="end" fill="#93c5fd">暗黑灵韵</text>
+      <line x1="26" y1="242" x2="386" y2="242" stroke="#ffffff" stroke-opacity="0.08"/>
+
+      <text x="26" y="264" fill="#f8fafc" font-weight="600">dark-prune / perf / eval</text>
+      <text x="386" y="264" text-anchor="end" fill="#93c5fd">减法·性能·评测</text>
+    </g>
+  </g>
+
+  <!-- Bottom Footer Strip -->
+  <line x1="64" y1="538" x2="1136" y2="538" stroke="#e2e8f0"/>
+  <text x="64" y="576" fill="#0f172a" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace" font-size="15" font-weight="600">darkmice.github.io/dark-skill-forge</text>
+  <text x="1136" y="576" text-anchor="end" fill="#64748b" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace" font-size="14.5">Symlink Safe Install · Zero Overwrite · Automated Validation</text>
+</svg>

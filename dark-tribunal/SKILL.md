@@ -64,7 +64,7 @@ Dark Tribunal 可独立工作。若当前任务已实际加载 CCPM 并交接带
 - 先核对基线是否仍对应当前 source of truth；引用 CCPM ID 建立覆盖与 `stage-validation`，不复制第二份业务或验证定义；
 - 新发现若改变内核、不变量或字段权威，先回 CCPM 更新决策再继续；
 - CCPM 判定 `Tier 0 / Tier 1` 或无实际产物时按本 Skill 自身流程处理，不模拟 companion 输出；
-- 三剑客并存时，CCPM 定义验证对象，Dark Tribunal 独占验证执行调度，Focus Compass 仅呈现状态；自动加载不扩大用户原始授权。
+- 三剑客并存时，Dark CCPM 定义验证对象，Dark Tribunal 独占验证执行调度，Dark Compass 仅呈现状态；自动加载不扩大用户原始授权。
 
 ## 执行流水线
 

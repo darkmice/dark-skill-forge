@@ -9,7 +9,7 @@
 1. **只建符号链接（Symlink），不要复制目录**：本仓库是唯一事实源（canonical source），软链后执行 `git pull` 即可同步所有更新。
 2. **绝不静默覆盖冲突**：目标目录中若已存在同名普通目录、文件或指向其他路径的软链，**必须跳过并向用户报告**，不得擅自删除或覆盖（除非用户明确授权）。
 3. **不要盲目往所有客户端目录重复安装**：默认只安装到当前客户端实际扫描的目录；除非用户明确要求，不要同时写入 `~/.claude/skills`、`~/.codex/skills` 等其他客户端目录。
-4. **保留显式触发语义**：`focus-compass` 与 `dark-max` 属于显式触发技能，安装后仅在用户明确调用时生效，无需修改其触发配置。
+4. **保留显式触发语义**：`dark-compass` 与 `dark-max` 属于显式触发技能，安装后仅在用户明确调用时生效，无需修改其触发配置。
 
 ---
 
@@ -35,8 +35,8 @@
 
 | 技能名 | 分类 | 作用 |
 |---|---|---|
-| `focus-compass` | 核心三剑客 | 显式会话主控：状态呈现与按需路由 |
-| `ccpm` | 核心三剑客 | 默认不升维的三级架构收敛（Tier 0/1/2）与第一性原理分析 |
+| `dark-compass` | 核心三剑客 | 暗黑罗盘 · 显式会话主控：状态呈现与按需路由 |
+| `dark-ccpm` | 核心三剑客 | 暗黑CCPM · 默认不升维的三级架构收敛（Tier 0/1/2）与第一性原理分析 |
 | `dark-tribunal` | 核心三剑客 | 风险分级、双轮对抗审查、集中修复与阶段末验证 |
 | `dark-max` | 专项技能（仅显式） | 第一性原理纠偏、隐式不变量证明/反例、零退化与数量级门槛 |
 | `dark-ui` | 专项技能 | Web/UI 原创风格创作、工程物理门禁、频率动效、`DESIGN.md` 记忆与 Break 压测（Base 双层底座按需启用） |
@@ -46,8 +46,8 @@
 
 推荐安装组合：
 - **全量安装（默认推荐）**：全部 8 个技能
-- **最小核心三剑客**：`focus-compass,ccpm,dark-tribunal`
-- **Web 全栈开发组合**：`focus-compass,ccpm,dark-tribunal,dark-ui,dark-perf`
+- **最小核心三剑客**：`dark-compass,dark-ccpm,dark-tribunal`
+- **Web 全栈开发组合**：`dark-compass,dark-ccpm,dark-tribunal,dark-ui,dark-perf`
 
 ---
 
@@ -68,7 +68,7 @@ bash scripts/install.sh --dry-run
 bash scripts/install.sh
 
 # 2) 仅安装指定技能（逗号分隔）
-bash scripts/install.sh --skills focus-compass,ccpm,dark-tribunal
+bash scripts/install.sh --skills dark-compass,dark-ccpm,dark-tribunal
 
 # 3) 安装到指定客户端目录或项目级目录
 bash scripts/install.sh --target ~/.claude/skills
@@ -90,7 +90,7 @@ bash scripts/install.sh --uninstall
 TARGET_DIR="${HOME}/.agents/skills"
 mkdir -p "$TARGET_DIR"
 
-for skill in focus-compass ccpm dark-tribunal dark-max dark-ui dark-prune dark-perf dark-eval; do
+for skill in dark-compass dark-ccpm dark-tribunal dark-max dark-ui dark-prune dark-perf dark-eval; do
   if [ -e "$TARGET_DIR/$skill" ] || [ -L "$TARGET_DIR/$skill" ]; then
     echo "SKIP (already exists): $TARGET_DIR/$skill"
   else
@@ -108,7 +108,7 @@ done
 $TargetDir = Join-Path $HOME ".agents\skills"
 New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null
 
-$Skills = @("focus-compass","ccpm","dark-tribunal","dark-max","dark-ui","dark-prune","dark-perf","dark-eval")
+$Skills = @("dark-compass","dark-ccpm","dark-tribunal","dark-max","dark-ui","dark-prune","dark-perf","dark-eval")
 foreach ($s in $Skills) {
   $dest = Join-Path $TargetDir $s
   $src  = Join-Path (Get-Location) $s
@@ -134,7 +134,7 @@ bash scripts/install.sh --verify
 或手动检查：
 
 ```bash
-for skill in focus-compass ccpm dark-tribunal dark-max dark-ui dark-prune dark-perf dark-eval; do
+for skill in dark-compass dark-ccpm dark-tribunal dark-max dark-ui dark-prune dark-perf dark-eval; do
   p="${HOME}/.agents/skills/$skill"
   [ -L "$p" ] && [ -f "$p/SKILL.md" ] && echo "OK $skill -> $(readlink "$p")" || echo "MISSING/BROKEN $skill"
 done

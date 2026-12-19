@@ -1,24 +1,24 @@
 ---
-name: ccpm
-display_name: CCPM 规范内核多投影法
-display_name_en: "CCPM: Canonical Core-Projection Method"
-description: 使用 CCPM（规范内核—多投影法）先判断问题是否值得升维（默认不升维，谁升维谁举证），按 Tier 0 局部直修、Tier 1 轻收敛、Tier 2 完整 CCPM 分级处理，只对真正跨独立消费者、协议或角色的重复语义建立统一事实内核、责任边界和可验证投影。适用于局部问题反复暴露跨端契约缺口、多方事实源漂移或高风险跨入口重构；绝不为单一 owner、假想未来需求或简单共享函数可解决的问题硬套平台化重流程。
+name: dark-ccpm
+display_name: 暗黑CCPM
+display_name_en: Dark CCPM
+description: 使用 Dark CCPM（暗黑CCPM / 规范内核—多投影法，兼容 CCPM 触发）先判断问题是否值得升维（默认不升维，谁升维谁举证），按 Tier 0 局部直修、Tier 1 轻收敛、Tier 2 完整 CCPM 分级处理，只对真正跨独立消费者、协议或角色的重复语义建立统一事实内核、责任边界和可验证投影。适用于局部问题反复暴露跨端契约缺口、多方事实源漂移或高风险跨入口重构；绝不为单一 owner、假想未来需求或简单共享函数可解决的问题硬套平台化重流程。
 description_zh: "先证再升维：区分局部直修、轻收敛与完整规范内核—多投影法，只对真实跨端漂移做系统收敛。"
 description_en: "Burden-of-proof architectural convergence: separate local fix, lightweight single-source extraction, and full Canonical Core-Projection only for proven cross-consumer drift."
 examples_zh:
-- "按 CCPM 判断三个端的订单状态漂移是否需要统一内核并收敛"
+- "按 Dark CCPM 判断三个端的订单状态漂移是否需要统一内核并收敛"
 - "用 CCPM 分析为什么这个 Bug 在 Web、移动端和后台都要修一遍"
-- "不要打补丁，先用 CCPM 判断这是只需抽共享模块还是需要统一事实内核"
+- "不要打补丁，先用 Dark CCPM 判断这是只需抽共享模块还是需要统一事实内核"
 examples_en:
-- "Use CCPM to verify whether order-state drift across clients needs a canonical core"
+- "Use Dark CCPM to verify whether order-state drift across clients needs a canonical core"
 - "Use CCPM to analyze why this bug keeps recurring across Web, mobile, and worker"
-- "Instead of patching, use CCPM to decide between a shared module and a canonical core"
+- "Instead of patching, use Dark CCPM to decide between a shared module and a canonical core"
 version: 1.1.3
 author: "dark"
 license: MIT
 ---
 
-# CCPM：规范内核—多投影法
+# Dark CCPM · 暗黑CCPM（规范内核—多投影法）
 
 CCPM（Canonical Core–Projection Method）是一套**克制的事实源收敛方法**：只在真实存在跨消费者语义漂移或权威分裂时，找到应成为唯一权威的契约、状态机、数据模型或规则内核，再向 UI、API、任务、Agent、缓存、通知等消费者生成受控投影。
 

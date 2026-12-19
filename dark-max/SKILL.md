@@ -51,7 +51,7 @@ license: MIT
 ### 4. 按意图交付（重塑任务书 或 直接落地）
 
 - **用户要求重写/升级需求或仅做方案分析**：保持只读，先给出“底层需求纠偏 + 隐式不变量/反例”，再输出一版精炼（尽量控制在百字左右的紧凑核心陈述）的**最高标准目标定义**（门槛 + 方法 + 硬证明，写结果不写琐碎步骤）。
-- **用户要求直接落地解决**：确认没有改变不可逆业务决策或高风险授权边界后，直接实施并修复所有发现的问题（按需联动 [CCPM](../ccpm/SKILL.md) 定结构、[Dark Perf](../dark-perf/SKILL.md) 做性能跃迁、[Dark Prune](../dark-prune/SKILL.md) 做减法瘦身、[Dark Tribunal](../dark-tribunal/SKILL.md) 做反证与阶段末验证），交付可复核硬证据与硬极限说明。
+- **用户要求直接落地解决**：确认没有改变不可逆业务决策或高风险授权边界后，直接实施并修复所有发现的问题（按需联动 [Dark CCPM](../dark-ccpm/SKILL.md) 定结构、[Dark Perf](../dark-perf/SKILL.md) 做性能跃迁、[Dark Prune](../dark-prune/SKILL.md) 做减法瘦身、[Dark Tribunal](../dark-tribunal/SKILL.md) 做反证与阶段末验证），交付可复核硬证据与硬极限说明。
 
 ## 授权与克制边界
 

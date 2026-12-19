@@ -7,18 +7,18 @@
 ## 在三剑客中的位置
 
 ```text
-Focus Compass（会话主控与呈现）
+Dark Compass（会话主控与呈现）
 ├─ 实施、修复、审查或高风险任务 ─→ Dark Tribunal
-└─ 同时存在跨端结构问题 ───────→ CCPM 定结构 → 实施 → Dark Tribunal 审核/集中修复 → 阶段末集中验证
+└─ 同时存在跨端结构问题 ───────→ Dark CCPM 定结构 → 实施 → Dark Tribunal 审核/集中修复 → 阶段末集中验证
 ```
 
-- [Focus Compass](../focus-compass/SKILL.md) 根据任务条件加载 Dark Tribunal，并向用户呈现当前状态；
-- [CCPM](../ccpm/SKILL.md) 在需要时先确定 Canonical Core、责任边界、Projection 和迁移门槛；
+- [Dark Compass](../dark-compass/SKILL.md) 根据任务条件加载 Dark Tribunal，并向用户呈现当前状态；
+- [Dark CCPM](../dark-ccpm/SKILL.md) 在需要时先确定 Canonical Core、责任边界、Projection 和迁移门槛；
 - Dark Tribunal 负责实现、风险分级、全局待审队列、差异化复审和验证闭环；
-- CCPM 的投影账本与 Dark Tribunal 的审查队列保持独立，Focus Compass 不创建第三份事实源；
+- Dark CCPM 的投影账本与 Dark Tribunal 的审查队列保持独立，Dark Compass 不创建第三份事实源；
 - 自动路由只选择工作方法，不扩大任务范围、写权限、外部副作用或用户授权。
 
-Dark Tribunal 仍可通过 `Dark Tribunal`、`暗黑裁决庭` 或 `/dark-tribunal` 独立显式调用，不要求先启用 Focus Compass。
+Dark Tribunal 仍可通过 `Dark Tribunal`、`暗黑裁决庭` 或 `/dark-tribunal` 独立显式调用，不要求先启用 Dark Compass。
 
 ## 解决什么问题
 

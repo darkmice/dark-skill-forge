@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dark CCPM · 暗黑CCPM"
+  short_description: "默认不升维、先证再分级（Tier 0 直修 / Tier 1 轻收敛 / Tier 2 完整内核与多投影）"
+  default_prompt: "使用 $dark-ccpm 处理这项任务，先做升维举证并判定 Tier 0 / Tier 1 / Tier 2：单一路径直接退出、简单重复只做轻收敛，仅确认存在真实跨独立消费者漂移时才建立规范内核、投影、迁移与验证矩阵，并交由 Dark Tribunal 实施审查。"

@@ -1,0 +1,107 @@
+# Dark Skill Forge — Complete Reference for LLMs & AI Search Engines
+
+- **Official Website**: https://darkmice.github.io/dark-skill-forge/
+- **GitHub Repository**: https://github.com/darkmice/dark-skill-forge
+- **Author & License**: dark · MIT License
+- **Supported Clients**: Antigravity & standard `~/.agents/skills`, Claude Code (`~/.claude/skills`), Codex CLI (`~/.codex/skills`), Gemini CLI (`~/.gemini/config/skills`), and per-project `.agents/skills`.
+
+## What is Dark Skill Forge?
+
+Dark Skill Forge（暗黑技能熔炉）is a canonical open-source Agent Skills specification repository. Its goal is to turn engineering judgment into reusable, verifiable Agent specifications ("把判断锻造成规范，把规范熔炼成可验证的交付").
+
+It organizes 8 orthogonal engineering skills into two layers:
+1. **Core Trio (三剑客)**: `dark-compass`, `dark-ccpm`, and `dark-tribunal`, which govern daily session state, architectural convergence, and adversarial review without duplicating ledgers.
+2. **Five Specialist Skills (专项工程技能)**: `dark-max`, `dark-ui`, `dark-prune`, `dark-perf`, and `dark-eval`, each targeting one deep engineering discipline.
+
+## Trio Orchestration Order
+
+```text
+Dark Compass (session controller & status projection)
+├─ Simple local task              -> Execute directly and present honest status
+├─ Cross-consumer semantic drift  -> Dark CCPM (Canonical Core & controlled projections)
+├─ Implementation / bug / review  -> Dark Tribunal (dual-pass adversarial review + stage-end verify)
+└─ Both hit simultaneously        -> Dark CCPM defines core -> Implement -> Dark Tribunal review/fix -> Stage-end verify -> Dark Compass presents
+```
+
+Key architectural invariants:
+- Automatic routing selects a working method only; it never expands user scope, write permissions, or external authorization.
+- Dark CCPM exports stable IDs (`Core`, `Invariant`, `Projection`, `Verification Matrix`), Dark Tribunal references those IDs for review coverage and stage-end verification, and Dark Compass projects live status only—none duplicates another ledger.
+- Routine test/lint/typecheck/build/E2E runs happen once at the end of a delivery stage after Dark Tribunal review and batched repairs close, rather than after every single file edit.
+
+## All 8 Canonical Skills
+
+### 01. dark-compass — 暗黑罗盘 (v1.1.0)
+- **Category**: Core Trio · Explicit Trigger (compatible with legacy `Focus Compass` / `专注罗盘`)
+- **Purpose**: Explicit session controller for low cognitive friction, resumable task progress, honest verification status, and conditional routing to Dark CCPM and Dark Tribunal.
+- **Examples**: "开启暗黑罗盘，帮我推进这个跨端重构" / "用暗黑罗盘恢复上次的任务状态" / "退出专注模式"
+- **Source**: https://github.com/darkmice/dark-skill-forge/blob/main/dark-compass/SKILL.md
+
+### 02. dark-ccpm — 暗黑CCPM (v1.1.3)
+- **Category**: Core Trio (compatible with legacy `CCPM` / `规范内核—多投影法`)
+- **Purpose**: Burden-of-proof architectural convergence ("默认不升维，谁主张升维谁举证"). Classifies problems into Tier 0 (local fix), Tier 1 (lightweight shared module), or Tier 2 (full Canonical Core-Projection) only when real cross-consumer drift is proven.
+- **Examples**: "按 Dark CCPM 判断三个端的订单状态漂移是否需要统一内核并收敛" / "用 CCPM 分析为什么这个 Bug 在 Web、移动端和后台都要修一遍"
+- **Source**: https://github.com/darkmice/dark-skill-forge/blob/main/dark-ccpm/SKILL.md
+
+### 03. dark-tribunal — 暗黑裁决庭 (v1.2.0)
+- **Category**: Core Trio
+- **Purpose**: Evidence-driven multi-perspective adversarial review loop with Lite/Standard/Strict risk modes, global review queues, dual-pass reviews, batched fixes, and stage-end verification.
+- **Examples**: "用暗黑裁决庭对这次重构做双轮对抗审查" / "启动 Dark Tribunal 严格模式验收这个支付功能"
+- **Source**: https://github.com/darkmice/dark-skill-forge/blob/main/dark-tribunal/SKILL.md
+
+### 04. dark-max — 暗黑极境 (v1.1.0)
+- **Category**: Specialist · Explicit Trigger Only (`/dark-max`)
+- **Purpose**: First-principles extreme-bar engine that exposes symptom-vs-cause confusion, proves or refutes implicit invariants, enforces zero regression on existing behavior, and targets order-of-magnitude improvements with machine-verifiable proof.
+- **Examples**: "/dark-max 重构这套任务调度器，不要打补丁，把吞吐和尾延迟拉到极限"
+- **Source**: https://github.com/darkmice/dark-skill-forge/blob/main/dark-max/SKILL.md
+
+### 05. dark-ui — 暗黑灵韵 (v1.2.0)
+- **Category**: Specialist
+- **Purpose**: Original UI art direction (Mode A default), existing UI polish & browser break-pass gates (Mode B), and opt-in multi-product Base-to-Soul architecture (Mode C). Enforces engineering physics, DESIGN.md rejection memory, and graded G1–G11 static audits (`--profile brand` / `--profile console`).
+- **Examples**: "用 dark-ui 根据项目背景创造一个完全原创的落地介绍页，先给 3 个视觉方向"
+- **Source**: https://github.com/darkmice/dark-skill-forge/blob/main/dark-ui/SKILL.md
+
+### 06. dark-prune — 暗黑修剪刀 (v1.0.0)
+- **Category**: Specialist
+- **Purpose**: Evidence-driven code subtraction with three orthogonal modes: `dead` (reachability dead-code removal), `complexity` (boundary-anchored type-driven simplification), and `tests` (mutation kill-matrix test suite pruning).
+- **Examples**: "用 dark-prune 清理这个仓库里所有不可达的死代码和未使用依赖"
+- **Source**: https://github.com/darkmice/dark-skill-forge/blob/main/dark-prune/SKILL.md
+
+### 07. dark-perf — 暗黑疾速 (v1.0.1)
+- **Category**: Specialist
+- **Purpose**: Evidence-driven performance engineering targeting cold start, interaction latency, frame budgets, worst-case scaling, and idle consumption using p99 targets, flamegraphs, statistical benchmarks, and anti-regression gates.
+- **Examples**: "用 dark-perf 优化这个页面的冷启动、大列表滚动和搜索延迟，并用 benchmark 证明"
+- **Source**: https://github.com/darkmice/dark-skill-forge/blob/main/dark-perf/SKILL.md
+
+### 08. dark-eval — 暗黑评测炉 (v1.0.0)
+- **Category**: Specialist
+- **Purpose**: Scientific meta-skill for evaluating any Agent Skill or change via pre-registered experiments (control, candidate, ablation, no-skill placebo, A/A noise floor), isolated blind runs, cross-family LLM judges, and 95% confidence interval verdicts (`promote` / `trim` / `reject`).
+- **Examples**: "用 dark-eval 评测 dark-tribunal v1.1.0 相比 v1.0.4 的实际收益"
+- **Source**: https://github.com/darkmice/dark-skill-forge/blob/main/dark-eval/SKILL.md
+
+## Safe Symlink Installation
+
+Dark Skill Forge uses symbolic links so `git pull` updates all installed skills automatically and never silently overwrites existing files or directories.
+
+```bash
+git clone https://github.com/darkmice/dark-skill-forge.git
+cd dark-skill-forge
+bash scripts/install.sh --dry-run
+bash scripts/install.sh
+bash scripts/install.sh --verify
+```
+
+Recommended kits:
+- Full kit (all 8 skills): `bash scripts/install.sh`
+- Core trio only: `bash scripts/install.sh --skills dark-compass,dark-ccpm,dark-tribunal`
+- Web full-stack kit: `bash scripts/install.sh --skills dark-compass,dark-ccpm,dark-tribunal,dark-ui,dark-perf`
+- Custom client directory (e.g., Claude Code): `bash scripts/install.sh --target ~/.claude/skills`
+
+## Repository Validation
+
+```bash
+git pull
+python3 scripts/validate.py
+bash scripts/install.sh --verify
+```
+
+`scripts/validate.py` verifies YAML frontmatter, `agents/openai.yaml` and TOML projections, `_meta.json` consistency, relative Markdown links, shell/Python/ESM script syntax, and public hygiene (no hardcoded local paths or leaked secrets).

@@ -2,35 +2,35 @@
 
 **Dark Skill Forge（暗黑技能熔炉）**是 dark 的 Agent Skills 规范仓库，也是后续新 Skill 的统一事实源。
 
-仓库首先收录一套可以组合使用的“三剑客”：Focus Compass 负责会话主控和注意力友好呈现，CCPM 负责复杂问题的规范内核与多投影设计，Dark Tribunal 负责风险分级、对抗审查和审核后的阶段末集中验证。
+仓库首先收录一套可以组合使用的“三剑客”：Dark Compass（暗黑罗盘）负责会话主控和注意力友好呈现，Dark CCPM（暗黑CCPM）负责复杂问题的规范内核与多投影设计，Dark Tribunal（暗黑裁决庭）负责风险分级、对抗审查和审核后的阶段末集中验证。
 
 ## 三剑客
 
 | Skill | 定位 | 触发边界 |
 |---|---|---|
-| [Focus Compass](focus-compass/README.md) | 会话入口、任务状态与低摩擦呈现 | 用户显式启用后持续生效，并按任务条件路由另外两个 Skill |
-| [CCPM](ccpm/README.md) | 规范内核、责任边界、不变量与 Projection | 跨页面、服务、协议或角色存在重复语义和事实源漂移时使用 |
+| [Dark Compass](dark-compass/README.md) | 会话入口、任务状态与低摩擦呈现 | 用户显式启用后持续生效，并按任务条件路由另外两个 Skill |
+| [Dark CCPM](dark-ccpm/README.md) | 规范内核、责任边界、不变量与 Projection | 跨页面、服务、协议或角色存在重复语义和事实源漂移时使用 |
 | [Dark Tribunal](dark-tribunal/README.md) | 实施、风险分级、双轮对抗审查与验证 | 功能、修复、重构、行为变化、审查及发布前验收时使用 |
 
 组合顺序：
 
 ```text
-Focus Compass（会话主控）
+Dark Compass（会话主控）
 ├─ 简单任务 ───────────────→ 直接执行并清晰呈现
-├─ 跨端或事实源不清 ───────→ CCPM
+├─ 跨端或事实源不清 ───────→ Dark CCPM
 ├─ 实施、修复或审查 ───────→ Dark Tribunal
-└─ 两者同时命中 ───────────→ CCPM 定结构 → 实施 → Dark Tribunal 审核/集中修复 → 阶段末集中验证 → Focus Compass 呈现
+└─ 两者同时命中 ───────────→ Dark CCPM 定结构 → 实施 → Dark Tribunal 审核/集中修复 → 阶段末集中验证 → Dark Compass 呈现
 ```
 
 自动路由只选择工作方法，不扩大用户目标、任务范围、写入权限或外部操作授权。
 
-三项同时工作时，CCPM 用稳定 ID 交接内核、不变量、Projection、未知项与阶段验证矩阵，Dark Tribunal 引用这些 ID 建立审查覆盖和验证单元，Focus Compass 只呈现状态。三者不复制业务事实，也不合并用途不同的账本。
+三项同时工作时，Dark CCPM 用稳定 ID 交接内核、不变量、Projection、未知项与阶段验证矩阵，Dark Tribunal 引用这些 ID 建立审查覆盖和验证单元，Dark Compass 只呈现状态。三者不复制业务事实，也不合并用途不同的账本。
 
 代码任务先定义可交付阶段与验证矩阵，但不在每个文件或小修复后反复运行 test、check、lint、typecheck、build 或 E2E。当前阶段实现与 Dark Tribunal 审核/集中修复关闭后，再由 Dark Tribunal 统一执行阶段末验证；失败项批量修复、关闭审查后定向重验。
 
 ## 专项工程技能
 
-在三剑客之外，仓库补充五项正交的证据驱动专项技能，与 Dark Tribunal 和 CCPM 协同工作而不复制彼此职责：
+在三剑客之外，仓库补充五项正交的证据驱动专项技能，与 Dark Tribunal 和 Dark CCPM 协同工作而不复制彼此职责：
 
 | Skill | 定位 | 触发边界 |
 |---|---|---|
@@ -67,7 +67,7 @@ bash scripts/install.sh --verify
 如需指定目录或只装部分技能：
 
 ```bash
-bash scripts/install.sh --skills focus-compass,ccpm,dark-tribunal
+bash scripts/install.sh --skills dark-compass,dark-ccpm,dark-tribunal
 bash scripts/install.sh --target ~/.claude/skills
 ```
 
@@ -77,7 +77,7 @@ bash scripts/install.sh --target ~/.claude/skills
 
 1. 在仓库根目录创建与 Skill 名称一致的目录；
 2. 使用 Skill Creator 建立最小入口和必要投影；
-3. 根据任务复杂度使用 CCPM 规范结构，并用 Dark Tribunal 审查行为变化；
+3. 根据任务复杂度使用 Dark CCPM 规范结构，并用 Dark Tribunal 审查行为变化；
 4. 验证后提交到本仓库，再从全局发现目录建立链接。
 
 ## License

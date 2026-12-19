@@ -4,8 +4,185 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Dark Skill Forge（暗黑技能熔炉）：面向 Agent Skills 生态的统一规范事实源仓库，收录三剑客协作体系与五项证据驱动专项工程技能。">
-  <title>Dark Skill Forge · Agent Skills 规范仓库</title>
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
+  <title>Dark Skill Forge · Agent Skills 规范仓库与工程方法论</title>
+  <meta name="description" content="Dark Skill Forge（暗黑技能熔炉）是面向 Antigravity、Claude Code、Codex 与 Gemini 的统一 Agent Skills 规范事实源仓库，收录暗黑罗盘、暗黑CCPM、暗黑裁决庭三剑客及五项专项工程技能，支持零覆盖符号链接安装。">
+  <meta name="keywords" content="Dark Skill Forge, Agent Skills, SKILL.md, Dark Compass, Dark CCPM, Dark Tribunal, Dark Max, Dark UI, Dark Prune, Dark Perf, Dark Eval, Focus Compass, CCPM, Claude Code Skills, Codex Skills, Antigravity Skills, AI 编程规范">
+  <meta name="author" content="dark">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://darkmice.github.io/dark-skill-forge/">
+  <link rel="alternate" type="text/plain" href="https://darkmice.github.io/dark-skill-forge/llms.txt" title="LLMs Context Summary">
+  <link rel="alternate" type="text/plain" href="https://darkmice.github.io/dark-skill-forge/llms-full.txt" title="LLMs Full Documentation">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dark Skill Forge">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:url" content="https://darkmice.github.io/dark-skill-forge/">
+  <meta property="og:title" content="Dark Skill Forge · 把判断锻造成规范，把规范熔炼成可验证的交付">
+  <meta property="og:description" content="面向 Agent Skills 生态的统一事实源仓库：三剑客协作流（暗黑罗盘 / 暗黑CCPM / 暗黑裁决庭）+ 五项证据驱动专项工程技能，一键零冲突软链安装。">
+  <meta property="og:image" content="https://darkmice.github.io/dark-skill-forge/og-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dark Skill Forge — Agent Skills 规范仓库，收录 8 项正交工程技能">
+  <meta property="og:image" content="https://darkmice.github.io/dark-skill-forge/og-card.svg">
+  <meta property="og:image:type" content="image/svg+xml">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dark Skill Forge · Agent Skills 规范仓库">
+  <meta name="twitter:description" content="三剑客协作流 + 五项专项工程技能：面向 Antigravity / Claude Code / Codex / Gemini 的统一 Agent Skills 事实源。">
+  <meta name="twitter:image" content="https://darkmice.github.io/dark-skill-forge/og-card.png">
+
+  <!-- Structured Data (SEO + GEO Schema.org Graph) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://darkmice.github.io/dark-skill-forge/#website",
+        "url": "https://darkmice.github.io/dark-skill-forge/",
+        "name": "Dark Skill Forge",
+        "alternateName": "暗黑技能熔炉",
+        "inLanguage": "zh-CN",
+        "description": "面向 Agent Skills 生态的统一规范事实源仓库，收录三剑客协作流与五项证据驱动专项工程技能。"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://darkmice.github.io/dark-skill-forge/#software",
+        "name": "Dark Skill Forge",
+        "alternateName": "暗黑技能熔炉",
+        "url": "https://darkmice.github.io/dark-skill-forge/",
+        "codeRepository": "https://github.com/darkmice/dark-skill-forge",
+        "license": "https://opensource.org/licenses/MIT",
+        "author": {
+          "@type": "Person",
+          "name": "dark",
+          "url": "https://github.com/darkmice"
+        },
+        "programmingLanguage": ["Markdown", "Bash", "Python", "JavaScript"],
+        "operatingSystem": ["macOS", "Linux", "Windows"],
+        "description": "Agent Skills canonical specification repository with Dark Compass, Dark CCPM, Dark Tribunal, Dark Max, Dark UI, Dark Prune, Dark Perf, and Dark Eval.",
+        "keywords": "Agent Skills, SKILL.md, Dark Compass, Dark CCPM, Dark Tribunal, Dark Max, Dark UI, Dark Prune, Dark Perf, Dark Eval"
+      },
+      {
+        "@type": "ItemList",
+        "@id": "https://darkmice.github.io/dark-skill-forge/#skills",
+        "name": "Dark Skill Forge 八项规范技能清单",
+        "numberOfItems": 8,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "暗黑罗盘 (dark-compass)",
+            "description": "显式会话主控：把真实任务状态投影为低摩擦、可恢复、可验证的表达，按条件联动暗黑CCPM 与暗黑裁决庭。",
+            "url": "https://github.com/darkmice/dark-skill-forge/tree/main/dark-compass"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "暗黑CCPM (dark-ccpm)",
+            "description": "先证再升维：区分局部直修、轻收敛与完整规范内核—多投影法，只对真实跨端漂移做系统收敛。",
+            "url": "https://github.com/darkmice/dark-skill-forge/tree/main/dark-ccpm"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "暗黑裁决庭 (dark-tribunal)",
+            "description": "证据驱动的多视角对抗审查闭环：按风险选择 Lite/Standard/Strict 模式，双轮审查、集中修复与阶段末验证。",
+            "url": "https://github.com/darkmice/dark-skill-forge/tree/main/dark-tribunal"
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "name": "暗黑极境 (dark-max)",
+            "description": "显式极致引擎：第一性原理重审真问题、揪出隐藏缺陷与隐式不变量，在零退化前提下以数量级门槛与硬证明交付。",
+            "url": "https://github.com/darkmice/dark-skill-forge/tree/main/dark-max"
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "name": "暗黑灵韵 (dark-ui)",
+            "description": "原创 UI 风格创作、工程物理底线与浏览器压测门禁；Base 双层底座按需显式启用。",
+            "url": "https://github.com/darkmice/dark-skill-forge/tree/main/dark-ui"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "name": "暗黑修剪刀 (dark-prune)",
+            "description": "证据驱动的减法工程：按入口可达性删死代码、用严格类型降偶然复杂度、用变异杀伤矩阵精简冗余测试。",
+            "url": "https://github.com/darkmice/dark-skill-forge/tree/main/dark-prune"
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "name": "暗黑疾速 (dark-perf)",
+            "description": "证据驱动的性能工程：以 p99 与最坏输入立硬标，先测瓶颈、敢改设计、用统计基准证明并加防回归门禁。",
+            "url": "https://github.com/darkmice/dark-skill-forge/tree/main/dark-perf"
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "name": "暗黑评测炉 (dark-eval)",
+            "description": "科学评测 Skill 及其改动：隔离盲跑、A/A 噪声基线、跨模型家族裁判与 95% CI 裁决，决定上线、精简或删除。",
+            "url": "https://github.com/darkmice/dark-skill-forge/tree/main/dark-eval"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://darkmice.github.io/dark-skill-forge/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Dark Skill Forge 支持哪些 AI Agent 客户端？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "默认安装到通用 Agent Skills 目录 ~/.agents/skills（支持 Antigravity 及兼容该标准的客户端），并可通过 --target 参数指定 Claude Code（~/.claude/skills）、Codex CLI（~/.codex/skills）、Gemini CLI（~/.gemini/config/skills）或单项目局部目录 ./.agents/skills。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "使用 install.sh 安装会覆盖我已有的技能吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不会。install.sh 只创建符号链接，遇到目标目录中已存在同名文件、普通目录或指向其他仓库的软链时，会自动跳过并明确报告冲突，绝不静默覆盖。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "三剑客（暗黑罗盘、暗黑CCPM、暗黑裁决庭）如何协同而不互相冲突？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "三者职责正交且账本隔离：暗黑CCPM 用稳定 ID 输出唯一事实内核、不变量与受控投影，暗黑裁决庭引用这些 ID 建立双轮对抗审查与阶段末验证，暗黑罗盘仅投影真实任务状态，互不复制业务事实。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "为什么 dark-compass 和 dark-max 标记为仅显式触发？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "为了避免对普通日常任务施加不必要的流程或极境重审。暗黑罗盘与暗黑极境仅在用户明确调用（如 /dark-compass 或 /dark-max）时生效，确保低摩擦体验。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "安装后如何同步更新和自检仓库健康度？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "因为安装采用符号链接，只需在克隆目录执行 git pull 即可自动同步所有已链接技能；运行 python3 scripts/validate.py 与 bash scripts/install.sh --verify 可自动校验全部技能结构、链接、脚本语法与软链有效性。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4ed8'/%3E%3Cpath d='M8.5 7.5h15l-2.6 4.2h-8.2v3.6h7.2l-2.3 3.9h-4.9v5.3H8.5V7.5z' fill='%23fff'/%3E%3Cpolygon points='21.2,17.2 24.4,20.4 21.2,23.6 18,20.4' fill='%2393c5fd'/%3E%3C/svg%3E">
   <script>
     (function () {
@@ -125,15 +302,19 @@
               </div>
               <span class="mono" style="font-size:11.5px; color:var(--code-muted);">~/.agents/skills</span>
             </div>
-            <pre class="code-pre" id="hero-code-pre"></pre>
+            <pre class="code-pre" id="hero-code-pre"><span class="code-line"><span class="ln">1</span><span class="tok-cmd">git clone</span> <span class="tok-val">https://github.com/darkmice/dark-skill-forge.git</span></span>
+<span class="code-line"><span class="ln">2</span><span class="tok-cmd">cd</span> <span class="tok-val">dark-skill-forge</span></span>
+<span class="code-line"><span class="ln">3</span><span class="tok-cmd">bash</span> scripts/install.sh <span class="tok-flag">--dry-run</span></span>
+<span class="code-line"><span class="ln">4</span><span class="tok-cmd">bash</span> scripts/install.sh</span>
+<span class="code-line"><span class="ln">5</span><span class="tok-cmd">bash</span> scripts/install.sh <span class="tok-flag">--verify</span></span></pre>
           </div>
 
           <div id="win-pane-topology" hidden>
-            <pre class="code-pre"><span class="code-line"><span class="ln">1</span><span class="tok-cmd">Focus Compass</span> <span class="tok-dim">(会话主控与状态投影)</span></span>
+            <pre class="code-pre"><span class="code-line"><span class="ln">1</span><span class="tok-cmd">Dark Compass</span> <span class="tok-dim">(会话主控与状态投影)</span></span>
 <span class="code-line"><span class="ln">2</span>├─ 简单任务         ──▶ 直接执行并清晰呈现</span>
-<span class="code-line"><span class="ln">3</span>├─ 跨端或事实源不清 ──▶ <span class="tok-flag">CCPM</span> <span class="tok-dim">(定唯一内核与受控投影)</span></span>
+<span class="code-line"><span class="ln">3</span>├─ 跨端或事实源不清 ──▶ <span class="tok-flag">Dark CCPM</span> <span class="tok-dim">(定唯一内核与受控投影)</span></span>
 <span class="code-line"><span class="ln">4</span>├─ 实施、修复或审查 ──▶ <span class="tok-val">Dark Tribunal</span> <span class="tok-dim">(双轮对抗审查)</span></span>
-<span class="code-line"><span class="ln">5</span>└─ 两者同时命中     ──▶ <span class="tok-flag">CCPM</span> ──▶ 实施 ──▶ <span class="tok-val">Tribunal</span> ──▶ <span class="tok-ok">阶段末验证</span></span></pre>
+<span class="code-line"><span class="ln">5</span>└─ 两者同时命中     ──▶ <span class="tok-flag">Dark CCPM</span> ──▶ 实施 ──▶ <span class="tok-val">Tribunal</span> ──▶ <span class="tok-ok">阶段末验证</span></span></pre>
           </div>
 
           <div class="code-window-foot">
@@ -166,7 +347,7 @@
               <div class="scenario-quote">“改一个按钮文案或单文件配置”</div>
             </button>
             <button type="button" class="scenario-btn" role="tab" aria-selected="false" data-route="drift">
-              <div class="scenario-top"><span>CASE 02</span><span>CCPM</span></div>
+              <div class="scenario-top"><span>CASE 02</span><span>Dark CCPM</span></div>
               <div class="scenario-title">跨端语义漂移</div>
               <div class="scenario-quote">“Web、App 与后端的订单状态又不一致了”</div>
             </button>
@@ -186,11 +367,11 @@
             <div class="pipeline-row">
               <div class="pipe-box" id="pipe-focus" data-active="true">
                 <span class="pipe-step">STEP 01</span>
-                <span class="pipe-name">专注罗盘</span>
+                <span class="pipe-name">暗黑罗盘</span>
               </div>
               <div class="pipe-box" id="pipe-ccpm" data-active="false">
                 <span class="pipe-step">STEP 02</span>
-                <span class="pipe-name">CCPM</span>
+                <span class="pipe-name">暗黑CCPM</span>
               </div>
               <div class="pipe-box" id="pipe-tribunal" data-active="false">
                 <span class="pipe-step">STEP 03</span>
@@ -207,17 +388,20 @@
                 <span>HANDOFF LEDGER SNAPSHOT</span>
                 <span id="route-badge">Tier 0 · 直接执行</span>
               </div>
-              <pre class="ledger-pre" id="route-ledger"></pre>
+              <pre class="ledger-pre" id="route-ledger">[DARK-COMPASS] stage=execute | scope=single-file
+├─ dark-ccpm: skipped (no cross-consumer drift evidence)
+├─ dark-tribunal: skipped (low-risk copy/config edit)
+└─ verify: targeted diff check -&gt; PASS</pre>
             </div>
 
             <div class="trio-notes">
               <div class="trio-note">
                 <div class="trio-note-key">账本隔离交接</div>
-                <p class="trio-note-val" id="route-handoff"></p>
+                <p class="trio-note-val" id="route-handoff">不启动重型规范收敛与多轮审讯，暗黑罗盘直接维护当前动作、状态与诚实验证结果。</p>
               </div>
               <div class="trio-note">
                 <div class="trio-note-key">防越级红线</div>
-                <p class="trio-note-val" id="route-guard"></p>
+                <p class="trio-note-val" id="route-guard">绝不把局部小改拔高为架构仪式；只有实施中暴露跨端重复语义时才举证升级。</p>
               </div>
             </div>
           </div>
@@ -257,9 +441,9 @@
                 <div class="spec-detail-id">
                   <div class="spec-glyph" id="spec-glyph"></div>
                   <div>
-                    <h3 class="spec-detail-title" id="spec-title">专注罗盘</h3>
+                    <h3 class="spec-detail-title" id="spec-title">暗黑罗盘</h3>
                     <div class="spec-detail-sub">
-                      <span id="spec-slug">focus-compass</span>
+                      <span id="spec-slug">dark-compass</span>
                       <span id="spec-version">v1.1.0</span>
                       <span class="badge" id="spec-group">核心三剑客</span>
                       <span class="badge badge-brand" id="spec-explicit" hidden>仅显式触发</span>
@@ -272,26 +456,51 @@
                 </div>
               </div>
 
-              <p class="spec-summary" id="spec-summary" style="margin-top:20px;"></p>
+              <p class="spec-summary" id="spec-summary" style="margin-top:20px;">显式会话主控：把真实任务状态投影为低摩擦、可恢复、可验证的表达，按条件联动暗黑CCPM 与暗黑裁决庭。</p>
 
               <div class="spec-two-col" style="margin-top:24px;">
                 <div>
                   <div class="spec-block-title">核心机制与边界</div>
-                  <ul class="spec-pillars" id="spec-pillars"></ul>
+                  <ul class="spec-pillars" id="spec-pillars">
+                    <li>以真实任务状态为唯一事实源，不创建第三份平行账本</li>
+                    <li>清晰标明当前阶段、下一动作、阻塞项与验证边界</li>
+                    <li>自动路由仅选工作方法，不扩大写入权限或外部授权</li>
+                  </ul>
                 </div>
                 <div>
                   <div class="spec-block-title">真实调用示例</div>
-                  <div class="spec-examples" id="spec-examples"></div>
+                  <div class="spec-examples" id="spec-examples">
+                    <div class="spec-example">开启暗黑罗盘，帮我推进这个跨端重构</div>
+                    <div class="spec-example">用暗黑罗盘恢复上次的任务状态</div>
+                    <div class="spec-example">退出专注模式</div>
+                  </div>
                 </div>
               </div>
             </div>
 
             <div class="spec-cmd-bar">
-              <code class="spec-cmd-code" id="spec-single-cmd"></code>
+              <code class="spec-cmd-code" id="spec-single-cmd">bash scripts/install.sh --skills dark-compass &amp;&amp; bash scripts/install.sh --verify</code>
               <button type="button" class="code-copy-btn" id="spec-copy-cmd"><span>复制命令</span></button>
             </div>
           </div>
         </div>
+
+        <!-- Static Semantic Fallback for Non-JS Crawlers & AI Scrapers (GEO/SEO) -->
+        <noscript>
+          <div class="noscript-catalog">
+            <h3>全部八项规范技能静态清单</h3>
+            <ul>
+              <li><strong>暗黑罗盘 (dark-compass v1.1.0)</strong>：显式会话主控，把真实任务状态投影为低摩擦、可恢复、可验证的表达，按条件联动暗黑CCPM 与暗黑裁决庭。</li>
+              <li><strong>暗黑CCPM (dark-ccpm v1.1.3)</strong>：先证再升维，区分局部直修、轻收敛与完整规范内核—多投影法，只对真实跨端漂移做系统收敛。</li>
+              <li><strong>暗黑裁决庭 (dark-tribunal v1.2.0)</strong>：证据驱动的多视角对抗审查闭环，按风险分级执行双轮审查、集中修复与阶段末验证。</li>
+              <li><strong>暗黑极境 (dark-max v1.1.0)</strong>：显式极致引擎（/dark-max），第一性原理重审真问题、证明或反证隐式不变量，在零退化前提下以数量级门槛与硬证明交付。</li>
+              <li><strong>暗黑灵韵 (dark-ui v1.2.0)</strong>：原创 UI 风格创作、工程物理底线与浏览器压测门禁；Base 双层底座按需显式启用。</li>
+              <li><strong>暗黑修剪刀 (dark-prune v1.0.0)</strong>：证据驱动减法工程，覆盖死代码清理（dead）、偶然复杂度压缩（complexity）与变异杀伤矩阵裁剪测试（tests）。</li>
+              <li><strong>暗黑疾速 (dark-perf v1.0.1)</strong>：证据驱动性能工程，以 p99 与最坏输入立硬标，剖析瓶颈、统计基准验证并固化防回归门禁。</li>
+              <li><strong>暗黑评测炉 (dark-eval v1.0.0)</strong>：科学评测 Skill 及其改动，通过隔离盲跑、A/A 噪声基线、跨模型家族裁判与 95% CI 给出裁决。</li>
+            </ul>
+          </div>
+        </noscript>
       </div>
     </section>
 
@@ -346,7 +555,11 @@
             </div>
 
             <div id="installer-code-wrap">
-              <pre class="code-pre" id="installer-code"></pre>
+              <pre class="code-pre" id="installer-code"><span class="code-line"><span class="ln">1</span><span class="tok-cmd">git clone</span> <span class="tok-val">https://github.com/darkmice/dark-skill-forge.git</span></span>
+<span class="code-line"><span class="ln">2</span><span class="tok-cmd">cd</span> <span class="tok-val">dark-skill-forge</span></span>
+<span class="code-line"><span class="ln">3</span><span class="tok-cmd">bash</span> scripts/install.sh <span class="tok-flag">--dry-run</span></span>
+<span class="code-line"><span class="ln">4</span><span class="tok-cmd">bash</span> scripts/install.sh</span>
+<span class="code-line"><span class="ln">5</span><span class="tok-cmd">bash</span> scripts/install.sh <span class="tok-flag">--verify</span></span></pre>
             </div>
 
             <div class="empty-box" id="installer-empty" hidden>
@@ -421,6 +634,33 @@
             </div>
           </div>
         </div>
+
+        <!-- Visible FAQ aligned 1:1 with JSON-LD FAQPage (SEO + GEO) -->
+        <div class="faq-block" id="faq" aria-labelledby="faq-heading">
+          <h3 class="faq-heading" id="faq-heading">常见问题</h3>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary class="faq-q"><span>Dark Skill Forge 支持哪些 AI Agent 客户端？</span><span class="faq-chevron" aria-hidden="true">+</span></summary>
+              <p class="faq-a">默认安装到通用 Agent Skills 目录 <code>~/.agents/skills</code>（支持 Antigravity 及兼容该标准的客户端），并可通过 <code>--target</code> 参数指定 Claude Code（<code>~/.claude/skills</code>）、Codex CLI（<code>~/.codex/skills</code>）、Gemini CLI（<code>~/.gemini/config/skills</code>）或单项目局部目录 <code>./.agents/skills</code>。</p>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-q"><span>使用 install.sh 安装会覆盖我已有的技能吗？</span><span class="faq-chevron" aria-hidden="true">+</span></summary>
+              <p class="faq-a">不会。<code>install.sh</code> 只创建符号链接，遇到目标目录中已存在同名文件、普通目录或指向其他仓库的软链时，会自动跳过并明确报告冲突，绝不静默覆盖。</p>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-q"><span>三剑客（暗黑罗盘、暗黑CCPM、暗黑裁决庭）如何协同而不互相冲突？</span><span class="faq-chevron" aria-hidden="true">+</span></summary>
+              <p class="faq-a">三者职责正交且账本隔离：暗黑CCPM 用稳定 ID 输出唯一事实内核、不变量与受控投影，暗黑裁决庭引用这些 ID 建立双轮对抗审查与阶段末验证，暗黑罗盘仅投影真实任务状态，互不复制业务事实。</p>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-q"><span>为什么 dark-compass 和 dark-max 标记为仅显式触发？</span><span class="faq-chevron" aria-hidden="true">+</span></summary>
+              <p class="faq-a">为了避免对普通日常任务施加不必要的流程或极境重审。暗黑罗盘与暗黑极境仅在用户明确调用（如 <code>/dark-compass</code> 或 <code>/dark-max</code>）时生效，确保低摩擦体验。</p>
+            </details>
+            <details class="faq-item">
+              <summary class="faq-q"><span>安装后如何同步更新和自检仓库健康度？</span><span class="faq-chevron" aria-hidden="true">+</span></summary>
+              <p class="faq-a">因为安装采用符号链接，只需在克隆目录执行 <code>git pull</code> 即可自动同步所有已链接技能；运行 <code>python3 scripts/validate.py</code> 与 <code>bash scripts/install.sh --verify</code> 可自动校验全部技能结构、链接、脚本语法与软链有效性。</p>
+            </details>
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -440,6 +680,7 @@
         </div>
       </div>
       <div class="footer-links">
+        <a class="btn btn-sm btn-secondary" href="./llms.txt">llms.txt</a>
         <a class="btn btn-sm btn-secondary" href="https://github.com/darkmice/dark-skill-forge" target="_blank" rel="noopener noreferrer">GitHub源码</a>
         <a class="btn btn-sm btn-secondary" href="https://github.com/darkmice/dark-skill-forge/blob/main/INSTALL.md" target="_blank" rel="noopener noreferrer">安装说明</a>
         <a class="btn btn-sm btn-secondary" href="https://github.com/darkmice/dark-skill-forge/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">维护规范</a>

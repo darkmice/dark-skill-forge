@@ -6,12 +6,12 @@
 export const REPO_URL = 'https://github.com/darkmice/dark-skill-forge';
 
 export const GLYPHS = {
-  'focus-compass': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  'dark-compass': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <circle cx="12" cy="12" r="9.2" stroke="currentColor" stroke-width="1.5"/>
     <polygon points="12,5 14.5,12 12,19 9.5,12" stroke="currentColor" stroke-width="1.4" fill="none"/>
     <circle cx="12" cy="12" r="1.8" fill="var(--cobalt)"/>
   </svg>`,
-  ccpm: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+  'dark-ccpm': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <rect x="8.5" y="8.5" width="7" height="7" rx="1.2" stroke="currentColor" stroke-width="1.5"/>
     <rect x="10.7" y="10.7" width="2.6" height="2.6" rx="0.5" fill="var(--cobalt)"/>
     <path d="M12 2.8V8.5M12 15.5V21.2M2.8 12H8.5M15.5 12H21.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
@@ -57,28 +57,28 @@ export const GLYPHS = {
 export const SKILLS = [
   {
     num: '01',
-    slug: 'focus-compass',
-    name: '专注罗盘',
+    slug: 'dark-compass',
+    name: '暗黑罗盘',
     version: '1.1.0',
     group: 'trio',
     groupLabel: '核心三剑客',
     explicit: true,
-    summary: '显式会话主控：把真实任务状态投影为低摩擦、可恢复、可验证的表达，按条件联动 CCPM 与暗黑裁决庭。',
+    summary: '显式会话主控：把真实任务状态投影为低摩擦、可恢复、可验证的表达，按条件联动暗黑CCPM 与暗黑裁决庭。',
     pillars: [
       '以真实任务状态为唯一事实源，不创建第三份平行账本',
       '清晰标明当前阶段、下一动作、阻塞项与验证边界',
       '自动路由仅选工作方法，不扩大写入权限或外部授权'
     ],
     examples: [
-      '开启专注罗盘，帮我推进这个跨端重构',
-      '用专注罗盘恢复上次的任务状态',
+      '开启暗黑罗盘，帮我推进这个跨端重构',
+      '用暗黑罗盘恢复上次的任务状态',
       '退出专注模式'
     ]
   },
   {
     num: '02',
-    slug: 'ccpm',
-    name: 'CCPM规范内核多投影法',
+    slug: 'dark-ccpm',
+    name: '暗黑CCPM',
     version: '1.1.3',
     group: 'trio',
     groupLabel: '核心三剑客',
@@ -90,9 +90,9 @@ export const SKILLS = [
       '绝不为单一 owner 或假想未来需求硬套平台化重仪式'
     ],
     examples: [
-      '按 CCPM 判断三个端的订单状态漂移是否需要统一内核并收敛',
+      '按 Dark CCPM 判断三个端的订单状态漂移是否需要统一内核并收敛',
       '用 CCPM 分析为什么这个 Bug 在 Web、移动端和后台都要修一遍',
-      '不要打补丁，先用 CCPM 判断这是只需抽共享模块还是需要统一事实内核'
+      '不要打补丁，先用 Dark CCPM 判断这是只需抽共享模块还是需要统一事实内核'
     ]
   },
   {
@@ -224,26 +224,26 @@ export const ROUTES = {
     badge: 'Tier 0 · 直接执行',
     active: { focus: true, ccpm: false, tribunal: false, verify: true },
     ledger: [
-      '[FOCUS-COMPASS] stage=execute | scope=single-file',
-      '├─ ccpm: skipped (no cross-consumer drift evidence)',
-      '├─ tribunal: skipped (low-risk copy/config edit)',
+      '[DARK-COMPASS] stage=execute | scope=single-file',
+      '├─ dark-ccpm: skipped (no cross-consumer drift evidence)',
+      '├─ dark-tribunal: skipped (low-risk copy/config edit)',
       '└─ verify: targeted diff check -> PASS'
     ].join('\n'),
-    handoff: '不启动重型规范收敛与多轮审讯，专注罗盘直接维护当前动作、状态与诚实验证结果。',
+    handoff: '不启动重型规范收敛与多轮审讯，暗黑罗盘直接维护当前动作、状态与诚实验证结果。',
     guard: '绝不把局部小改拔高为架构仪式；只有实施中暴露跨端重复语义时才举证升级。'
   },
   drift: {
     label: '跨端语义漂移',
     quote: '“Web、App 与后端的订单状态又不一致了”',
-    badge: 'CCPM · 先证再升维',
+    badge: 'Dark CCPM · 先证再升维',
     active: { focus: true, ccpm: true, tribunal: false, verify: true },
     ledger: [
-      '[CCPM] CORE-01: OrderLifecycleState (single authority)',
+      '[DARK-CCPM] CORE-01: OrderLifecycleState (single authority)',
       '├─ INV-01: paid -> refunded requires settlement_id',
       '├─ PROJ-WEB / PROJ-APP / PROJ-API -> generated from CORE-01',
       '└─ HANDOFF -> stable IDs exported (zero duplicate prose)'
     ].join('\n'),
-    handoff: 'CCPM 先做举证定档（Tier 0/1/2），用稳定 ID 交付唯一权威内核、不变量与受控投影。',
+    handoff: '暗黑CCPM 先做举证定档（Tier 0/1/2），用稳定 ID 交付唯一权威内核、不变量与受控投影。',
     guard: '若同仓共享函数即可解决，停留在 Tier 1 轻收敛，严禁强造平台化重架构。'
   },
   impl: {
@@ -266,12 +266,12 @@ export const ROUTES = {
     badge: 'Full Trio · 三剑客分权协同',
     active: { focus: true, ccpm: true, tribunal: true, verify: true },
     ledger: [
-      '[CCPM]          CORE-02 + INV-01..04 + VERIFY-MATRIX',
+      '[DARK-CCPM]     CORE-02 + INV-01..04 + VERIFY-MATRIX',
       '[DARK-TRIBUNAL] ref=CORE-02 -> dual-pass review & fix',
       '[VERIFY-GATE]   matrix run after review closure -> PASS',
-      '[FOCUS-COMPASS] project live status only (0 duplicated facts)'
+      '[DARK-COMPASS]  project live status only (0 duplicated facts)'
     ].join('\n'),
-    handoff: 'CCPM 交接稳定 ID，暗黑裁决庭引用 ID 建立审查与验证覆盖，专注罗盘仅投影状态。',
+    handoff: '暗黑CCPM 交接稳定 ID，暗黑裁决庭引用 ID 建立审查与验证覆盖，暗黑罗盘仅投影状态。',
     guard: '三者账本物理隔离、互不复制业务事实；自动路由只选方法，绝不扩大任务与写入权限。'
   }
 };
@@ -286,8 +286,8 @@ export const TARGETS = [
 
 export const PRESETS = {
   all: SKILLS.map((s) => s.slug),
-  trio: ['focus-compass', 'ccpm', 'dark-tribunal'],
-  web: ['focus-compass', 'ccpm', 'dark-tribunal', 'dark-ui', 'dark-perf'],
+  trio: ['dark-compass', 'dark-ccpm', 'dark-tribunal'],
+  web: ['dark-compass', 'dark-ccpm', 'dark-tribunal', 'dark-ui', 'dark-perf'],
   none: []
 };
 
