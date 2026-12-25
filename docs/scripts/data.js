@@ -51,6 +51,13 @@ export const GLYPHS = {
     <rect x="5.5" y="11" width="4.5" height="8.5" rx="1" stroke="currentColor" stroke-width="1.4"/>
     <rect x="14" y="6.8" width="4.5" height="12.7" rx="1" stroke="currentColor" stroke-width="1.4"/>
     <path d="M16.25 3.5V9.5M14.5 3.5H18M14.5 9.5H18" stroke="var(--cobalt)" stroke-width="1.45" stroke-linecap="round"/>
+  </svg>`,
+  'dark-deck': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <rect x="2.8" y="4.8" width="18.4" height="12.2" rx="1.8" stroke="currentColor" stroke-width="1.5"/>
+    <line x1="6.2" y1="8.8" x2="12.6" y2="8.8" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/>
+    <line x1="6.2" y1="12.2" x2="10.8" y2="12.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+    <rect x="14.2" y="8.4" width="4.2" height="5.2" rx="0.7" fill="var(--cobalt)"/>
+    <path d="M12 17V20M8.5 20H15.5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/>
   </svg>`
 };
 
@@ -213,6 +220,26 @@ export const SKILLS = [
       '用 dark-eval 评测 dark-tribunal v1.1.0 相比 v1.0.4 的实际收益',
       '用暗黑评测炉给这个新 skill 做消融实验，看哪些规则是多余的',
       '跑一次无 skill 安慰剂对比，确认这个 skill 是真的有效还是在浪费 token'
+    ]
+  },
+  {
+    num: '09',
+    slug: 'dark-deck',
+    name: '暗黑简报',
+    version: '1.0.0',
+    group: 'specialist',
+    groupLabel: '专项工程',
+    explicit: false,
+    summary: '全行业高阶 PPT 与提案引擎：0→1/0.5→1 双轨入口、审美翻译消解词穷、Deck IR 与跨页连续性守护、O(1) 页码修补与多后端 16:9 封装。',
+    pillars: [
+      '识别优先于回忆：先给 ≥3 异构视觉原型点选，大白话反馈映射为参数与否决规则',
+      '唯一事实源 Deck Spec IR：守护资产保真、跨页实体-机位连续性、唯一字体配对与数字账本',
+      '零依赖 Python 工具链：无损拆解 PPTX、O(1) 页码克隆同步（ROI 外 0 误差）与 16:9 OOXML 封装'
+    ],
+    examples: [
+      '用 dark-deck 从零做一份面向投资人的 18 页 A 轮路演 Deck，我不会说设计词，先给我三个视觉方向挑',
+      '用暗黑简报把这份旧版 25 页政府汇报 PPTX 拆解升级，保留建筑外观与 CAD 分区边界并统一跨页场景',
+      '帮我删掉第 7 页并把整套 2K 整页图 PPT 的页码 1 秒同步到 24 页，不要整套重新生图'
     ]
   }
 ];

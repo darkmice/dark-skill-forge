@@ -31,7 +31,7 @@
 
 ## 3. 可安装技能清单与推荐组合
 
-本仓库当前包含 **8 个技能**（位于仓库根目录同名文件夹）：
+本仓库当前包含 **9 个技能**（位于仓库根目录同名文件夹）：
 
 | 技能名 | 分类 | 作用 |
 |---|---|---|
@@ -43,9 +43,10 @@
 | `dark-prune` | 专项技能 | 证据驱动减法工程（死代码 / 偶然复杂度 / 变异矩阵精简测试） |
 | `dark-perf` | 专项技能 | 证据驱动性能工程（p99 硬标、火焰图/USE 剖析、10–100x 与防回归门禁） |
 | `dark-eval` | 专项技能 | Skill 科学盲评与回归评测（A/A 噪声基线、跨家族裁判、95% CI） |
+| `dark-deck` | 专项技能 | 全行业高阶 PPT 与提案引擎（双轨入口、审美翻译、Deck IR、连续性校验、O(1) 页码修补与 16:9 封装） |
 
 推荐安装组合：
-- **全量安装（默认推荐）**：全部 8 个技能
+- **全量安装（默认推荐）**：全部 9 个技能
 - **最小核心三剑客**：`dark-compass,dark-ccpm,dark-tribunal`
 - **Web 全栈开发组合**：`dark-compass,dark-ccpm,dark-tribunal,dark-ui,dark-perf`
 
@@ -64,7 +65,7 @@ bash scripts/install.sh --dry-run
 ### 第二步：执行安装
 
 ```bash
-# 1) 默认：安装全部 8 个技能到 ~/.agents/skills
+# 1) 默认：安装全部 9 个技能到 ~/.agents/skills
 bash scripts/install.sh
 
 # 2) 仅安装指定技能（逗号分隔）
@@ -90,7 +91,7 @@ bash scripts/install.sh --uninstall
 TARGET_DIR="${HOME}/.agents/skills"
 mkdir -p "$TARGET_DIR"
 
-for skill in dark-compass dark-ccpm dark-tribunal dark-max dark-ui dark-prune dark-perf dark-eval; do
+for skill in dark-compass dark-ccpm dark-tribunal dark-max dark-ui dark-prune dark-perf dark-eval dark-deck; do
   if [ -e "$TARGET_DIR/$skill" ] || [ -L "$TARGET_DIR/$skill" ]; then
     echo "SKIP (already exists): $TARGET_DIR/$skill"
   else
@@ -108,7 +109,7 @@ done
 $TargetDir = Join-Path $HOME ".agents\skills"
 New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null
 
-$Skills = @("dark-compass","dark-ccpm","dark-tribunal","dark-max","dark-ui","dark-prune","dark-perf","dark-eval")
+$Skills = @("dark-compass","dark-ccpm","dark-tribunal","dark-max","dark-ui","dark-prune","dark-perf","dark-eval","dark-deck")
 foreach ($s in $Skills) {
   $dest = Join-Path $TargetDir $s
   $src  = Join-Path (Get-Location) $s
@@ -134,7 +135,7 @@ bash scripts/install.sh --verify
 或手动检查：
 
 ```bash
-for skill in dark-compass dark-ccpm dark-tribunal dark-max dark-ui dark-prune dark-perf dark-eval; do
+for skill in dark-compass dark-ccpm dark-tribunal dark-max dark-ui dark-prune dark-perf dark-eval dark-deck; do
   p="${HOME}/.agents/skills/$skill"
   [ -L "$p" ] && [ -f "$p/SKILL.md" ] && echo "OK $skill -> $(readlink "$p")" || echo "MISSING/BROKEN $skill"
 done

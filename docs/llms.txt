@@ -1,6 +1,6 @@
 # Dark Skill Forge
 
-> Dark Skill Forge（暗黑技能熔炉）是面向 Agent Skills 生态（Antigravity、Claude Code、Codex CLI、Gemini CLI 等）的统一规范事实源仓库，收录“三剑客”核心协作技能与五项证据驱动专项工程技能，采用零覆盖符号链接安装与自动化结构校验。
+> Dark Skill Forge（暗黑技能熔炉）是面向 Agent Skills 生态（Antigravity、Claude Code、Codex CLI、Gemini CLI 等）的统一规范事实源仓库，收录“三剑客”核心协作技能与六项证据驱动专项工程技能，采用零覆盖符号链接安装与自动化结构校验。
 
 - Site: https://darkmice.github.io/dark-skill-forge/
 - Repository: https://github.com/darkmice/dark-skill-forge
@@ -19,10 +19,11 @@
 - [dark-ccpm (暗黑CCPM v1.1.3)](https://github.com/darkmice/dark-skill-forge/blob/main/dark-ccpm/SKILL.md): Burden-of-proof architectural convergence separating Tier 0 local fix, Tier 1 lightweight extraction, and Tier 2 Canonical Core-Projection for proven cross-consumer drift (compatible with legacy CCPM triggers).
 - [dark-tribunal (暗黑裁决庭 v1.2.0)](https://github.com/darkmice/dark-skill-forge/blob/main/dark-tribunal/SKILL.md): Evidence-driven dual-pass adversarial code review, batched repairs, and stage-end verification gated by Lite/Standard/Strict risk tiers.
 
-## Specialist Engineering Skills (04–08)
+## Specialist Engineering Skills (04–09)
 
 - [dark-max (暗黑极境 v1.1.0)](https://github.com/darkmice/dark-skill-forge/blob/main/dark-max/SKILL.md): Explicit-only (`/dark-max`) first-principles engine that audits real problems, proves or refutes implicit invariants, guards zero regressions, and enforces order-of-magnitude bars.
 - [dark-ui (暗黑灵韵 v1.2.0)](https://github.com/darkmice/dark-skill-forge/blob/main/dark-ui/SKILL.md): Original UI art direction, universal engineering physics, DESIGN.md rejection memory, and browser break-pass gates (with opt-in Base-to-Soul multi-product architecture).
 - [dark-prune (暗黑修剪刀 v1.0.0)](https://github.com/darkmice/dark-skill-forge/blob/main/dark-prune/SKILL.md): Evidence-driven subtraction engineering for unreachable dead code (`dead`), accidental complexity (`complexity`), and mutation-guided redundant test pruning (`tests`).
 - [dark-perf (暗黑疾速 v1.0.1)](https://github.com/darkmice/dark-skill-forge/blob/main/dark-perf/SKILL.md): Evidence-driven performance engineering using p99 and worst-case inputs, profiling, statistical benchmarks, and anti-regression gates.
 - [dark-eval (暗黑评测炉 v1.0.0)](https://github.com/darkmice/dark-skill-forge/blob/main/dark-eval/SKILL.md): Scientific Skill evaluation using isolated blind runs, A/A noise baselines, cross-family LLM judges, and 95% CI promote/trim/reject verdicts.
+- [dark-deck (暗黑简报 v1.0.0)](https://github.com/darkmice/dark-skill-forge/blob/main/dark-deck/SKILL.md): Cross-industry presentation engineering skill with 0→1 and 0.5→1 intake, recognition-based taste translation, single-source Deck Spec IR, entity-location continuity, O(1) patch/renumbering, and multi-backend 16:9 OOXML packing.

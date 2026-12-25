@@ -87,6 +87,7 @@ Dark Compass 是会话入口和组合根，但不复制另外两个 Skill 的规
 - **代码/依赖/复杂度/冗余测试的系统减法瘦身**：读取并遵循 [Dark Prune](../dark-prune/SKILL.md)；
 - **p99 性能剖析、冷启动/帧率/延迟数量级提速**：读取并遵循 [Dark Perf](../dark-perf/SKILL.md)；
 - **Skill 盲评、消融或回归评测**：读取并遵循 [Dark Eval](../dark-eval/SKILL.md)；
+- **跨行业 PPT / 汇报 / 路演 / 提案拆解升级与多后端 16:9 封装**：读取并遵循 [Dark Deck](../dark-deck/SKILL.md)（Web/UI 交互界面仍走 Dark UI）；
 - **`Dark Max` 永不自动路由**：[Dark Max](../dark-max/SKILL.md) 仅在用户显式调用 `/dark-max` 或“暗黑极境”时加载，禁止由 Dark Compass 自动触发。
 
 ### 同时命中

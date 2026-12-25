@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Dark Skill Forge — Agent Skills 规范仓库，收录 8 项正交工程技能">
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Dark Skill Forge — Agent Skills 规范仓库，收录 9 项正交工程技能">
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#f8fafc"/>
@@ -33,7 +33,7 @@
 
   <g transform="translate(832, 59)">
     <rect width="304" height="38" rx="8" fill="#eff6ff" stroke="#bfdbfe"/>
-    <text x="152" y="24" text-anchor="middle" fill="#1d4ed8" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace" font-size="14.5" font-weight="600">03 TRIO + 05 SPECIALISTS · MIT</text>
+    <text x="152" y="24" text-anchor="middle" fill="#1d4ed8" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace" font-size="14.5" font-weight="600">03 TRIO + 06 SPECIALISTS · MIT</text>
   </g>
 
   <!-- Left Editorial Copy -->
@@ -46,9 +46,9 @@
   </g>
 
   <!-- Right Spec Terminal Card -->
-  <g transform="translate(724, 178)" filter="url(#panelShadow)">
-    <rect width="412" height="278" rx="14" fill="#0f172a"/>
-    <text x="26" y="38" fill="#94a3b8" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="0.9">CANONICAL SKILLS (08)</text>
+  <g transform="translate(724, 160)" filter="url(#panelShadow)">
+    <rect width="412" height="316" rx="14" fill="#0f172a"/>
+    <text x="26" y="38" fill="#94a3b8" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace" font-size="12" font-weight="600" letter-spacing="0.9">CANONICAL SKILLS (09)</text>
     <text x="386" y="38" text-anchor="end" fill="#34d399" font-family="'JetBrains Mono', 'SFMono-Regular', ui-monospace, monospace" font-size="12" font-weight="600">PASS</text>
 
     <!-- Rows -->
@@ -73,8 +73,12 @@
       <text x="386" y="228" text-anchor="end" fill="#93c5fd">暗黑灵韵</text>
       <line x1="26" y1="242" x2="386" y2="242" stroke="#ffffff" stroke-opacity="0.08"/>
 
-      <text x="26" y="264" fill="#f8fafc" font-weight="600">dark-prune / perf / eval</text>
-      <text x="386" y="264" text-anchor="end" fill="#93c5fd">减法·性能·评测</text>
+      <text x="26" y="266" fill="#f8fafc" font-weight="600">dark-deck</text>
+      <text x="386" y="266" text-anchor="end" fill="#93c5fd">暗黑简报</text>
+      <line x1="26" y1="280" x2="386" y2="280" stroke="#ffffff" stroke-opacity="0.08"/>
+
+      <text x="26" y="302" fill="#f8fafc" font-weight="600">dark-prune / perf / eval</text>
+      <text x="386" y="302" text-anchor="end" fill="#93c5fd">减法·性能·评测</text>
     </g>
   </g>
 

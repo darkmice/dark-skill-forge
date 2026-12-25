@@ -9,9 +9,9 @@
 
 Dark Skill Forge（暗黑技能熔炉）is a canonical open-source Agent Skills specification repository. Its goal is to turn engineering judgment into reusable, verifiable Agent specifications ("把判断锻造成规范，把规范熔炼成可验证的交付").
 
-It organizes 8 orthogonal engineering skills into two layers:
+It organizes 9 orthogonal engineering skills into two layers:
 1. **Core Trio (三剑客)**: `dark-compass`, `dark-ccpm`, and `dark-tribunal`, which govern daily session state, architectural convergence, and adversarial review without duplicating ledgers.
-2. **Five Specialist Skills (专项工程技能)**: `dark-max`, `dark-ui`, `dark-prune`, `dark-perf`, and `dark-eval`, each targeting one deep engineering discipline.
+2. **Six Specialist Skills (专项工程技能)**: `dark-max`, `dark-ui`, `dark-prune`, `dark-perf`, `dark-eval`, and `dark-deck`, each targeting one deep engineering discipline.
 
 ## Trio Orchestration Order
 
@@ -28,7 +28,7 @@ Key architectural invariants:
 - Dark CCPM exports stable IDs (`Core`, `Invariant`, `Projection`, `Verification Matrix`), Dark Tribunal references those IDs for review coverage and stage-end verification, and Dark Compass projects live status only—none duplicates another ledger.
 - Routine test/lint/typecheck/build/E2E runs happen once at the end of a delivery stage after Dark Tribunal review and batched repairs close, rather than after every single file edit.
 
-## All 8 Canonical Skills
+## All 9 Canonical Skills
 
 ### 01. dark-compass — 暗黑罗盘 (v1.1.0)
 - **Category**: Core Trio · Explicit Trigger (compatible with legacy `Focus Compass` / `专注罗盘`)
@@ -78,6 +78,12 @@ Key architectural invariants:
 - **Examples**: "用 dark-eval 评测 dark-tribunal v1.1.0 相比 v1.0.4 的实际收益"
 - **Source**: https://github.com/darkmice/dark-skill-forge/blob/main/dark-eval/SKILL.md
 
+### 09. dark-deck — 暗黑简报 (v1.0.0)
+- **Category**: Specialist
+- **Purpose**: Cross-industry presentation engineering skill covering 0→1 and 0.5→1 intake, recognition-based taste translation (3+ heterogeneous style archetypes & rejection memory), single-source Deck Spec IR (`deck.spec.json`), asset fidelity & entity-location continuity checks, O(1) surgical patch/page-number sync, and multi-backend 16:9 OOXML packing.
+- **Examples**: "用 dark-deck 从零做一份面向投资人的 18 页 A 轮路演 Deck，我不会说设计词，先给我三个视觉方向挑"
+- **Source**: https://github.com/darkmice/dark-skill-forge/blob/main/dark-deck/SKILL.md
+
 ## Safe Symlink Installation
 
 Dark Skill Forge uses symbolic links so `git pull` updates all installed skills automatically and never silently overwrites existing files or directories.
@@ -91,7 +97,7 @@ bash scripts/install.sh --verify
 ```
 
 Recommended kits:
-- Full kit (all 8 skills): `bash scripts/install.sh`
+- Full kit (all 9 skills): `bash scripts/install.sh`
 - Core trio only: `bash scripts/install.sh --skills dark-compass,dark-ccpm,dark-tribunal`
 - Web full-stack kit: `bash scripts/install.sh --skills dark-compass,dark-ccpm,dark-tribunal,dark-ui,dark-perf`
 - Custom client directory (e.g., Claude Code): `bash scripts/install.sh --target ~/.claude/skills`
