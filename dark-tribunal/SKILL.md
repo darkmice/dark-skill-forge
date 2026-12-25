@@ -13,7 +13,7 @@ examples_en:
 - "Run a two-round adversarial review of this refactor with Dark Tribunal"
 - "Start Dark Tribunal in strict mode to accept this payment feature"
 - "Fix this bug and close the verification loop using the Dark Tribunal workflow"
-version: 1.2.0
+version: 1.3.0
 author: "dark"
 license: MIT
 ---
@@ -113,7 +113,7 @@ Dark Tribunal 可独立工作。若当前任务已实际加载 CCPM 并交接带
 
 - **第一轮**：遍历全部 `pending` 表面完成发现阶段（除 Blocker 阻断外不因先发现一题跳过后续表面）；追踪 source/transform/sink/consumer/test/docs 与命中属性，代码 diff 同步执行 [Diff Bug Hunting](references/diff-bug-hunting.md) 首轮动作（包围函数必读、被删行为不变量审计、跨文件调用追踪）；登记稳定 ID 后批量修复并源码复审，待验项标 `fixed-unverified`（只读任务标 `reported`）。
 - **轮次转换闸门**：当前轮全部审查单元已终态、无遗留 `open / fixing`、初始与新增表面及两大账本全部对账无未解释项，才可进入第二轮；否则标“当前轮未关闭”继续销账。
-- **第二轮**：基于首轮修复后的最新源码，把全部受影响表面追加进第二轮队列；至少更换一种关键审查方法（反向调用链、不同搜索模式、AST/类型引用、测试盲区、对抗输入或消费者回溯），并执行 [Diff Bug Hunting](references/diff-bug-hunting.md) 二轮动作（语言陷阱、包装器/代理防自重入、仅找未列项的二阶盲区扫尾）；重点排查首轮修复副作用并从消费者反查项目属性。Strict 模式下优先由未接触首轮结论的独立 Reviewer/Verifier 执行，高争议项按 `CONFIRMED / PLAUSIBLE / REFUTED` 三态反证。
+- **第二轮**：基于首轮修复后的最新源码，把全部受影响表面追加进第二轮队列；至少更换一种关键审查方法（反向调用链、不同搜索模式、AST/类型引用、测试盲区、对抗输入或消费者回溯），并执行 [Diff Bug Hunting](references/diff-bug-hunting.md) 二轮动作（语言陷阱、包装器/代理防自重入、耦合配置四象限对称性、仅找未列项的二阶盲区扫尾）；重点排查首轮修复副作用，并脱离 diff 反向盘点受影响项目属性与运行上下文的同级漏接消费面。Strict 模式下优先由未接触首轮结论的独立 Reviewer/Verifier 执行，高争议项按 `CONFIRMED / PLAUSIBLE / REFUTED` 三态反证。
 - **关闭轮**：第二轮只要修改了任何产物或工作区文件，必须追加关闭轮重查同类位置与修复副作用，直到审核候选稳定再进入 `stage-validation`。
 
 每轮在内部保留完整凭证（轮次、源码基线、本轮方法、覆盖范围、项目属性、队列对账、新增发现、已执行修复、审查证据、未覆盖项）。对外按**公理 5**精炼交付：**1) 结论与模式/范围 → 2) 去重后的真实发现（每条只写一次）→ 3) 验证结果/未验证边界与残余风险 → 4) 一行审查凭证摘要**。
