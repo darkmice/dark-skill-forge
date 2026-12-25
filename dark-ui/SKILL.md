@@ -42,7 +42,7 @@ license: MIT
    - **叙事/品牌页（Mode A）**：先立住极致主场氛围，允许深邃纯黑画布（`L = 0.08–0.14`）、高反差纸墨或强烈色彩情绪；底线是正文与关键交互满足 **WCAG 2.1 AA（正文 `≥ 4.5:1`，大字 `≥ 3:1`）** 与首帧防白闪；双模按产品需要决定「完整双模」或「主场优先」。
    - **高频作业与控制台（Mode B/C）**：必须提供完整明/暗双模；用 `scripts/generate_12step_palette.mjs` 与 `scripts/compile_dtcg_tokens.mjs` 产出经 **WCAG AA + APCA `|Lc| ∈ [68, 92]`** 校验的 12 阶防眩光 OKLCH 色阶，首帧同步脚本置入 `data-theme-boot` 禁过渡标记；动态混色统一 `color-mix(in oklab, ...)`（禁用 `in oklch` 避开低彩度偏红）。
 2. **组合解耦与几何守恒（工程底线，而非后台框框）**
-   - 严禁使用丑陋的原生 HTML 表单控件（`<select>`、原生 checkbox/radio/date/range）；在需要成组工具条或密集表单的区域保证同行交互控件等高（`Δheight === 0px`）、相邻顶栏共享基准、字段按业务认知秩序排布（控制台细则见 [references/base-32-primitives.md](references/base-32-primitives.md)、[references/spatial-ergonomics-and-order.md](references/spatial-ergonomics-and-order.md) 与 [references/enterprise-console-patterns.md](references/enterprise-console-patterns.md)）。
+   - 严禁使用丑陋的原生 HTML 表单控件（`<select>`、原生 checkbox/radio/date/range）；在成组工具条、表单与多区块布局中保证同行交互控件等高（`Δheight === 0px`）、相邻顶栏共享基准、字段按业务认知秩序排布；任意层级树严守**间距单调律（外距严于内距、独立有界表面零 `0px` 碰撞）**且由**直接 DOM 渲染父容器**持有 `gap`，严禁让状态/权限包装壳静默截断祖先布局间距（细则见 [references/base-32-primitives.md](references/base-32-primitives.md)、[references/spatial-ergonomics-and-order.md](references/spatial-ergonomics-and-order.md) 与 [references/enterprise-console-patterns.md](references/enterprise-console-patterns.md)）。
 3. **交互物理、频率动效与 Top-Layer 层级正确性**
    - **动效按日频门控**：高频交互（快捷键、命令面板、Tab 切换）零动效，中频仅色/透明 `≤ 150ms`，低频仅做有因果意义的 `ease-out`（严禁 `ease-in`、整页飞入与滚动隐藏正文）；React 物理动效统一 `motion/react-m`（`<LazyMotion>` + `<MotionConfig reducedMotion="user">`）；
    - **语义与噪音解耦**：通用自明图标仅保留 `aria-label` 不弹视觉 Tooltip，需提示项用带预热延迟的样式化 Tooltip 严禁原生 `title=""`；行内确认用 `Popconfirm`、全局高危才用 `AlertDialog`；模态 `<dialog>` 内浮层挂载在活跃 `<dialog[open]>` 内并用 `popover="manual"` + `showPopover()` 摆脱 `inert` 惰性与裁切（详见 [references/motion-and-modern-css.md](references/motion-and-modern-css.md)、[references/motion-dev-react.md](references/motion-dev-react.md) 与 [references/css-capability-tiers.md](references/css-capability-tiers.md)）。
@@ -75,8 +75,8 @@ license: MIT
 1. **分级静态门禁**：
    - Mode A 原创/品牌落地页：`node <skill-dir>/scripts/audit_base_isolation.mjs --profile brand <target-ui-dir>`；
    - Mode B/C 控制台与 Base 底座：`node <skill-dir>/scripts/audit_base_isolation.mjs --profile console <target-ui-dir>`；
-2. **真实浏览器压测**（`1440 / 768 / 390`，衔接 [Dark Tribunal](../dark-tribunal/SKILL.md) 阶段末验证）：
-   - 视口零横向溢出 + 同区交互控件等高断言（`Δheight === 0px`）；
+2. **真实浏览器压测**（`1440 / 768 / 390`，**覆盖首屏主视图与已展开的 Drawer / Dialog 次级容器**，衔接 [Dark Tribunal](../dark-tribunal/SKILL.md) 阶段末验证）：
+   - 渲染态几何守恒：视口零横向溢出 + 同区交互控件等高（`Δheight === 0px`）+ 相邻独立有界表面零 `0px` 碰撞（按 `getBoundingClientRect()` 核验外距严于内距，不被包装壳截断 `gap`）；
    - **Break 翻倍压测**：标签长度翻倍 + 超长真实数据，确认无溢出、无挤压破版；
    - **全状态零跳动**：遍历 `loading / empty / error / disabled` 与 `prefers-reduced-motion`，确认无 `[hidden]` 泄漏、无 Toast 遮挡弹窗操作；
 3. **无代码盲审与三方案脱困**：重要页面由不看源码的独立视角审截图并走查主任务；连续两轮微调仍未定稿或用户“感觉不对但说不清”时，立刻改出 **3 个单一维度差异清晰**的变体并排点选；
