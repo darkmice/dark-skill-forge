@@ -40,8 +40,8 @@
 
 ### 第二轮嵌入：差异化反证与二阶盲区扫尾
 
-1. **语言与框架经典陷阱专项**
-   - 按变更涉及的语言/框架定向扫描高频缺陷：例如 JS/TS 的 falsy-zero、`==` 隐式转换、异步竞态与闭包捕获；Python 的可变默认参数、延迟绑定闭包、`dataclass` 默认值复用；Go 的 nil-map 写入、循环变量/锁拷贝、context 取消泄漏；SQL/正则/时区 DST/浮点相等比较等。
+1. **语言与框架陷阱及防补丁退化专项**
+   - 依据 [Language & Framework Idioms](language-framework-idioms.md) 锁定的真实技术栈与版本画像，定向扫描高频语言/框架陷阱、反范式写法与结构性退化（例如 React 的 `useEffect` 镜像派生状态与 render 内定义组件、JS/TS 的 falsy-zero/异步竞态/`any` 逃生舱、Python 的可变默认参数与事件循环阻塞、Go 的 goroutine 泄漏与版本相关的循环变量语义、SQL/正则/时区 DST/浮点相等比较等），并专项反审第一轮修复是否引入了 `eslint-disable`、`as any`、`setTimeout`/多余 `useEffect` 等反惯用法补丁。
 2. **包装器 / 代理 / 缓存自重入与转发完整性**
    - 凡新增或修改 cache、proxy、decorator、adapter 等包装类型，核查每个方法是否路由到内部的被包装实例（如 `delegate`），而不是误经外层 `registry / session / global` 造成自重入、死递归或绕过缓存；
    - 核查包装器是否完整转发调用方实际使用的全部方法与错误语义。

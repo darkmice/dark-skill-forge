@@ -25,6 +25,12 @@ export const GLYPHS = {
     <path d="M5.5 7.5L3.5 13.5H7.5L5.5 7.5ZM18.5 7.5L16.5 13.5H20.5L18.5 7.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
     <circle cx="12" cy="7.5" r="1.9" fill="var(--cobalt)"/>
   </svg>`,
+  'dark-init': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M5 4.2H15.2L19 8V19.8H5V4.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M15 4.2V8.2H19" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M8.4 11.8H15.6M8.4 15.2H13.2" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/>
+    <rect x="8.2" y="7.4" width="3.2" height="2.2" rx="0.5" fill="var(--cobalt)"/>
+  </svg>`,
   'dark-max': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <polygon points="12,3.2 20.2,19.5 3.8,19.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
     <line x1="12" y1="3.2" x2="12" y2="19.5" stroke="currentColor" stroke-width="1.25"/>
@@ -106,14 +112,14 @@ export const SKILLS = [
     num: '03',
     slug: 'dark-tribunal',
     name: '暗黑裁决庭',
-    version: '1.2.0',
+    version: '1.4.0',
     group: 'trio',
     groupLabel: '核心三剑客',
     explicit: false,
-    summary: '证据驱动的多视角对抗审查闭环：按风险选择 Lite/Standard/Strict 模式，双轮审查、集中修复与阶段末验证。',
+    summary: '证据驱动的多视角对抗审查闭环：按真实技术栈智能审计最佳实践与防屎山、双轮差异化审查、集中修复与阶段末验证。',
     pillars: [
-      '以真实源码、配置、diff 与运行结果为依据，严禁编造缺陷',
-      '建立全局待审队列，前端、后端与共享契约独立销账互不替代',
+      '先锁项目属性与技术栈/版本画像，按需加载前端、后端、系统与客户端/脚本四类栈包防屎山',
+      '建立全局待审队列，前端、后端与共享契约独立销账，二轮专项拦截反惯用法补丁',
       '代码改动先闭环对抗复审，再统一执行阶段末验证矩阵'
     ],
     examples: [
@@ -124,6 +130,26 @@ export const SKILLS = [
   },
   {
     num: '04',
+    slug: 'dark-init',
+    name: '暗黑启典',
+    version: '1.0.0',
+    group: 'specialist',
+    groupLabel: '专项工程',
+    explicit: false,
+    summary: '面向新旧项目的框架规范初始化：技术栈考古、高信噪比 AGENTS.md + REVIEW.md 底座与可选机器硬护栏提案。',
+    pillars: [
+      '新项目（0→1）最小对齐与存量项目四步事实考古双轨并行，存量债显式隔离不越界重写',
+      '机器护栏优先，AGENTS.md / REVIEW.md 仅保留 linter 拦不住但 AI 容易写歪的架构与框架红线',
+      '声明式 REVIEW.md 直连 Dark Tribunal 默认分支基线，工具链 linter 强化配置经确认后落地'
+    ],
+    examples: [
+      '用 dark-init 给这个 React + Go 仓库补齐开发规范和 REVIEW.md 基线',
+      '用暗黑启典为这个存量 .NET 项目做事实考古并增量更新 AGENTS.md，不重写存量',
+      '用 /dark-init 初始化这个新 C++ + Lua 项目的框架规范与静态检查提案'
+    ]
+  },
+  {
+    num: '05',
     slug: 'dark-max',
     name: '暗黑极境',
     version: '1.1.0',
@@ -143,7 +169,7 @@ export const SKILLS = [
     ]
   },
   {
-    num: '05',
+    num: '06',
     slug: 'dark-ui',
     name: '暗黑灵韵',
     version: '1.2.0',
@@ -163,7 +189,7 @@ export const SKILLS = [
     ]
   },
   {
-    num: '06',
+    num: '07',
     slug: 'dark-prune',
     name: '暗黑修剪刀',
     version: '1.0.0',
@@ -183,7 +209,7 @@ export const SKILLS = [
     ]
   },
   {
-    num: '07',
+    num: '08',
     slug: 'dark-perf',
     name: '暗黑疾速',
     version: '1.0.1',
@@ -203,7 +229,7 @@ export const SKILLS = [
     ]
   },
   {
-    num: '08',
+    num: '09',
     slug: 'dark-eval',
     name: '暗黑评测炉',
     version: '1.0.0',
@@ -223,7 +249,7 @@ export const SKILLS = [
     ]
   },
   {
-    num: '09',
+    num: '10',
     slug: 'dark-deck',
     name: '暗黑简报',
     version: '1.0.0',
@@ -314,7 +340,7 @@ export const TARGETS = [
 export const PRESETS = {
   all: SKILLS.map((s) => s.slug),
   trio: ['dark-compass', 'dark-ccpm', 'dark-tribunal'],
-  web: ['dark-compass', 'dark-ccpm', 'dark-tribunal', 'dark-ui', 'dark-perf'],
+  web: ['dark-compass', 'dark-ccpm', 'dark-tribunal', 'dark-init', 'dark-ui', 'dark-perf'],
   none: []
 };
 

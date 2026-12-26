@@ -31,13 +31,14 @@
 
 ## 3. 可安装技能清单与推荐组合
 
-本仓库当前包含 **9 个技能**（位于仓库根目录同名文件夹）：
+本仓库当前包含 **10 个技能**（位于仓库根目录同名文件夹）：
 
 | 技能名 | 分类 | 作用 |
 |---|---|---|
 | `dark-compass` | 核心三剑客 | 暗黑罗盘 · 显式会话主控：状态呈现与按需路由 |
 | `dark-ccpm` | 核心三剑客 | 暗黑CCPM · 默认不升维的三级架构收敛（Tier 0/1/2）与第一性原理分析 |
-| `dark-tribunal` | 核心三剑客 | 风险分级、双轮对抗审查、集中修复与阶段末验证 |
+| `dark-tribunal` | 核心三剑客 | 风险分级、按技术栈智能审计最佳实践、双轮对抗审查、集中修复与阶段末验证 |
+| `dark-init` | 专项技能 | 暗黑启典 · 新旧项目规范初始化：技术栈考古、精炼 `AGENTS.md` + `REVIEW.md` 与可选机器硬护栏 |
 | `dark-max` | 专项技能（仅显式） | 第一性原理纠偏、隐式不变量证明/反例、零退化与数量级门槛 |
 | `dark-ui` | 专项技能 | Web/UI 原创风格创作、工程物理门禁、频率动效、`DESIGN.md` 记忆与 Break 压测（Base 双层底座按需启用） |
 | `dark-prune` | 专项技能 | 证据驱动减法工程（死代码 / 偶然复杂度 / 变异矩阵精简测试） |
@@ -46,9 +47,10 @@
 | `dark-deck` | 专项技能 | 全行业高阶 PPT 与提案引擎（双轨入口、审美翻译、Deck IR、连续性校验、O(1) 页码修补与 16:9 封装） |
 
 推荐安装组合：
-- **全量安装（默认推荐）**：全部 9 个技能
+- **全量安装（默认推荐）**：全部 10 个技能
 - **最小核心三剑客**：`dark-compass,dark-ccpm,dark-tribunal`
-- **Web 全栈开发组合**：`dark-compass,dark-ccpm,dark-tribunal,dark-ui,dark-perf`
+- **日常开发立规 + 裁决组合**：`dark-compass,dark-ccpm,dark-tribunal,dark-init`
+- **Web 全栈开发组合**：`dark-compass,dark-ccpm,dark-tribunal,dark-init,dark-ui,dark-perf`
 
 ---
 
@@ -65,7 +67,7 @@ bash scripts/install.sh --dry-run
 ### 第二步：执行安装
 
 ```bash
-# 1) 默认：安装全部 9 个技能到 ~/.agents/skills
+# 1) 默认：安装全部 10 个技能到 ~/.agents/skills
 bash scripts/install.sh
 
 # 2) 仅安装指定技能（逗号分隔）
@@ -91,7 +93,7 @@ bash scripts/install.sh --uninstall
 TARGET_DIR="${HOME}/.agents/skills"
 mkdir -p "$TARGET_DIR"
 
-for skill in dark-compass dark-ccpm dark-tribunal dark-max dark-ui dark-prune dark-perf dark-eval dark-deck; do
+for skill in dark-compass dark-ccpm dark-tribunal dark-init dark-max dark-ui dark-prune dark-perf dark-eval dark-deck; do
   if [ -e "$TARGET_DIR/$skill" ] || [ -L "$TARGET_DIR/$skill" ]; then
     echo "SKIP (already exists): $TARGET_DIR/$skill"
   else
@@ -109,7 +111,7 @@ done
 $TargetDir = Join-Path $HOME ".agents\skills"
 New-Item -ItemType Directory -Force -Path $TargetDir | Out-Null
 
-$Skills = @("dark-compass","dark-ccpm","dark-tribunal","dark-max","dark-ui","dark-prune","dark-perf","dark-eval","dark-deck")
+$Skills = @("dark-compass","dark-ccpm","dark-tribunal","dark-init","dark-max","dark-ui","dark-prune","dark-perf","dark-eval","dark-deck")
 foreach ($s in $Skills) {
   $dest = Join-Path $TargetDir $s
   $src  = Join-Path (Get-Location) $s
@@ -135,7 +137,7 @@ bash scripts/install.sh --verify
 或手动检查：
 
 ```bash
-for skill in dark-compass dark-ccpm dark-tribunal dark-max dark-ui dark-prune dark-perf dark-eval dark-deck; do
+for skill in dark-compass dark-ccpm dark-tribunal dark-init dark-max dark-ui dark-prune dark-perf dark-eval dark-deck; do
   p="${HOME}/.agents/skills/$skill"
   [ -L "$p" ] && [ -f "$p/SKILL.md" ] && echo "OK $skill -> $(readlink "$p")" || echo "MISSING/BROKEN $skill"
 done

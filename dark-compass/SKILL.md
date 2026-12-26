@@ -83,6 +83,7 @@ Dark Compass 是会话入口和组合根，但不复制另外两个 Skill 的规
 
 当任务明确命中下列专项场景时，按需加载对应技能（仍由 Dark Tribunal 独占代码阶段验证调度）：
 
+- **新旧项目规范初始化、存量技术栈考古与 `AGENTS.md` / `REVIEW.md` 底座建设**：读取并遵循 [Dark Init](../dark-init/SKILL.md)；
 - **Web/UI 设计系统、页面精修或反 AI 换皮**：读取并遵循 [Dark UI](../dark-ui/SKILL.md)；
 - **代码/依赖/复杂度/冗余测试的系统减法瘦身**：读取并遵循 [Dark Prune](../dark-prune/SKILL.md)；
 - **p99 性能剖析、冷启动/帧率/延迟数量级提速**：读取并遵循 [Dark Perf](../dark-perf/SKILL.md)；

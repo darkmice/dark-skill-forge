@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dark Init · 暗黑启典"
+  short_description: "按真实技术栈为新旧项目建立精炼 AGENTS.md、REVIEW.md 与可选机器护栏"
+  default_prompt: "使用 $dark-init 对当前仓库执行技术栈考古与规范初始化，生成或增量更新高信噪比的 AGENTS.md 与 REVIEW.md，并整理可选机器护栏提案。"
