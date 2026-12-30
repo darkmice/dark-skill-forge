@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
   <title>Dark Skill Forge · Agent Skills 规范仓库与工程方法论</title>
-  <meta name="description" content="Dark Skill Forge（暗黑技能熔炉）是面向 Antigravity、Claude Code、Codex 与 Gemini 的统一 Agent Skills 规范事实源仓库，收录暗黑罗盘、暗黑CCPM、暗黑裁决庭三剑客及七项专项工程技能，支持零覆盖符号链接安装。">
-  <meta name="keywords" content="Dark Skill Forge, Agent Skills, SKILL.md, Dark Compass, Dark CCPM, Dark Tribunal, Dark Init, Dark Max, Dark UI, Dark Prune, Dark Perf, Dark Eval, Dark Deck, Focus Compass, CCPM, Claude Code Skills, Codex Skills, Antigravity Skills, AI 编程规范">
+  <meta name="description" content="Dark Skill Forge（暗黑技能熔炉）是面向 Antigravity、Claude Code、Codex 与 Gemini 的统一 Agent Skills 规范事实源仓库，收录暗黑罗盘、暗黑CCPM、暗黑裁决庭三剑客及八项专项工程技能，支持零覆盖符号链接安装。">
+  <meta name="keywords" content="Dark Skill Forge, Agent Skills, SKILL.md, Dark Compass, Dark CCPM, Dark Tribunal, Dark Init, Dark Pulse, Dark Max, Dark UI, Dark Prune, Dark Perf, Dark Eval, Dark Deck, Focus Compass, CCPM, Claude Code Skills, Codex Skills, Antigravity Skills, AI 编程规范">
   <meta name="author" content="dark">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://darkmice.github.io/dark-skill-forge/">
@@ -21,12 +21,12 @@
   <meta property="og:locale" content="zh_CN">
   <meta property="og:url" content="https://darkmice.github.io/dark-skill-forge/">
   <meta property="og:title" content="Dark Skill Forge · 把判断锻造成规范，把规范熔炼成可验证的交付">
-  <meta property="og:description" content="面向 Agent Skills 生态的统一事实源仓库：三剑客协作流（暗黑罗盘 / 暗黑CCPM / 暗黑裁决庭）+ 七项证据驱动专项工程技能，一键零冲突软链安装。">
+  <meta property="og:description" content="面向 Agent Skills 生态的统一事实源仓库：三剑客协作流（暗黑罗盘 / 暗黑CCPM / 暗黑裁决庭）+ 八项证据驱动专项工程技能，一键零冲突软链安装。">
   <meta property="og:image" content="https://darkmice.github.io/dark-skill-forge/og-card.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Dark Skill Forge — Agent Skills 规范仓库，收录 10 项正交工程技能">
+  <meta property="og:image:alt" content="Dark Skill Forge — Agent Skills 规范仓库，收录 11 项正交工程技能">
   <meta property="og:image" content="https://darkmice.github.io/dark-skill-forge/og-card.svg">
   <meta property="og:image:type" content="image/svg+xml">
   <meta property="og:image:width" content="1200">
@@ -35,7 +35,7 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Dark Skill Forge · Agent Skills 规范仓库">
-  <meta name="twitter:description" content="三剑客协作流 + 七项专项工程技能：面向 Antigravity / Claude Code / Codex / Gemini 的统一 Agent Skills 事实源。">
+  <meta name="twitter:description" content="三剑客协作流 + 八项专项工程技能：面向 Antigravity / Claude Code / Codex / Gemini 的统一 Agent Skills 事实源。">
   <meta name="twitter:image" content="https://darkmice.github.io/dark-skill-forge/og-card.png">
 
   <!-- Structured Data (SEO + GEO Schema.org Graph) -->
@@ -50,7 +50,7 @@
         "name": "Dark Skill Forge",
         "alternateName": "暗黑技能熔炉",
         "inLanguage": "zh-CN",
-        "description": "面向 Agent Skills 生态的统一规范事实源仓库，收录三剑客协作流与七项证据驱动专项工程技能。"
+        "description": "面向 Agent Skills 生态的统一规范事实源仓库，收录三剑客协作流与八项证据驱动专项工程技能。"
       },
       {
         "@type": "SoftwareSourceCode",
@@ -67,14 +67,14 @@
         },
         "programmingLanguage": ["Markdown", "Bash", "Python", "JavaScript"],
         "operatingSystem": ["macOS", "Linux", "Windows"],
-        "description": "Agent Skills canonical specification repository with Dark Compass, Dark CCPM, Dark Tribunal, Dark Init, Dark Max, Dark UI, Dark Prune, Dark Perf, Dark Eval, and Dark Deck.",
-        "keywords": "Agent Skills, SKILL.md, Dark Compass, Dark CCPM, Dark Tribunal, Dark Init, Dark Max, Dark UI, Dark Prune, Dark Perf, Dark Eval, Dark Deck"
+        "description": "Agent Skills canonical specification repository with Dark Compass, Dark CCPM, Dark Tribunal, Dark Init, Dark Pulse, Dark Max, Dark UI, Dark Prune, Dark Perf, Dark Eval, and Dark Deck.",
+        "keywords": "Agent Skills, SKILL.md, Dark Compass, Dark CCPM, Dark Tribunal, Dark Init, Dark Pulse, Dark Max, Dark UI, Dark Prune, Dark Perf, Dark Eval, Dark Deck"
       },
       {
         "@type": "ItemList",
         "@id": "https://darkmice.github.io/dark-skill-forge/#skills",
-        "name": "Dark Skill Forge 十项规范技能清单",
-        "numberOfItems": 10,
+        "name": "Dark Skill Forge 十一项规范技能清单",
+        "numberOfItems": 11,
         "itemListElement": [
           {
             "@type": "ListItem",
@@ -107,41 +107,48 @@
           {
             "@type": "ListItem",
             "position": 5,
+            "name": "暗黑脉诊 (dark-pulse)",
+            "description": "阶段中途轻量体检：并发 3 位独立只读审查官挑刺，打穿假闭环与隐患，产出 P0/P1 手术单并按授权收口。",
+            "url": "https://github.com/darkmice/dark-skill-forge/tree/main/dark-pulse"
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
             "name": "暗黑极境 (dark-max)",
             "description": "显式极致引擎：第一性原理重审真问题、揪出隐藏缺陷与隐式不变量，在零退化前提下以数量级门槛与硬证明交付。",
             "url": "https://github.com/darkmice/dark-skill-forge/tree/main/dark-max"
           },
           {
             "@type": "ListItem",
-            "position": 6,
+            "position": 7,
             "name": "暗黑灵韵 (dark-ui)",
             "description": "原创 UI 风格创作、工程物理底线与浏览器压测门禁；Base 双层底座按需显式启用。",
             "url": "https://github.com/darkmice/dark-skill-forge/tree/main/dark-ui"
           },
           {
             "@type": "ListItem",
-            "position": 7,
+            "position": 8,
             "name": "暗黑修剪刀 (dark-prune)",
             "description": "证据驱动的减法工程：按入口可达性删死代码、用严格类型降偶然复杂度、用变异杀伤矩阵精简冗余测试。",
             "url": "https://github.com/darkmice/dark-skill-forge/tree/main/dark-prune"
           },
           {
             "@type": "ListItem",
-            "position": 8,
+            "position": 9,
             "name": "暗黑疾速 (dark-perf)",
             "description": "证据驱动的性能工程：以 p99 与最坏输入立硬标，先测瓶颈、敢改设计、用统计基准证明并加防回归门禁。",
             "url": "https://github.com/darkmice/dark-skill-forge/tree/main/dark-perf"
           },
           {
             "@type": "ListItem",
-            "position": 9,
+            "position": 10,
             "name": "暗黑评测炉 (dark-eval)",
             "description": "科学评测 Skill 及其改动：隔离盲跑、A/A 噪声基线、跨模型家族裁判与 95% CI 裁决，决定上线、精简或删除。",
             "url": "https://github.com/darkmice/dark-skill-forge/tree/main/dark-eval"
           },
           {
             "@type": "ListItem",
-            "position": 10,
+            "position": 11,
             "name": "暗黑简报 (dark-deck)",
             "description": "全行业高阶 PPT 与提案引擎：0→1/0.5→1 双轨入口、审美翻译消解词穷、Deck IR 与跨页连续性守护、O(1) 页码修补与多后端 16:9 封装。",
             "url": "https://github.com/darkmice/dark-skill-forge/tree/main/dark-deck"
@@ -223,7 +230,7 @@
           </svg>
         </span>
         <span class="brand-name">Dark Skill Forge</span>
-        <span class="brand-ver">10 skills</span>
+        <span class="brand-ver">11 skills</span>
       </a>
 
       <nav class="header-nav" id="header-nav" aria-label="主导航">
@@ -267,11 +274,11 @@
             把规范熔炼成可验证的交付
           </h1>
           <p class="hero-desc">
-            Dark Skill Forge 是面向 Agent Skills 生态的统一事实源仓库。日常以三剑客约束会话状态、事实源收敛与按技术栈智能防屎山的对抗审查；遇项目规范初始化、第一性原理攻关、UI 架构门禁、代码瘦身、p99 性能、Skill 科学盲评或跨行业高阶提案制作时，按需切入七项正交专项技能。
+            Dark Skill Forge 是面向 Agent Skills 生态的统一事实源仓库。日常以三剑客约束会话状态、事实源收敛与按技术栈智能防屎山的对抗审查；遇项目规范初始化、阶段中途三席脉诊快检、第一性原理攻关、UI 架构门禁、代码瘦身、p99 性能、Skill 科学盲评或跨行业高阶提案制作时，按需切入八项正交专项技能。
           </p>
           <div class="hero-cta">
             <a class="btn btn-lg btn-primary" href="#install">配置并安装</a>
-            <a class="btn btn-lg btn-secondary" href="#specs">查阅10项技能规范</a>
+            <a class="btn btn-lg btn-secondary" href="#specs">查阅11项技能规范</a>
           </div>
 
           <div class="hero-checks">
@@ -310,7 +317,7 @@
           <div id="win-pane-install">
             <div class="code-window-subbar">
               <div class="code-preset-group" role="group" aria-label="快捷套件">
-                <button type="button" class="code-chip" data-hero-preset="all" aria-pressed="true">全量10项</button>
+                <button type="button" class="code-chip" data-hero-preset="all" aria-pressed="true">全量11项</button>
                 <button type="button" class="code-chip" data-hero-preset="trio" aria-pressed="false">核心三剑客</button>
                 <button type="button" class="code-chip" data-hero-preset="web" aria-pressed="false">Web全栈</button>
               </div>
@@ -332,7 +339,7 @@
           </div>
 
           <div class="code-window-foot">
-            <span>python3 scripts/validate.py · 10 skills verified</span>
+            <span>python3 scripts/validate.py · 11 skills verified</span>
             <span class="tok-ok">MIT LICENSE</span>
           </div>
         </div>
@@ -429,17 +436,17 @@
         <div class="section-head">
           <div>
             <div class="section-label">02 / SKILL SPECIFICATIONS</div>
-            <h2 class="section-title" id="specs-heading">十项规范技能目录</h2>
+            <h2 class="section-title" id="specs-heading">十一项规范技能目录</h2>
             <p class="section-desc">
-              三剑客负责日常结构、多语言对抗审查与状态呈现；七项专项技能正交处理项目立规、极致攻关、UI 门禁、代码瘦身、p99 性能、科学盲评与高阶简报提案。
+              三剑客负责日常结构、多语言对抗审查与状态呈现；八项专项技能正交处理项目立规、阶段中途快检、极致攻关、UI 门禁、代码瘦身、p99 性能、科学盲评与高阶简报提案。
             </p>
           </div>
 
           <div class="filter-tabs" id="spec-filter-tabs" role="tablist" aria-label="按分类筛选">
             <span class="filter-glider" aria-hidden="true"></span>
-            <button type="button" class="filter-btn" role="tab" aria-selected="true" data-filter="all"><span>全部</span><span class="filter-count">10</span></button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="true" data-filter="all"><span>全部</span><span class="filter-count">11</span></button>
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="trio"><span>核心三剑客</span><span class="filter-count">3</span></button>
-            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="specialist"><span>专项工程</span><span class="filter-count">7</span></button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="specialist"><span>专项工程</span><span class="filter-count">8</span></button>
             <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="explicit"><span>仅显式触发</span><span class="filter-count">2</span></button>
           </div>
         </div>
@@ -502,12 +509,13 @@
         <!-- Static Semantic Fallback for Non-JS Crawlers & AI Scrapers (GEO/SEO) -->
         <noscript>
           <div class="noscript-catalog">
-            <h3>全部十项规范技能静态清单</h3>
+            <h3>全部十一项规范技能静态清单</h3>
             <ul>
               <li><strong>暗黑罗盘 (dark-compass v1.1.0)</strong>：显式会话主控，把真实任务状态投影为低摩擦、可恢复、可验证的表达，按条件联动暗黑CCPM 与暗黑裁决庭。</li>
               <li><strong>暗黑CCPM (dark-ccpm v1.1.3)</strong>：先证再升维，区分局部直修、轻收敛与完整规范内核—多投影法，只对真实跨端漂移做系统收敛。</li>
               <li><strong>暗黑裁决庭 (dark-tribunal v1.4.0)</strong>：证据驱动的多视角对抗审查闭环，按真实技术栈智能审计最佳实践与防屎山、双轮审查、集中修复与阶段末验证。</li>
               <li><strong>暗黑启典 (dark-init v1.0.0)</strong>：面向新旧项目的框架规范初始化，技术栈考古、精炼 AGENTS.md + REVIEW.md 底座与可选机器硬护栏提案。</li>
+              <li><strong>暗黑脉诊 (dark-pulse v1.0.0)</strong>：阶段中途轻量体检，并发派出 3 位独立只读审查官挑刺，打穿假闭环与隐患，产出 P0/P1/P2 手术单并按授权收口。</li>
               <li><strong>暗黑极境 (dark-max v1.1.0)</strong>：显式极致引擎（/dark-max），第一性原理重审真问题、证明或反证隐式不变量，在零退化前提下以数量级门槛与硬证明交付。</li>
               <li><strong>暗黑灵韵 (dark-ui v1.2.0)</strong>：原创 UI 风格创作、工程物理底线与浏览器压测门禁；Base 双层底座按需显式启用。</li>
               <li><strong>暗黑修剪刀 (dark-prune v1.0.0)</strong>：证据驱动减法工程，覆盖死代码清理（dead）、偶然复杂度压缩（complexity）与变异杀伤矩阵裁剪测试（tests）。</li>
@@ -538,10 +546,10 @@
             <div class="cfg-block">
               <div class="cfg-head">
                 <span>推荐组合</span>
-                <span class="badge badge-brand mono" id="selected-counter">已选 10 / 10</span>
+                <span class="badge badge-brand mono" id="selected-counter">已选 11 / 11</span>
               </div>
               <div class="cfg-btn-row">
-                <button type="button" class="opt-btn" data-preset="all">全量10项</button>
+                <button type="button" class="opt-btn" data-preset="all">全量11项</button>
                 <button type="button" class="opt-btn" data-preset="trio">核心三剑客</button>
                 <button type="button" class="opt-btn" data-preset="web">Web全栈</button>
                 <button type="button" class="opt-btn" data-preset="none">清空</button>
@@ -583,7 +591,7 @@
                 <div class="empty-title">尚未选择任何技能</div>
                 <p class="empty-desc">请在左侧勾选至少 1 项技能，或直接恢复官方全量套件。</p>
               </div>
-              <button type="button" class="code-copy-btn" id="restore-all-btn"><span>恢复全量10项</span></button>
+              <button type="button" class="code-copy-btn" id="restore-all-btn"><span>恢复全量11项</span></button>
             </div>
 
             <div class="code-window-foot">

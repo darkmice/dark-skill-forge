@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dark Pulse · 暗黑脉诊"
+  short_description: "阶段中途并发 3 位独立只读审查官快检，打穿假闭环与 P0/P1 隐患"
+  default_prompt: "使用 $dark-pulse 对当前开发阶段做一次轻量中途体检：并行派出 3 位独立只读审查官（安全与纸面不变量、用户/调用方体验、第一性原理架构），汇总 P0/P1/P2 手术单；未明确授权改码时保持只读。"

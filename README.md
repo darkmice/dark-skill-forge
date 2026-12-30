@@ -30,11 +30,12 @@ Dark Compass（会话主控）
 
 ## 专项工程技能
 
-在三剑客之外，仓库补充七项正交的证据驱动专项技能，与 Dark Tribunal 和 Dark CCPM 协同工作而不复制彼此职责：
+在三剑客之外，仓库补充八项正交的证据驱动专项技能，与 Dark Tribunal 和 Dark CCPM 协同工作而不复制彼此职责：
 
 | Skill | 定位 | 触发边界 |
 |---|---|---|
 | [Dark Init](dark-init/README.md) | 项目规范初始化与存量收编：技术栈考古、精炼 `AGENTS.md` + `REVIEW.md` 底座与可选机器硬护栏提案 | 新项目（0→1）立规、已有项目补齐框架最佳实践规范或为 Dark Tribunal 建立默认分支审阅基线时使用 |
+| [Dark Pulse](dark-pulse/README.md) | 阶段中途轻量体检：3 席并发独立只读审查官快检（安全与纸面不变量、用户/调用方体验、第一性原理架构），汇总 P0/P1/P2 手术单并按授权收口 | 开发阶段中途防跑偏、打穿假闭环、帮老板快速挑刺时使用（发布终审与高危变更仍升级 Dark Tribunal） |
 | [Dark Max](dark-max/README.md) | 显式极致引擎：第一性原理纠偏真需求、揪出现有缺陷、证明或证伪隐式不变量、数量级门槛与硬证明 | **仅显式调用** `/dark-max` 时启用，用于重塑高标准任务书或拒绝补丁的深度攻关 |
 | [Dark UI](dark-ui/README.md) | Web/UI 原创风格创作、工程物理底线与实战压测门禁；Base 双层底座按需显式启用 | 创造项目专属落地页/产品 UI、精修存量交互与排版、或显式搭建跨产品 Base 设计系统时使用 |
 | [Dark Prune](dark-prune/README.md) | 减法工程：死代码清理、偶然复杂度压缩与冗余测试裁剪 | 需要系统删死代码、压平过度抽象/AI 噪音或用变异杀伤矩阵精简测试套件时使用 |
@@ -56,7 +57,7 @@ Dark Compass（会话主控）
 
 完整安装指南（含 Antigravity / Claude Code / Codex / Gemini / 项目级目录对照、Windows 命令与冲突处理规则）请阅读 **[INSTALL.md](INSTALL.md)**。
 
-快速一键安装（默认软链全部 10 个技能到 `~/.agents/skills`，不覆盖已有冲突项）：
+快速一键安装（默认软链全部 11 个技能到 `~/.agents/skills`，不覆盖已有冲突项）：
 
 ```bash
 git clone https://github.com/darkmice/dark-skill-forge.git

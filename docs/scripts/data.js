@@ -31,6 +31,11 @@ export const GLYPHS = {
     <path d="M8.4 11.8H15.6M8.4 15.2H13.2" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/>
     <rect x="8.2" y="7.4" width="3.2" height="2.2" rx="0.5" fill="var(--cobalt)"/>
   </svg>`,
+  'dark-pulse': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <rect x="3.2" y="4.5" width="17.6" height="15" rx="2.4" stroke="currentColor" stroke-width="1.45"/>
+    <path d="M5.4 12.2H8.4L10.3 8.2L12.7 16L14.8 11.2L16.1 12.2H18.6" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="18.6" cy="12.2" r="1.7" fill="var(--cobalt)"/>
+  </svg>`,
   'dark-max': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
     <polygon points="12,3.2 20.2,19.5 3.8,19.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
     <line x1="12" y1="3.2" x2="12" y2="19.5" stroke="currentColor" stroke-width="1.25"/>
@@ -150,6 +155,26 @@ export const SKILLS = [
   },
   {
     num: '05',
+    slug: 'dark-pulse',
+    name: '暗黑脉诊',
+    version: '1.0.0',
+    group: 'specialist',
+    groupLabel: '专项工程',
+    explicit: false,
+    summary: '阶段中途轻量体检：并发派出 3 位独立只读审查官挑刺，打穿假闭环与隐患，产出 P0/P1/P2 手术单并按授权收口。',
+    pillars: [
+      '3 步轻闭环、无重型账本与双轮仪式；与 Dark Tribunal 严格分层，高危与发布终审强制升级禁放行',
+      '三席正交独立盲审：安全/并发与纸面不变量红队、自适应 2A/2B 体验官、第一性原理架构审评官',
+      'Fail-Closed 撤回与敏感文件隔离护栏，4 档硬灯号禁发假绿灯，汇报直白面向非技术决策者'
+    ],
+    examples: [
+      '用 dark-pulse 给刚写完的这一阶段做体检，并修完确认的 P0/P1',
+      '用暗黑脉诊并行三视角挑刺当前 diff（只读，不要改代码）',
+      '推进下一阶段前，跑一遍 /dark-pulse 帮不懂技术的老板把关有没有真隐患'
+    ]
+  },
+  {
+    num: '06',
     slug: 'dark-max',
     name: '暗黑极境',
     version: '1.1.0',
@@ -169,7 +194,7 @@ export const SKILLS = [
     ]
   },
   {
-    num: '06',
+    num: '07',
     slug: 'dark-ui',
     name: '暗黑灵韵',
     version: '1.2.0',
@@ -189,7 +214,7 @@ export const SKILLS = [
     ]
   },
   {
-    num: '07',
+    num: '08',
     slug: 'dark-prune',
     name: '暗黑修剪刀',
     version: '1.0.0',
@@ -209,7 +234,7 @@ export const SKILLS = [
     ]
   },
   {
-    num: '08',
+    num: '09',
     slug: 'dark-perf',
     name: '暗黑疾速',
     version: '1.0.1',
@@ -229,7 +254,7 @@ export const SKILLS = [
     ]
   },
   {
-    num: '09',
+    num: '10',
     slug: 'dark-eval',
     name: '暗黑评测炉',
     version: '1.0.0',
@@ -249,7 +274,7 @@ export const SKILLS = [
     ]
   },
   {
-    num: '10',
+    num: '11',
     slug: 'dark-deck',
     name: '暗黑简报',
     version: '1.0.0',
@@ -340,7 +365,7 @@ export const TARGETS = [
 export const PRESETS = {
   all: SKILLS.map((s) => s.slug),
   trio: ['dark-compass', 'dark-ccpm', 'dark-tribunal'],
-  web: ['dark-compass', 'dark-ccpm', 'dark-tribunal', 'dark-init', 'dark-ui', 'dark-perf'],
+  web: ['dark-compass', 'dark-ccpm', 'dark-tribunal', 'dark-init', 'dark-pulse', 'dark-ui', 'dark-perf'],
   none: []
 };
 
