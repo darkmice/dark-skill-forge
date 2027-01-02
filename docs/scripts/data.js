@@ -69,6 +69,11 @@ export const GLYPHS = {
     <line x1="6.2" y1="12.2" x2="10.8" y2="12.2" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
     <rect x="14.2" y="8.4" width="4.2" height="5.2" rx="0.7" fill="var(--cobalt)"/>
     <path d="M12 17V20M8.5 20H15.5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/>
+  </svg>`,
+  'dark-verify': `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M19.2 12a7.2 7.2 0 1 1-2.1-5.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M17.1 4.2V7.2H14.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M8.8 12.2L11.1 14.5L15.6 9.8" stroke="var(--cobalt)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>`
 };
 
@@ -292,6 +297,26 @@ export const SKILLS = [
       '用暗黑简报把这份旧版 25 页政府汇报 PPTX 拆解升级，保留建筑外观与 CAD 分区边界并统一跨页场景',
       '帮我删掉第 7 页并把整套 2K 整页图 PPT 的页码 1 秒同步到 24 页，不要整套重新生图'
     ]
+  },
+  {
+    num: '12',
+    slug: 'dark-verify',
+    name: '暗黑验环',
+    version: '1.0.0',
+    group: 'specialist',
+    groupLabel: '专项工程',
+    explicit: false,
+    summary: '证据驱动的 AI 验证闭环改造：测试除草换真实 E2E、检查与测试冷热双基线提速、属性/模糊测试与轻量 TLA+/QA 兜底。',
+    pillars: [
+      '先体检再按 fast/lean → property → formal-qa 的 ROI 顺序改造，绝不跳过慢 lint 强推 TLA+ 或实验语言',
+      '删脆测试前先锚定真实行为与唯一边界防止裸奔；工具链提速强制实测冷/热双基线与规则等价对照',
+      '高 ROI 属性/模糊测试固化最小反例，并发/同步按小作用域做 TLA+ 校验，分级 QA 守住权限隔离与人工止损闸门'
+    ],
+    examples: [
+      '用 dark-verify 体检并改造这个仓库的验证闭环，把慢检查和假 Mock 脆测试理顺',
+      '用暗黑验环给解析器和金额计算模块补上 fast-check / Go fuzz 属性测试',
+      '用 dark-verify 给我们的多端离线同步引擎写一份 TLA+ 小作用域并发模型'
+    ]
   }
 ];
 
@@ -365,7 +390,7 @@ export const TARGETS = [
 export const PRESETS = {
   all: SKILLS.map((s) => s.slug),
   trio: ['dark-compass', 'dark-ccpm', 'dark-tribunal'],
-  web: ['dark-compass', 'dark-ccpm', 'dark-tribunal', 'dark-init', 'dark-pulse', 'dark-ui', 'dark-perf'],
+  web: ['dark-compass', 'dark-ccpm', 'dark-tribunal', 'dark-init', 'dark-pulse', 'dark-ui', 'dark-perf', 'dark-verify'],
   none: []
 };
 

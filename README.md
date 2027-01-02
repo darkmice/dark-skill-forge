@@ -30,7 +30,7 @@ Dark Compass（会话主控）
 
 ## 专项工程技能
 
-在三剑客之外，仓库补充八项正交的证据驱动专项技能，与 Dark Tribunal 和 Dark CCPM 协同工作而不复制彼此职责：
+在三剑客之外，仓库补充九项正交的证据驱动专项技能，与 Dark Tribunal 和 Dark CCPM 协同工作而不复制彼此职责：
 
 | Skill | 定位 | 触发边界 |
 |---|---|---|
@@ -42,6 +42,7 @@ Dark Compass（会话主控）
 | [Dark Perf](dark-perf/README.md) | 性能工程：p99 用户路径硬标、火焰图剖析、数量级提速与防回归门禁 | 需要优化冷启动、帧预算、交互延迟、大输入缩放或空闲资源占用时使用 |
 | [Dark Eval](dark-eval/README.md) | 元技能评测：隔离盲跑、A/A 噪声基线、跨模型家族裁判与 95% CI 裁决 | 需要科学验证某个 Skill 及其改动是否真正有效，决定上线、精简或删除时使用 |
 | [Dark Deck](dark-deck/README.md) | 通用提案引擎：0→1/0.5→1 双轨入口、审美翻译消解词穷、Deck IR 与跨页连续性守护、O(1) 页码修补与多后端 16:9 封装 | 需要跨行业制作或拆解升级 PPT/汇报/路演/方案书时使用（Web/UI 交互界面改用 Dark UI） |
+| [Dark Verify](dark-verify/README.md) | AI 验证闭环改造：测试除草换真实 E2E、检查/测试冷热提速、属性/模糊测试与轻量 TLA+/QA 兜底 | 需要优化慢检查与脆测试、补齐 fast-check/Go fuzz 属性测试、用 TLA+ 验并发竞态或搭建分级自动 QA 闭环时使用 |
 
 ## 仓库约定
 
@@ -57,7 +58,7 @@ Dark Compass（会话主控）
 
 完整安装指南（含 Antigravity / Claude Code / Codex / Gemini / 项目级目录对照、Windows 命令与冲突处理规则）请阅读 **[INSTALL.md](INSTALL.md)**。
 
-快速一键安装（默认软链全部 11 个技能到 `~/.agents/skills`，不覆盖已有冲突项）：
+快速一键安装（默认软链全部 12 个技能到 `~/.agents/skills`，不覆盖已有冲突项）：
 
 ```bash
 git clone https://github.com/darkmice/dark-skill-forge.git

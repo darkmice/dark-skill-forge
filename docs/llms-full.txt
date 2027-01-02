@@ -9,9 +9,9 @@
 
 Dark Skill Forge（暗黑技能熔炉）is a canonical open-source Agent Skills specification repository. Its goal is to turn engineering judgment into reusable, verifiable Agent specifications ("把判断锻造成规范，把规范熔炼成可验证的交付").
 
-It organizes 11 orthogonal engineering skills into two layers:
+It organizes 12 orthogonal engineering skills into two layers:
 1. **Core Trio (三剑客)**: `dark-compass`, `dark-ccpm`, and `dark-tribunal`, which govern daily session state, architectural convergence, and stack-aware adversarial review without duplicating ledgers.
-2. **Eight Specialist Skills (专项工程技能)**: `dark-init`, `dark-pulse`, `dark-max`, `dark-ui`, `dark-prune`, `dark-perf`, `dark-eval`, and `dark-deck`, each targeting one deep engineering discipline.
+2. **Nine Specialist Skills (专项工程技能)**: `dark-init`, `dark-pulse`, `dark-max`, `dark-ui`, `dark-prune`, `dark-perf`, `dark-eval`, `dark-deck`, and `dark-verify`, each targeting one deep engineering discipline.
 
 ## Trio Orchestration Order
 
@@ -28,7 +28,7 @@ Key architectural invariants:
 - Dark CCPM exports stable IDs (`Core`, `Invariant`, `Projection`, `Verification Matrix`), Dark Tribunal references those IDs for review coverage and stage-end verification, and Dark Compass projects live status only—none duplicates another ledger.
 - Routine test/lint/typecheck/build/E2E runs happen once at the end of a delivery stage after Dark Tribunal review and batched repairs close, rather than after every single file edit.
 
-## All 11 Canonical Skills
+## All 12 Canonical Skills
 
 ### 01. dark-compass — 暗黑罗盘 (v1.1.0)
 - **Category**: Core Trio · Explicit Trigger (compatible with legacy `Focus Compass` / `专注罗盘`)
@@ -96,6 +96,12 @@ Key architectural invariants:
 - **Examples**: "用 dark-deck 从零做一份面向投资人的 18 页 A 轮路演 Deck，我不会说设计词，先给我三个视觉方向挑"
 - **Source**: https://github.com/darkmice/dark-skill-forge/blob/main/dark-deck/SKILL.md
 
+### 12. dark-verify — 暗黑验环 (v1.0.0)
+- **Category**: Specialist
+- **Purpose**: Evidence-driven engineering for agent verification loops with an ROI-ordered `audit` entry and four orthogonal modes: `lean` (replace brittle/mocked tests with real-behavior E2E without dropping unique edge coverage), `fast` (cold/warm baseline speedups via linter caching, hybrid Rust offloading like Oxlint/Biome/Ruff, runner migration, and CI sharding), `property` (invariant-driven property/fuzz testing via fast-check/Go fuzz/Hypothesis/proptest with minimized counterexample regression), and `formal-qa` (small-scope TLA+/TLA-ts concurrency modeling and isolated Pre/Post-merge QA pipelines with human-gated rollback).
+- **Examples**: "用 dark-verify 体检并改造这个仓库的验证闭环，把慢检查和假 Mock 脆测试理顺" / "用暗黑验环给解析器和金额计算模块补上 fast-check / Go fuzz 属性测试"
+- **Source**: https://github.com/darkmice/dark-skill-forge/blob/main/dark-verify/SKILL.md
+
 ## Safe Symlink Installation
 
 Dark Skill Forge uses symbolic links so `git pull` updates all installed skills automatically and never silently overwrites existing files or directories.
@@ -109,10 +115,10 @@ bash scripts/install.sh --verify
 ```
 
 Recommended kits:
-- Full kit (all 11 skills): `bash scripts/install.sh`
+- Full kit (all 12 skills): `bash scripts/install.sh`
 - Core trio only: `bash scripts/install.sh --skills dark-compass,dark-ccpm,dark-tribunal`
 - Daily init + pulse + tribunal kit: `bash scripts/install.sh --skills dark-compass,dark-ccpm,dark-tribunal,dark-init,dark-pulse`
-- Web full-stack kit: `bash scripts/install.sh --skills dark-compass,dark-ccpm,dark-tribunal,dark-init,dark-pulse,dark-ui,dark-perf`
+- Web full-stack kit: `bash scripts/install.sh --skills dark-compass,dark-ccpm,dark-tribunal,dark-init,dark-pulse,dark-ui,dark-perf,dark-verify`
 - Custom client directory (e.g., Claude Code): `bash scripts/install.sh --target ~/.claude/skills`
 
 ## Repository Validation

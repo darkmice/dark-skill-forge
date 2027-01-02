@@ -1,0 +1,4 @@
+interface:
+  display_name: "Dark Verify · 暗黑验环"
+  short_description: "证据驱动改造 AI 验证闭环：脆测试换真实 E2E、检查秒级提速、属性/模糊测试与轻量 TLA+/QA 兜底"
+  default_prompt: "使用 $dark-verify 体检并改造当前仓库的验证闭环（audit / lean / fast / property / formal-qa），先测冷热基线与盲区，按 ROI 实施改造并交付量化前后对比。"
